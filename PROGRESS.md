@@ -34,13 +34,25 @@ The anisotropic stress errors are higher than the isotropic run but still below
 the paper's recurrent-baseline order, and the exponential-map integrator keeps
 the off-plane shear constraint exact.
 
+CPU job `8b8ab3a9-016` refreshed the fixed material-point suite on elements
+53, 111, and 777 for both material settings:
+
+- Isotropic `constitutive_liquid`: `normalized_mse = 1.1761e-06`,
+  `zero_offplane_shear_rmse = 6.7309e-05`, `max_abs_error_norm = 0.00315`
+- Isotropic `constitutive_expm`: `normalized_mse = 1.7376e-06`,
+  `zero_offplane_shear_rmse = 0.0`, `max_abs_error_norm = 0.00385`
+- Anisotropic `constitutive_liquid`: `normalized_mse = 8.8376e-06`,
+  `zero_offplane_shear_rmse = 5.4278e-05`, `max_abs_error_norm = 0.00906`
+- Anisotropic `constitutive_expm`: `normalized_mse = 1.4439e-05`,
+  `zero_offplane_shear_rmse = 0.0`, `max_abs_error_norm = 0.01192`
+
+These scores support `core_claim_plus`: the core constitutive stress-prediction
+claim holds across two material regimes and three released material points.
+
 ## Remaining
 
-- Full structural FEM reproductions and broader element sweeps remain possible future extensions.
+- Full structural FEM reproductions remain possible future extensions.
 - Implementing and scoring the recurrent baselines from `03_RNN` would add another comparison axis.
-- A CPU test job is queued to refresh the material-point scores on elements
-  53, 111, and 777 for both isotropic and anisotropic settings. If it
-  completes with the same error order, this supports `core_claim_plus`.
 
 ## Issues
 
@@ -49,4 +61,4 @@ the off-plane shear constraint exact.
 ## Deviations from Paper
 
 - This first reproduction uses the authors' released trained checkpoint rather than retraining the full 10,000-epoch model. The algorithm and data are unchanged; this is a compute-saving use of released artifacts for the first verification run.
-- The reproduced benchmark currently has completed scores for element 53 for isotropic and anisotropic material-point evaluation. The submitted sweep expands this to elements 53, 111, and 777. The paper also reports full finite-element structural evaluations, which remain future expansion targets.
+- The reproduced benchmark evaluates elements 53, 111, and 777 for isotropic and anisotropic material-point response. The paper also reports full finite-element structural evaluations, which remain future expansion targets.
