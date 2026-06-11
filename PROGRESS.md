@@ -8,6 +8,7 @@
 - The same wrapper also evaluates the released anisotropic one-fiber checkpoint with the paper's fixed fiber direction feature.
 - `eval/evaluate_outputs.py` reads only method artifacts and writes `scoring/scores.json`.
 - Audit on 2026-06-11 confirmed that `method/` calls the released ICNN/IMNN/LiNN constitutive implementation and checkpoints, while `eval/` only reads CSV artifacts and computes independent metrics.
+- Added `method/train_scaled_constitutive.py`, a budgeted two-stage retraining wrapper that keeps the paper's upstream ICNN/IMNN/LiNN training step intact while reducing epochs and element count for cluster smoke tests.
 
 ## Results
 
@@ -53,6 +54,7 @@ claim holds across two material regimes and three released material points.
 
 - Full structural FEM reproductions remain possible future extensions.
 - Implementing and scoring the recurrent baselines from `03_RNN` would add another comparison axis.
+- A scaled retraining smoke job is queued next on the CPU test node; it writes `scoring/scaled_retraining_scores.json` separately, then refreshes the official released-checkpoint scores in `scoring/scores.json`.
 
 ## Issues
 
@@ -61,4 +63,5 @@ claim holds across two material regimes and three released material points.
 ## Deviations from Paper
 
 - This first reproduction uses the authors' released trained checkpoint rather than retraining the full 10,000-epoch model. The algorithm and data are unchanged; this is a compute-saving use of released artifacts for the first verification run.
+- The new scaled retraining path preserves the two-stage training procedure but reduces the second-stage data/epoch count so it fits the remaining compute budget. Its scores are recorded separately from the main paper-comparison scores.
 - The reproduced benchmark evaluates elements 53, 111, and 777 for isotropic and anisotropic material-point response. The paper also reports full finite-element structural evaluations, which remain future expansion targets.

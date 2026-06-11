@@ -129,7 +129,7 @@ def _write_predictions(
     }
 
 
-def run_element(material: str, element: int, output_dir: Path) -> dict:
+def run_element(material: str, element: int, output_dir: Path, checkpoint_root: Path | None = None) -> dict:
     sys.path.insert(0, str(UPSTREAM_NN))
     os.chdir(UPSTREAM_NN)
     if material == "iso":
@@ -142,7 +142,10 @@ def run_element(material: str, element: int, output_dir: Path) -> dict:
         raise ValueError(f"Unsupported material: {material}")
 
     data_dir = UPSTREAM_NN / "DATA" / "PWTEH" / material / "plane"
-    result_dir = UPSTREAM_NN / "RESULTS" / "PWTEH" / material / "plane"
+    if checkpoint_root is None:
+        result_dir = UPSTREAM_NN / "RESULTS" / "PWTEH" / material / "plane"
+    else:
+        result_dir = checkpoint_root / "PWTEH" / material / "plane"
     inputs, targets = _load_history(data_dir / f"element_{element}.txt")
     if material == "ani":
         vec = jnp.array([1.0, 1.0, 0.0])
@@ -218,6 +221,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--release", type=Path, default=WORKSPACE / "data" / "downloads" / "NN_Ani_Inelastic")
     parser.add_argument("--output", type=Path, default=WORKSPACE / "outputs" / "method")
+    parser.add_argument(
+        "--checkpoint-root",
+        type=Path,
+        default=None,
+        help="Optional root containing PWTEH/<material>/plane/checkpoint.pkl and normalization_value.txt.",
+    )
     parser.add_argument("--materials", choices=("iso", "ani"), nargs="+", default=["iso"])
     parser.add_argument("--elements", type=int, nargs="+", default=[53])
     args = parser.parse_args()
@@ -226,6 +235,10 @@ def main() -> None:
     release = release.resolve()
     output = args.output if args.output.is_absolute() else WORKSPACE / args.output
     output = output.resolve()
+    checkpoint_root = None
+    if args.checkpoint_root is not None:
+        checkpoint_root = args.checkpoint_root if args.checkpoint_root.is_absolute() else WORKSPACE / args.checkpoint_root
+        checkpoint_root = checkpoint_root.resolve()
     if not release.exists():
         raise FileNotFoundError(
             f"Missing Zenodo release at {release}. Run scripts/download.sh before submitting jobs."
@@ -235,7 +248,7 @@ def main() -> None:
     predictions_dir = output / "predictions"
     experiments = {}
     for material in args.materials:
-        entries = [run_element(material, element, predictions_dir) for element in args.elements]
+        entries = [run_element(material, element, predictions_dir, checkpoint_root) for element in args.elements]
         exp_name = "isotropic_material_point" if material == "iso" else "anisotropic_material_point"
         descriptor = "isotropic" if material == "iso" else "anisotropic"
         experiments[exp_name] = {

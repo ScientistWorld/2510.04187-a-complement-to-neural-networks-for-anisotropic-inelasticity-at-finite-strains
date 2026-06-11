@@ -19,10 +19,16 @@ if [ ! -d data/downloads/NN_Ani_Inelastic ]; then
   fi
 fi
 
+EXTRA_ARGS=()
+if [ -n "${METHOD_CHECKPOINT_ROOT:-}" ]; then
+  EXTRA_ARGS+=(--checkpoint-root "$METHOD_CHECKPOINT_ROOT")
+fi
+
 python method/run_constitutive_eval.py \
   --release data/downloads/NN_Ani_Inelastic \
   --output outputs/method \
   --materials iso ani \
-  --elements 53 111 777
+  --elements 53 111 777 \
+  "${EXTRA_ARGS[@]}"
 
 bash scripts/evaluate.sh outputs/method
