@@ -25,4 +25,4 @@
 - The exponential-map integrator preserved the off-plane shear constraint exactly in both material settings.
 
 ## Stop Justification
-- Finished at `core_claim_plus`. The reusable environment runs the paper's actual constitutive-network method on two released held-out material settings and validates both benefit and constraint metrics. Structural FEM experiments remain out of scope for this reproduction pass because the material-point benchmarks already cover the core algorithm with low-cost, reusable scoring.
+- Completed at milestone `core_claim_plus`.

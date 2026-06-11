@@ -1,26 +1,166 @@
+# Overview
+
+- **Paper ID:** 2510.04187
+- **Title:** A Complement to Neural Networks for Anisotropic Inelasticity at Finite Strains
+- **Domain:** Computational mechanics / learned constitutive modeling
+- **TL;DR:** The paper learns thermodynamically structured finite-strain inelastic material laws and uses a liquid neural network to stabilize hidden-state training.
+
+## Short Summary
+
+The paper targets neural constitutive laws for finite-strain inelasticity,
+including anisotropic materials. It uses invariant-based energy and dissipation
+networks with a liquid auxiliary dynamics model for the internal variables. The
+released code includes PWTEH material-point data, trained checkpoints, and
+finite-element scripts. This reproduction first packages the released
+constitutive inference path as a reusable benchmark with method-independent
+evaluation.
+
+## Key Results
+
+- The paper reports isotropic stress-prediction losses on the order of `1e-6`.
+- The released isotropic normalization stress is `1406.429 MPa`.
+- Structural Cook's membrane displacement errors are reported below `0.012 mm`
+  for isotropic settings and up to `0.35 mm` for anisotropic settings.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Learn a finite-strain inelastic constitutive law from stress-strain histories so
+that it can predict stresses along unseen loading paths and remain usable inside
+finite-element simulations. The benchmark focuses on plane-strain perforated
+plate-with-two-elliptic-holes material-point histories generated from a
+classical reference model.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Accurate learned constitutive laws can reduce the manual work needed to build
+material models, but they are only useful in mechanics simulations if they stay
+stable and respect physically meaningful response constraints outside the exact
+training trajectory.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution predicts all six stress components with low normalized
+error on held-out material-point histories and preserves response constraints
+that should hold for the evaluated loading condition, such as negligible
+off-plane shear stress under the isotropic plane-strain setting.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper combines thermodynamically structured neural constitutive modeling
+with a liquid-neural-network auxiliary evolution model for anisotropic
+finite-strain inelasticity. The auxiliary model is used to stabilize training of
+the hidden inelastic state, while the evaluated constitutive model can use the
+learned free energy and dissipation potential in an explicit exponential-map
+integrator.
+
+## Approach
+
+The free energy is represented with invariant inputs and a modified input
+convex neural network. The dual dissipation potential is represented by a
+composition of an ICNN and the paper's input monotone neural network so that it
+can be nonconvex in the required variables while preserving the dissipative
+structure. A LiNN predicts the internal inelastic stretch update during
+training; the positive definite internal tensor is parameterized through a
+Cholesky-style representation. The loss combines stress prediction error with a
+large penalty on the implicit evolution residual.
+
+The released implementation trains separate isotropic and anisotropic
+plane-strain models on PWTEH material-point histories and provides both the
+LiNN-assisted direct prediction and an exponential-map constitutive integrator
+using the learned potentials.
+
+## Main Claims
+
+The primary claim is that the structured constitutive neural model can match
+reference stress histories accurately while preserving the physically relevant
+response structure needed by finite-element simulations. Secondary claims are
+that the LiNN auxiliary dynamics make training stable and that the learned
+material model generalizes into structural simulations such as Cook's membrane.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The primary metric is `normalized_mse`, the mean squared error over the six
+stress components after dividing errors by the released maximum stress
+normalization value for the material setting. Lower is better.
+
+The constraint metric is `zero_offplane_shear_rmse`, the normalized root mean
+square of the two off-plane shear predictions. Lower is better; this checks
+whether the evaluated isotropic plane-strain response avoids spurious shear
+components.
+
+`max_abs_error_norm` reports the largest componentwise normalized absolute error
+over the evaluated history. Lower is better and it exposes occasional unstable
+steps that may be hidden by an average.
+
+## Baselines and Targets
+
+The paper reports stress-prediction losses on the order of `1e-6` for its
+constitutive network on the isotropic material setting and recurrent baselines
+on the order of `1e-5`. It also reports an isotropic stress normalization scale
+of `1406.429 MPa` and emphasizes that the physical constitutive form avoids
+spurious out-of-plane shear in the isotropic plane-strain case.
+
+## Evaluation Protocol
+
+Run `scripts/method.sh` to write prediction artifacts under `outputs/method/`.
+Then run `scripts/evaluate.sh outputs/method`. The evaluator reads only those
+artifacts and writes `scoring/scores.json`; it does not import or call
+`method/`. The material-point benchmarks evaluate element 53 for the isotropic
+and anisotropic released held-out examples used by the authors' evaluation
+scripts.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 20m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 23:10] - none
+- Read the paper markdown and identified the core constitutive-network method: invariant free-energy and dual-potential networks, LiNN-assisted internal-state evolution, and exponential-map evaluation.
+- Downloaded and unpacked the authors' Zenodo release with source code, PWTEH material-point histories, trained constitutive checkpoints, and recurrent baseline artifacts.
+- Added a method wrapper that runs the released isotropic constitutive checkpoint on held-out element 53 and writes method artifacts for evaluation.
+- Added method-independent evaluation that scores generated prediction CSVs with normalized stress error and an off-plane shear constraint.
+
+### [2026-06-11 23:25] - none
+- CPU smoke job `f693e716-1f6` loaded the released checkpoint and reached the prediction-writing stage, then failed while creating the manifest from a relative output path.
+- Fixed the wrapper to resolve relative release and output paths against the workspace root before changing into the upstream code directory.
+
+### [2026-06-11 23:35] - core_claim
+- CPU job `0755a0d1-1c1` completed the released isotropic constitutive-network evaluation end to end.
+- Reproduced held-out element 53 with normalized MSE `3.9913e-07` for the LiNN-assisted constitutive output and `7.0573e-07` for the exponential-map integrator.
+- Verified the off-plane shear constraint: normalized RMSE `1.7413e-05` for LiNN output and exactly `0.0` for the exponential-map integrator.
+
+### [2026-06-11 23:45] - core_claim_plus
+- CPU job `8edc8cf7-32c` completed both isotropic and anisotropic released material-point evaluations.
+- Anisotropic element 53 reproduced with normalized MSE `3.8043e-06` for the LiNN-assisted output and `4.3900e-06` for the exponential-map integrator, below the recurrent-baseline order reported by the paper.
+- The exponential-map integrator preserved the off-plane shear constraint exactly in both material settings.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.
