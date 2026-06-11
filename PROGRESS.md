@@ -37,6 +37,9 @@ the off-plane shear constraint exact.
 
 - Full structural FEM reproductions and broader element sweeps remain possible future extensions.
 - Implementing and scoring the recurrent baselines from `03_RNN` would add another comparison axis.
+- A CPU test job is queued to refresh the material-point scores on elements
+  53, 111, and 777 for both isotropic and anisotropic settings. If it
+  completes with the same error order, this supports `core_claim_plus`.
 
 ## Issues
 

@@ -13,5 +13,6 @@ set -e
 
 cd /home/user
 
+rm -rf outputs/method
 bash scripts/method.sh
 python validate.py --compare

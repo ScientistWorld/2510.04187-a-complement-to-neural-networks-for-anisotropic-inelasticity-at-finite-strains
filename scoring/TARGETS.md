@@ -2,8 +2,9 @@
 
 ## Primary: isotropic_material_point
 
-Tests whether a learned constitutive response predicts a held-out isotropic
-plane-strain material-point stress history accurately.
+Tests whether a learned constitutive response predicts isotropic plane-strain
+material-point stress histories accurately, including the paper's held-out
+element 53.
 
 - **Metric**: `normalized_mse` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/method`
@@ -18,8 +19,9 @@ loading condition where those components should remain negligible.
 
 ## Primary: anisotropic_material_point
 
-Tests whether a learned constitutive response predicts a held-out anisotropic
-plane-strain material-point stress history accurately.
+Tests whether a learned constitutive response predicts anisotropic plane-strain
+material-point stress histories accurately, including the paper's held-out
+element 53.
 
 - **Metric**: `normalized_mse` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/method`

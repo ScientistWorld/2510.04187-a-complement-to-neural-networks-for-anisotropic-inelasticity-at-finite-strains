@@ -23,6 +23,6 @@ python method/run_constitutive_eval.py \
   --release data/downloads/NN_Ani_Inelastic \
   --output outputs/method \
   --materials iso ani \
-  --elements 53
+  --elements 53 111 777
 
 bash scripts/evaluate.sh outputs/method
