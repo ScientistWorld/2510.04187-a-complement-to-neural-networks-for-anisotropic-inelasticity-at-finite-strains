@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+echo "No standalone baseline is currently executed by this script."
+echo "The first benchmark evaluates the paper's two released constitutive inference variants."

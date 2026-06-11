@@ -10,5 +10,18 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+if [ ! -d data/downloads/NN_Ani_Inelastic ]; then
+  if [ -f data/downloads/NN_Ani_Inelastic.zip ]; then
+    unzip -q data/downloads/NN_Ani_Inelastic.zip -d data/downloads
+  else
+    echo "Missing data/downloads/NN_Ani_Inelastic. Run scripts/download.sh on an internet-connected node first." >&2
+    exit 1
+  fi
+fi
+
+python method/run_constitutive_eval.py \
+  --release data/downloads/NN_Ani_Inelastic \
+  --output outputs/method \
+  --elements 53
+
+bash scripts/evaluate.sh outputs/method

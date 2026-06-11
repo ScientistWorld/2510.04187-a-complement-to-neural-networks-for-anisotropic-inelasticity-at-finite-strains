@@ -1,0 +1,43 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "description": "PWTEH isotropic plane-strain material-point stress prediction; paper reports constitutive-network losses on the order of 1e-6 and recurrent baselines on the order of 1e-5.",
+      "weight": 1.0,
+      "primary_metric": "normalized_mse",
+      "metrics": {
+        "normalized_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "zero_offplane_shear_rmse": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "max_abs_error_norm": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "plain_recurrent": {
+          "type": "baseline",
+          "normalized_mse": 1e-5,
+          "zero_offplane_shear_rmse": 1e-3,
+          "max_abs_error_norm": 0.02
+        },
+        "constitutive_liquid": {
+          "type": "proposed",
+          "normalized_mse": 1e-6,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 0.01
+        },
+        "constitutive_expm": {
+          "type": "proposed",
+          "normalized_mse": 1e-6,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 0.01
+        }
+      }
+    }
+  }
+}

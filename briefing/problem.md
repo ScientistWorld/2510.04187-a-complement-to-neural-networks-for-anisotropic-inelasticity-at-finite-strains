@@ -1,17 +1,23 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Learn a finite-strain inelastic constitutive law from stress-strain histories so
+that it can predict stresses along unseen loading paths and remain usable inside
+finite-element simulations. The benchmark focuses on plane-strain perforated
+plate-with-two-elliptic-holes material-point histories generated from a
+classical reference model.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Accurate learned constitutive laws can reduce the manual work needed to build
+material models, but they are only useful in mechanics simulations if they stay
+stable and respect physically meaningful response constraints outside the exact
+training trajectory.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution predicts all six stress components with low normalized
+error on held-out material-point histories and preserves response constraints
+that should hold for the evaluated loading condition, such as negligible
+off-plane shear stress under the isotropic plane-strain setting.

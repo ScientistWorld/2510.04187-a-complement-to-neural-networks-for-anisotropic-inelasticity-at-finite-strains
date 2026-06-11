@@ -16,4 +16,11 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  "jax==0.6.0" \
+  "jaxlib==0.6.0" \
+  "flax==0.10.7" \
+  "optax==0.2.4" \
+  "numpy==2.2.5" \
+  "scipy==1.15.2" \
+  "matplotlib==3.10.1"

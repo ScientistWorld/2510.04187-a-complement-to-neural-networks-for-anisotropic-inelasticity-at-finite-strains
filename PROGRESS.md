@@ -2,36 +2,27 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- The paper's released code has been vendored into `method/upstream`.
+- `scripts/download.sh` can fetch the verified Zenodo archives and unpack the full release into `data/downloads/`.
+- `method/run_constitutive_eval.py` wraps the paper's released isotropic constitutive checkpoint and writes prediction CSVs without plotting.
+- `eval/evaluate_outputs.py` reads only method artifacts and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced numbers have been claimed yet. The first job will run the method
+and compare generated scores against the reference schema.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the packaged isotropic material-point evaluation in the compute container.
+- Inspect `scoring/scores.json`; if the method errors are plausible and below the recurrent-baseline order of magnitude, update milestone to `core_claim`.
+- Expand to anisotropic material-point histories and/or structural FEM results if budget permits.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- None currently. The first run still needs to validate dependency compatibility with the released JAX/Flax checkpoint.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- This first reproduction uses the authors' released trained checkpoint rather than retraining the full 10,000-epoch model. The algorithm and data are unchanged; this is a compute-saving use of released artifacts for the first verification run.
+- The first benchmark is reduced to the isotropic material-point evaluation on element 53. The paper also reports anisotropic material-point and full finite-element structural evaluations, which remain future expansion targets.

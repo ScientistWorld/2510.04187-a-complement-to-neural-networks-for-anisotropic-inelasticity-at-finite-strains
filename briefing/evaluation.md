@@ -1,15 +1,32 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The primary metric is `normalized_mse`, the mean squared error over the six
+stress components after dividing errors by the released maximum stress
+normalization value for the material setting. Lower is better.
+
+The constraint metric is `zero_offplane_shear_rmse`, the normalized root mean
+square of the two off-plane shear predictions. Lower is better; this checks
+whether the evaluated isotropic plane-strain response avoids spurious shear
+components.
+
+`max_abs_error_norm` reports the largest componentwise normalized absolute error
+over the evaluated history. Lower is better and it exposes occasional unstable
+steps that may be hidden by an average.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The paper reports stress-prediction losses on the order of `1e-6` for its
+constitutive network on the isotropic material setting and recurrent baselines
+on the order of `1e-5`. It also reports an isotropic stress normalization scale
+of `1406.429 MPa` and emphasizes that the physical constitutive form avoids
+spurious out-of-plane shear in the isotropic plane-strain case.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/method.sh` to write prediction artifacts under `outputs/method/`.
+Then run `scripts/evaluate.sh outputs/method`. The evaluator reads only those
+artifacts and writes `scoring/scores.json`; it does not import or call
+`method/`. The first benchmark evaluates isotropic element 53, matching the
+released held-out example used by the authors' evaluation script.

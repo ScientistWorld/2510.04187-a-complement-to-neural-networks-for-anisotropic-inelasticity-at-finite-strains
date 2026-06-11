@@ -15,8 +15,7 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   ./evaluate.sh outputs/method
 #
 # Called from run.sh after training, or independently.
 
@@ -26,5 +25,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+OUTPUT_DIR="${1:-outputs/method}"
+python eval/evaluate_outputs.py --outputs "$OUTPUT_DIR" --scores scoring/scores.json
