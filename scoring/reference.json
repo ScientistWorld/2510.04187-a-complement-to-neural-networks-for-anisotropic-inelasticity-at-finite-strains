@@ -19,7 +19,13 @@
         }
       },
       "results": {
-        "plain_recurrent": {
+        "plain_rnn": {
+          "type": "baseline",
+          "normalized_mse": 1e-5,
+          "zero_offplane_shear_rmse": 1e-3,
+          "max_abs_error_norm": 0.02
+        },
+        "plain_linn": {
           "type": "baseline",
           "normalized_mse": 1e-5,
           "zero_offplane_shear_rmse": 1e-3,
@@ -58,7 +64,13 @@
         }
       },
       "results": {
-        "plain_recurrent": {
+        "plain_rnn": {
+          "type": "baseline",
+          "normalized_mse": 1e-5,
+          "zero_offplane_shear_rmse": 1e-3,
+          "max_abs_error_norm": 0.02
+        },
+        "plain_linn": {
           "type": "baseline",
           "normalized_mse": 1e-5,
           "zero_offplane_shear_rmse": 1e-3,

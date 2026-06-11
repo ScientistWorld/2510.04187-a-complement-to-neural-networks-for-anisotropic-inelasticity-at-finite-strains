@@ -16,6 +16,7 @@
 #
 # Example usage:
 #   ./evaluate.sh outputs/method
+#   ./evaluate.sh outputs/baseline scoring/baseline_scores.json
 #
 # Called from run.sh after training, or independently.
 
@@ -26,4 +27,5 @@ cd /home/user
 mkdir -p scoring
 
 OUTPUT_DIR="${1:-outputs/method}"
-python eval/evaluate_outputs.py --outputs "$OUTPUT_DIR" --scores scoring/scores.json
+SCORES_PATH="${2:-scoring/scores.json}"
+python eval/evaluate_outputs.py --outputs "$OUTPUT_DIR" --scores "$SCORES_PATH"

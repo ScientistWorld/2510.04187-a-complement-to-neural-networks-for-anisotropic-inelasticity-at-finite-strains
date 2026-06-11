@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Rerun the CPU two-stage ICNN/IMNN/LiNN retraining smoke test with --checkpoint-root passed explicitly, then refresh released-checkpoint scores."
+notes: "Verify the newly added recurrent RNN/LiNN baseline artifact conversion and scoring path inside the packaged CPU container."

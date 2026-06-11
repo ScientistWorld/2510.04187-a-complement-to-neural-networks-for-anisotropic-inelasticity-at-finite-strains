@@ -11,11 +11,14 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh
 
 set -e
 
 cd /home/user
 
-echo "No standalone baseline is currently executed by this script."
-echo "The first benchmark evaluates the paper's two released constitutive inference variants."
+python baseline/convert_recurrent_release.py \
+  --release data/downloads/NN_Ani_Inelastic \
+  --output outputs/baseline
+
+bash scripts/evaluate.sh outputs/baseline scoring/baseline_scores.json

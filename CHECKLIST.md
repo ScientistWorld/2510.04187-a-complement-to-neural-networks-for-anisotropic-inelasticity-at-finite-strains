@@ -20,7 +20,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [ ] Baseline implementation in `baseline/` (if applicable)
+- [x] Baseline implementation in `baseline/` (if applicable)
 
 ## Scripts
 - [x] `scripts/evaluate.sh`
@@ -39,7 +39,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `method_runs` — executes end-to-end without errors
 - [x] `core_claim` — minimum experiment supports central claim
 - [x] `core_claim_plus` — additional settings
-- [ ] Scaled two-stage retraining smoke job completed
+- [x] Scaled two-stage retraining smoke job completed
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

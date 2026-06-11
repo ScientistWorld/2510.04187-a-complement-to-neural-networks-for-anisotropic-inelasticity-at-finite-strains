@@ -21,9 +21,13 @@ def _read_prediction_csv(path: Path) -> tuple[np.ndarray, dict[str, np.ndarray]]
     if not rows:
         raise ValueError(f"No rows found in {path}")
     targets = np.array([[float(row[f"target_{i}"]) for i in range(6)] for row in rows], dtype=float)
+    fieldnames = set(rows[0].keys())
     methods: dict[str, np.ndarray] = {}
-    for name in ("constitutive_liquid", "constitutive_expm"):
-        if f"{name}_0" in rows[0]:
+    for field in sorted(fieldnames):
+        if field.startswith("target_") or not field.endswith("_0"):
+            continue
+        name = field[:-2]
+        if all(f"{name}_{i}" in fieldnames for i in range(6)):
             methods[name] = np.array([[float(row[f"{name}_{i}"]) for i in range(6)] for row in rows], dtype=float)
     return targets, methods
 

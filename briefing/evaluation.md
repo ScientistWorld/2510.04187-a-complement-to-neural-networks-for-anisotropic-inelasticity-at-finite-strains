@@ -17,8 +17,9 @@ steps that may be hidden by an average.
 ## Baselines and Targets
 
 The paper reports stress-prediction losses on the order of `1e-6` for its
-constitutive network on the isotropic material setting and recurrent baselines
-on the order of `1e-5`. For the anisotropic setting, the text emphasizes stable
+constitutive network on the isotropic material setting and evaluates two plain
+recurrent baselines, an Elman-style RNN and a plain LiNN, whose losses are on
+the order of `1e-5`. For the anisotropic setting, the text emphasizes stable
 and physically consistent constitutive predictions despite larger shear errors,
 while the plain recurrent baselines show oscillatory shear responses. It reports
 stress normalization scales of `1406.429 MPa` for isotropic data and

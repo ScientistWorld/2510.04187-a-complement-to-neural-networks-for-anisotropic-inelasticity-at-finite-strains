@@ -10,6 +10,7 @@
 - Audit on 2026-06-11 confirmed that `method/` calls the released ICNN/IMNN/LiNN constitutive implementation and checkpoints, while `eval/` only reads CSV artifacts and computes independent metrics.
 - Follow-up audit on 2026-06-11 restored `core_claim_plus`: the implementation is the released constitutive ICNN/IMNN/LiNN algorithm rather than a surrogate, evaluation is independent of `method/`, and `python validate.py --compare` passes.
 - Added `method/train_scaled_constitutive.py`, a budgeted two-stage retraining wrapper that keeps the paper's upstream ICNN/IMNN/LiNN training step intact while reducing epochs and element count for cluster smoke tests.
+- Added a recurrent-baseline artifact converter in `baseline/` for the paper's released RNN and LiNN baseline predictions.
 
 ## Results
 
@@ -54,9 +55,9 @@ claim holds across two material regimes and three released material points.
 ## Remaining
 
 - Full structural FEM reproductions remain possible future extensions.
-- Implementing and scoring the recurrent baselines from `03_RNN` would add another comparison axis.
-- A scaled retraining smoke job is queued next on the CPU test node; it writes `scoring/scaled_retraining_scores.json` separately, then refreshes the official released-checkpoint scores in `scoring/scores.json`.
+- Scoring the recurrent baselines from `03_RNN` is queued next as a CPU container job, which will write `scoring/baseline_scores.json`.
 - CPU job `1a677470-f1a` completed training and refreshed the released-checkpoint scores, but the scaled inference call used an environment variable that only `scripts/method.sh` consumes. The direct `run_constitutive_eval.py` call therefore fell back to the released checkpoint; its scaled score file was removed and the job script now passes `--checkpoint-root` explicitly.
+- CPU job `a9413bb5-783` reran the scaled retraining smoke path with the corrected checkpoint root. It produced `scoring/scaled_retraining_scores.json` from the scaled checkpoint, confirming the two-stage training wrapper executes and can be evaluated, although 20 epochs on two elements is far too small for paper-quality accuracy (`normalized_mse` about `5.8e-2` on held-out element 53).
 
 ## Issues
 
@@ -64,6 +65,7 @@ claim holds across two material regimes and three released material points.
 - The anisotropic reference target originally reused the isotropic `1e-6` loss order. The paper text is more cautious for anisotropy, so `scoring/reference.json` now uses an anisotropic `1e-5` order target and keeps off-plane shear as the constraint metric.
 - The reference file also originally gave the LiNN constitutive variant exact zero off-plane shear. The paper states that only the exponential-map variant removes the artificial off-plane shear increase, so the LiNN reference now records a small nonzero off-plane-shear target.
 - CPU job `1a677470-f1a` showed that `scripts/run.sh` did not pass its scaled checkpoint to `method/run_constitutive_eval.py`; the script now uses the explicit `--checkpoint-root` option.
+- The bare login-node Python lacks NumPy, so `scripts/baseline.sh` must be verified in the packaged compute container rather than run directly on the login node.
 
 ## Deviations from Paper
 

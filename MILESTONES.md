@@ -15,5 +15,10 @@
 - Corrected the anisotropic reference loss target to the paper's `1e-5` order rather than reusing the isotropic `1e-6` order.
 - Corrected the LiNN off-plane shear reference so exact zero shear is only credited to the exponential-map variant.
 
+### [2026-06-11 23:52] - core_claim_plus
+- Completed a corrected scaled two-stage retraining smoke run from the paper's upstream training step.
+- Confirmed the scaled checkpoint is evaluated through the same artifact-based evaluator; the low held-out score reflects the intentionally tiny 20-epoch/two-element run.
+- Added a reusable converter for the paper's released RNN and LiNN baseline predictions; baseline scoring is queued next.
+
 ## Stop Justification
-- Not stopping yet; the previous scaled retraining job trained successfully but scored the released checkpoint because `--checkpoint-root` was missing from the direct inference call. The next job reruns the scaled scoring path with the fixed script.
+- Not stopping yet; next job verifies the newly added recurrent-baseline scoring path in the packaged compute container.
