@@ -8,6 +8,7 @@
 - The same wrapper also evaluates the released anisotropic one-fiber checkpoint with the paper's fixed fiber direction feature.
 - `eval/evaluate_outputs.py` reads only method artifacts and writes `scoring/scores.json`.
 - Audit on 2026-06-11 confirmed that `method/` calls the released ICNN/IMNN/LiNN constitutive implementation and checkpoints, while `eval/` only reads CSV artifacts and computes independent metrics.
+- Follow-up audit on 2026-06-11 restored `core_claim_plus`: the implementation is the released constitutive ICNN/IMNN/LiNN algorithm rather than a surrogate, evaluation is independent of `method/`, and `python validate.py --compare` passes.
 - Added `method/train_scaled_constitutive.py`, a budgeted two-stage retraining wrapper that keeps the paper's upstream ICNN/IMNN/LiNN training step intact while reducing epochs and element count for cluster smoke tests.
 
 ## Results
@@ -59,6 +60,8 @@ claim holds across two material regimes and three released material points.
 ## Issues
 
 - CPU smoke job `f693e716-1f6` failed after model inference because `method/run_constitutive_eval.py` tried to call `relative_to(WORKSPACE)` on a relative output path after changing into the upstream code directory. The fix normalizes `--release` and `--output` to absolute workspace paths before inference.
+- The anisotropic reference target originally reused the isotropic `1e-6` loss order. The paper text is more cautious for anisotropy, so `scoring/reference.json` now uses an anisotropic `1e-5` order target and keeps off-plane shear as the constraint metric.
+- The reference file also originally gave the LiNN constitutive variant exact zero off-plane shear. The paper states that only the exponential-map variant removes the artificial off-plane shear increase, so the LiNN reference now records a small nonzero off-plane-shear target.
 
 ## Deviations from Paper
 

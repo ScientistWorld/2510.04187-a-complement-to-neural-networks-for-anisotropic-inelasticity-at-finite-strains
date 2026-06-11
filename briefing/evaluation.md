@@ -8,8 +8,7 @@ normalization value for the material setting. Lower is better.
 
 The constraint metric is `zero_offplane_shear_rmse`, the normalized root mean
 square of the two off-plane shear predictions. Lower is better; this checks
-whether the evaluated isotropic plane-strain response avoids spurious shear
-components.
+whether the evaluated plane-strain responses avoid spurious shear components.
 
 `max_abs_error_norm` reports the largest componentwise normalized absolute error
 over the evaluated history. Lower is better and it exposes occasional unstable
@@ -19,9 +18,11 @@ steps that may be hidden by an average.
 
 The paper reports stress-prediction losses on the order of `1e-6` for its
 constitutive network on the isotropic material setting and recurrent baselines
-on the order of `1e-5`. It also reports an isotropic stress normalization scale
-of `1406.429 MPa` and emphasizes that the physical constitutive form avoids
-spurious out-of-plane shear in the isotropic plane-strain case.
+on the order of `1e-5`. For the anisotropic setting, the text emphasizes stable
+and physically consistent constitutive predictions despite larger shear errors,
+while the plain recurrent baselines show oscillatory shear responses. It reports
+stress normalization scales of `1406.429 MPa` for isotropic data and
+`1014.538 MPa` for anisotropic data.
 
 ## Evaluation Protocol
 

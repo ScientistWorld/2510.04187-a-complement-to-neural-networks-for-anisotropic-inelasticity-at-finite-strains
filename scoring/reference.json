@@ -28,7 +28,7 @@
         "constitutive_liquid": {
           "type": "proposed",
           "normalized_mse": 1e-6,
-          "zero_offplane_shear_rmse": 0.0,
+          "zero_offplane_shear_rmse": 1e-4,
           "max_abs_error_norm": 0.01
         },
         "constitutive_expm": {
@@ -40,7 +40,7 @@
       }
     },
     "anisotropic_material_point": {
-      "description": "PWTEH anisotropic plane-strain material-point stress prediction with the released one-fiber setting; paper reports constitutive-network losses on the order of 1e-6 and recurrent baselines on the order of 1e-5.",
+      "description": "PWTEH anisotropic plane-strain material-point stress prediction with the released one-fiber setting; paper reports recurrent-baseline losses on the order of 1e-5 and describes the constitutive networks as stable and more physically consistent despite larger anisotropic shear errors.",
       "weight": 0.5,
       "primary_metric": "normalized_mse",
       "metrics": {
@@ -66,13 +66,13 @@
         },
         "constitutive_liquid": {
           "type": "proposed",
-          "normalized_mse": 1e-6,
-          "zero_offplane_shear_rmse": 0.0,
+          "normalized_mse": 1e-5,
+          "zero_offplane_shear_rmse": 1e-4,
           "max_abs_error_norm": 0.01
         },
         "constitutive_expm": {
           "type": "proposed",
-          "normalized_mse": 1e-6,
+          "normalized_mse": 1e-5,
           "zero_offplane_shear_rmse": 0.0,
           "max_abs_error_norm": 0.01
         }
