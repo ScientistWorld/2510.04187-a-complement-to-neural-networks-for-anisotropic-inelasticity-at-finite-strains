@@ -13,6 +13,20 @@
           "max_abs_error_norm": 0.003439203401841877
         }
       }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "constitutive_liquid": {
+          "normalized_mse": 3.8043469443932573e-06,
+          "zero_offplane_shear_rmse": 1.5930189251181453e-05,
+          "max_abs_error_norm": 0.006537553064718134
+        },
+        "constitutive_expm": {
+          "normalized_mse": 4.389992142350461e-06,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 0.007412440725364174
+        }
+      }
     }
   }
 }
