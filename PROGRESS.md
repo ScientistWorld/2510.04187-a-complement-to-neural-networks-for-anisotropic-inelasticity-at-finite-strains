@@ -58,6 +58,7 @@ claim holds across two material regimes and three released material points.
 - Scoring the recurrent baselines from `03_RNN` is queued next as a CPU container job, which will write `scoring/baseline_scores.json`.
 - CPU job `1a677470-f1a` completed training and refreshed the released-checkpoint scores, but the scaled inference call used an environment variable that only `scripts/method.sh` consumes. The direct `run_constitutive_eval.py` call therefore fell back to the released checkpoint; its scaled score file was removed and the job script now passes `--checkpoint-root` explicitly.
 - CPU job `a9413bb5-783` reran the scaled retraining smoke path with the corrected checkpoint root. It produced `scoring/scaled_retraining_scores.json` from the scaled checkpoint, confirming the two-stage training wrapper executes and can be evaluated, although 20 epochs on two elements is far too small for paper-quality accuracy (`normalized_mse` about `5.8e-2` on held-out element 53).
+- After auditing job `a9413bb5-783`, the next queued CPU test run is limited to the new recurrent-baseline conversion and scoring path. It should populate `scoring/baseline_scores.json` without changing the released-checkpoint method scores.
 
 ## Issues
 
