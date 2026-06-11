@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "Verify the newly added recurrent RNN/LiNN baseline artifact conversion and scoring path inside the packaged CPU container."
+milestone: secondary_claims
+notes: "Run the full packaged scripts/reproduce.sh path after recurrent baseline scoring was verified."

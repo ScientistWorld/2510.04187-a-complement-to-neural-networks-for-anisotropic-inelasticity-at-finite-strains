@@ -13,8 +13,7 @@ set -e
 
 cd /home/user
 
-rm -rf outputs/baseline
-rm -f scoring/baseline_scores.json
+rm -rf outputs/baseline outputs/method
+rm -f scoring/baseline_scores.json scoring/scores.json
 
-bash scripts/baseline.sh
-python validate.py --compare
+bash scripts/reproduce.sh

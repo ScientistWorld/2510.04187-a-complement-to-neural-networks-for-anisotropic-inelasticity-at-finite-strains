@@ -11,6 +11,7 @@
 - Follow-up audit on 2026-06-11 restored `core_claim_plus`: the implementation is the released constitutive ICNN/IMNN/LiNN algorithm rather than a surrogate, evaluation is independent of `method/`, and `python validate.py --compare` passes.
 - Added `method/train_scaled_constitutive.py`, a budgeted two-stage retraining wrapper that keeps the paper's upstream ICNN/IMNN/LiNN training step intact while reducing epochs and element count for cluster smoke tests.
 - Added a recurrent-baseline artifact converter in `baseline/` for the paper's released RNN and LiNN baseline predictions.
+- `scripts/baseline.sh` now converts and scores the paper's released plain RNN and LiNN baseline artifacts through the same independent evaluator.
 
 ## Results
 
@@ -52,13 +53,28 @@ CPU job `8b8ab3a9-016` refreshed the fixed material-point suite on elements
 These scores support `core_claim_plus`: the core constitutive stress-prediction
 claim holds across two material regimes and three released material points.
 
+CPU job `945c87b1-2d1` verified the recurrent-baseline scoring path:
+
+- Isotropic `plain_linn`: `normalized_mse = 2.7281e-06`,
+  `zero_offplane_shear_rmse = 6.3072e-04`, `max_abs_error_norm = 0.00530`
+- Isotropic `plain_rnn`: `normalized_mse = 3.4299e-06`,
+  `zero_offplane_shear_rmse = 2.7558e-04`, `max_abs_error_norm = 0.00592`
+- Anisotropic `plain_linn`: `normalized_mse = 5.3737e-06`,
+  `zero_offplane_shear_rmse = 8.0558e-04`, `max_abs_error_norm = 0.00896`
+- Anisotropic `plain_rnn`: `normalized_mse = 4.7432e-06`,
+  `zero_offplane_shear_rmse = 2.3386e-04`, `max_abs_error_norm = 0.00624`
+
+These scores reproduce the paper's recurrent comparison axis from released
+artifacts and show the expected larger off-plane shear constraint violation
+relative to the exponential-map constitutive variant. This supports
+`secondary_claims`.
+
 ## Remaining
 
 - Full structural FEM reproductions remain possible future extensions.
-- Scoring the recurrent baselines from `03_RNN` is queued next as a CPU container job, which will write `scoring/baseline_scores.json`.
 - CPU job `1a677470-f1a` completed training and refreshed the released-checkpoint scores, but the scaled inference call used an environment variable that only `scripts/method.sh` consumes. The direct `run_constitutive_eval.py` call therefore fell back to the released checkpoint; its scaled score file was removed and the job script now passes `--checkpoint-root` explicitly.
 - CPU job `a9413bb5-783` reran the scaled retraining smoke path with the corrected checkpoint root. It produced `scoring/scaled_retraining_scores.json` from the scaled checkpoint, confirming the two-stage training wrapper executes and can be evaluated, although 20 epochs on two elements is far too small for paper-quality accuracy (`normalized_mse` about `5.8e-2` on held-out element 53).
-- After auditing job `a9413bb5-783`, the next queued CPU test run is limited to the new recurrent-baseline conversion and scoring path. It should populate `scoring/baseline_scores.json` without changing the released-checkpoint method scores.
+- A final CPU smoke run is queued to execute `scripts/reproduce.sh`, which should refresh both baseline and method scores and run `python validate.py --compare`.
 
 ## Issues
 

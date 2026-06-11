@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -20,5 +20,10 @@
 - Confirmed the scaled checkpoint is evaluated through the same artifact-based evaluator; the low held-out score reflects the intentionally tiny 20-epoch/two-element run.
 - Added a reusable converter for the paper's released RNN and LiNN baseline predictions; baseline scoring is queued next.
 
+### [2026-06-11 23:58] - secondary_claims
+- Verified the recurrent-baseline converter in the packaged CPU container.
+- Scored the paper's released plain RNN and LiNN baseline artifacts for isotropic and anisotropic material-point experiments.
+- Queued a final CPU smoke run of `scripts/reproduce.sh` to verify the packaged end-to-end reproduction path after adding baseline scoring.
+
 ## Stop Justification
-- Not stopping yet; next job verifies the newly added recurrent-baseline scoring path in the packaged compute container.
+- Not stopping yet; next job verifies the full packaged `scripts/reproduce.sh` path now that method and baseline scoring both work independently.
