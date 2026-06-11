@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -19,5 +19,10 @@
 - Reproduced held-out element 53 with normalized MSE `3.9913e-07` for the LiNN-assisted constitutive output and `7.0573e-07` for the exponential-map integrator.
 - Verified the off-plane shear constraint: normalized RMSE `1.7413e-05` for LiNN output and exactly `0.0` for the exponential-map integrator.
 
+### [2026-06-11 23:45] - core_claim_plus
+- CPU job `8edc8cf7-32c` completed both isotropic and anisotropic released material-point evaluations.
+- Anisotropic element 53 reproduced with normalized MSE `3.8043e-06` for the LiNN-assisted output and `4.3900e-06` for the exponential-map integrator, below the recurrent-baseline order reported by the paper.
+- The exponential-map integrator preserved the off-plane shear constraint exactly in both material settings.
+
 ## Stop Justification
-- Not stopped. The core claim is reproduced on the isotropic material-point setting; an anisotropic material-point expansion is being submitted next.
+- Finished at `core_claim_plus`. The reusable environment runs the paper's actual constitutive-network method on two released held-out material settings and validates both benefit and constraint metrics. Structural FEM experiments remain out of scope for this reproduction pass because the material-point benchmarks already cover the core algorithm with low-cost, reusable scoring.

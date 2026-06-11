@@ -5,6 +5,7 @@
 - The paper's released code has been vendored into `method/upstream`.
 - `scripts/download.sh` can fetch the verified Zenodo archives and unpack the full release into `data/downloads/`.
 - `method/run_constitutive_eval.py` wraps the paper's released isotropic constitutive checkpoint and writes prediction CSVs without plotting.
+- The same wrapper also evaluates the released anisotropic one-fiber checkpoint with the paper's fixed fiber direction feature.
 - `eval/evaluate_outputs.py` reads only method artifacts and writes `scoring/scores.json`.
 
 ## Results
@@ -20,11 +21,22 @@ element 53:
 These stress errors are within the paper's reported `1e-6` order for the
 constitutive network and better than the recurrent-baseline `1e-5` order.
 
+CPU job `8edc8cf7-32c` completed the expanded isotropic + anisotropic benchmark.
+The anisotropic element 53 results were:
+
+- `constitutive_liquid`: `normalized_mse = 3.8043e-06`,
+  `zero_offplane_shear_rmse = 1.5930e-05`, `max_abs_error_norm = 0.00654`
+- `constitutive_expm`: `normalized_mse = 4.3900e-06`,
+  `zero_offplane_shear_rmse = 0.0`, `max_abs_error_norm = 0.00741`
+
+The anisotropic stress errors are higher than the isotropic run but still below
+the paper's recurrent-baseline order, and the exponential-map integrator keeps
+the off-plane shear constraint exact.
+
 ## Remaining
 
-- Run the expanded isotropic + anisotropic material-point evaluation in the compute container.
-- If anisotropic scores are plausible, update milestone to `core_claim_plus`.
-- Consider structural FEM results if the next expansion succeeds and CPU/runtime remains manageable.
+- Full structural FEM reproductions and broader element sweeps remain possible future extensions.
+- Implementing and scoring the recurrent baselines from `03_RNN` would add another comparison axis.
 
 ## Issues
 
@@ -33,4 +45,4 @@ constitutive network and better than the recurrent-baseline `1e-5` order.
 ## Deviations from Paper
 
 - This first reproduction uses the authors' released trained checkpoint rather than retraining the full 10,000-epoch model. The algorithm and data are unchanged; this is a compute-saving use of released artifacts for the first verification run.
-- The first benchmark is reduced to the isotropic material-point evaluation on element 53. The paper also reports anisotropic material-point and full finite-element structural evaluations, which remain future expansion targets.
+- The reproduced benchmark uses element 53 for isotropic and anisotropic material-point evaluation. The paper also reports full finite-element structural evaluations, which remain future expansion targets.
