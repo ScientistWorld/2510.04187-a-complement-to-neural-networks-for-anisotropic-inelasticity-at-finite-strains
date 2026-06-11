@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "plain_linn": {
+          "normalized_mse": 2.7280564185522492e-06,
+          "zero_offplane_shear_rmse": 0.0006307217298419936,
+          "max_abs_error_norm": 0.005296433094027499
+        },
+        "plain_rnn": {
+          "normalized_mse": 3.4298916402759296e-06,
+          "zero_offplane_shear_rmse": 0.00027557594353703064,
+          "max_abs_error_norm": 0.005921897209173019
+        }
+      }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "plain_linn": {
+          "normalized_mse": 5.3736947304793834e-06,
+          "zero_offplane_shear_rmse": 0.0008055784522150625,
+          "max_abs_error_norm": 0.008957812048439782
+        },
+        "plain_rnn": {
+          "normalized_mse": 4.743194617667367e-06,
+          "zero_offplane_shear_rmse": 0.00023385749829006358,
+          "max_abs_error_norm": 0.006239312248530858
+        }
+      }
+    }
+  }
+}
