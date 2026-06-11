@@ -2,8 +2,9 @@
 """Run the released constitutive-network method on material-point histories.
 
 This is a thin, non-plotting wrapper around the paper's own JAX/Flax
-implementation. It loads the released trained checkpoint, evaluates both
-available inference variants, and writes plain CSV artifacts for eval/.
+implementation. It loads either the released trained checkpoint or a compatible
+checkpoint supplied with --checkpoint-root, evaluates both available inference
+variants, and writes plain CSV artifacts for eval/.
 """
 
 from __future__ import annotations
@@ -256,6 +257,11 @@ def main() -> None:
             "entries": entries,
         }
     manifest = {"experiments": experiments}
+    if checkpoint_root is not None:
+        try:
+            manifest["checkpoint_root"] = str(checkpoint_root.relative_to(WORKSPACE))
+        except ValueError:
+            manifest["checkpoint_root"] = str(checkpoint_root)
     output.mkdir(parents=True, exist_ok=True)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Wrote predictions and manifest under {output}")

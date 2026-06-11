@@ -16,4 +16,4 @@
 - Corrected the LiNN off-plane shear reference so exact zero shear is only credited to the exponential-map variant.
 
 ## Stop Justification
-- Not stopping yet; next job will smoke-test scaled retraining and refresh official scores.
+- Not stopping yet; the previous scaled retraining job trained successfully but scored the released checkpoint because `--checkpoint-root` was missing from the direct inference call. The next job reruns the scaled scoring path with the fixed script.

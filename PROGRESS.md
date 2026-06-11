@@ -56,12 +56,14 @@ claim holds across two material regimes and three released material points.
 - Full structural FEM reproductions remain possible future extensions.
 - Implementing and scoring the recurrent baselines from `03_RNN` would add another comparison axis.
 - A scaled retraining smoke job is queued next on the CPU test node; it writes `scoring/scaled_retraining_scores.json` separately, then refreshes the official released-checkpoint scores in `scoring/scores.json`.
+- CPU job `1a677470-f1a` completed training and refreshed the released-checkpoint scores, but the scaled inference call used an environment variable that only `scripts/method.sh` consumes. The direct `run_constitutive_eval.py` call therefore fell back to the released checkpoint; its scaled score file was removed and the job script now passes `--checkpoint-root` explicitly.
 
 ## Issues
 
 - CPU smoke job `f693e716-1f6` failed after model inference because `method/run_constitutive_eval.py` tried to call `relative_to(WORKSPACE)` on a relative output path after changing into the upstream code directory. The fix normalizes `--release` and `--output` to absolute workspace paths before inference.
 - The anisotropic reference target originally reused the isotropic `1e-6` loss order. The paper text is more cautious for anisotropy, so `scoring/reference.json` now uses an anisotropic `1e-5` order target and keeps off-plane shear as the constraint metric.
 - The reference file also originally gave the LiNN constitutive variant exact zero off-plane shear. The paper states that only the exponential-map variant removes the artificial off-plane shear increase, so the LiNN reference now records a small nonzero off-plane-shear target.
+- CPU job `1a677470-f1a` showed that `scripts/run.sh` did not pass its scaled checkpoint to `method/run_constitutive_eval.py`; the script now uses the explicit `--checkpoint-root` option.
 
 ## Deviations from Paper
 

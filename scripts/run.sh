@@ -14,6 +14,7 @@ set -e
 cd /home/user
 
 rm -rf checkpoints/scaled_constitutive outputs/scaled_method
+rm -f scoring/scaled_retraining_scores.json
 python method/train_scaled_constitutive.py \
   --materials iso \
   --elements 2 \
@@ -22,10 +23,10 @@ python method/train_scaled_constitutive.py \
   --train-epochs 20 \
   --output checkpoints/scaled_constitutive
 
-METHOD_CHECKPOINT_ROOT=checkpoints/scaled_constitutive \
 python method/run_constitutive_eval.py \
   --release data/downloads/NN_Ani_Inelastic \
   --output outputs/scaled_method \
+  --checkpoint-root checkpoints/scaled_constitutive \
   --materials iso \
   --elements 53
 python eval/evaluate_outputs.py \
