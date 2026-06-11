@@ -3,28 +3,28 @@
     "isotropic_material_point": {
       "results": {
         "constitutive_liquid": {
-          "normalized_mse": 3.99129975822904e-07,
-          "zero_offplane_shear_rmse": 1.741261276785239e-05,
-          "max_abs_error_norm": 0.0022695278514153596
+          "normalized_mse": 1.1760674174771416e-06,
+          "zero_offplane_shear_rmse": 6.73092594895761e-05,
+          "max_abs_error_norm": 0.003145636516758615
         },
         "constitutive_expm": {
-          "normalized_mse": 7.057284976318267e-07,
+          "normalized_mse": 1.7376274085791556e-06,
           "zero_offplane_shear_rmse": 0.0,
-          "max_abs_error_norm": 0.003439203401841877
+          "max_abs_error_norm": 0.003850202027336614
         }
       }
     },
     "anisotropic_material_point": {
       "results": {
         "constitutive_liquid": {
-          "normalized_mse": 3.8043469443932573e-06,
-          "zero_offplane_shear_rmse": 1.5930189251181453e-05,
-          "max_abs_error_norm": 0.006537553064718134
+          "normalized_mse": 8.837641823822825e-06,
+          "zero_offplane_shear_rmse": 5.4277723226386984e-05,
+          "max_abs_error_norm": 0.009061810800259988
         },
         "constitutive_expm": {
-          "normalized_mse": 4.389992142350461e-06,
+          "normalized_mse": 1.4439445067111194e-05,
           "zero_offplane_shear_rmse": 0.0,
-          "max_abs_error_norm": 0.007412440725364174
+          "max_abs_error_norm": 0.011917455929317497
         }
       }
     }
