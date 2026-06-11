@@ -9,14 +9,22 @@
 
 ## Results
 
-No reproduced numbers have been claimed yet. The first job will run the method
-and compare generated scores against the reference schema.
+CPU job `0755a0d1-1c1` completed the isotropic material-point benchmark on
+element 53:
+
+- `constitutive_liquid`: `normalized_mse = 3.9913e-07`,
+  `zero_offplane_shear_rmse = 1.7413e-05`, `max_abs_error_norm = 0.00227`
+- `constitutive_expm`: `normalized_mse = 7.0573e-07`,
+  `zero_offplane_shear_rmse = 0.0`, `max_abs_error_norm = 0.00344`
+
+These stress errors are within the paper's reported `1e-6` order for the
+constitutive network and better than the recurrent-baseline `1e-5` order.
 
 ## Remaining
 
-- Run the packaged isotropic material-point evaluation in the compute container.
-- Inspect `scoring/scores.json`; if the method errors are plausible and below the recurrent-baseline order of magnitude, update milestone to `core_claim`.
-- Expand to anisotropic material-point histories and/or structural FEM results if budget permits.
+- Run the expanded isotropic + anisotropic material-point evaluation in the compute container.
+- If anisotropic scores are plausible, update milestone to `core_claim_plus`.
+- Consider structural FEM results if the next expansion succeeds and CPU/runtime remains manageable.
 
 ## Issues
 

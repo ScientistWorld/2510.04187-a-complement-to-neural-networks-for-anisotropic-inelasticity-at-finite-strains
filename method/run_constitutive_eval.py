@@ -83,7 +83,7 @@ def _model_dict() -> dict:
     }
 
 
-def _load_iso_history(data_path: Path) -> tuple[jnp.ndarray, np.ndarray]:
+def _load_history(data_path: Path) -> tuple[jnp.ndarray, np.ndarray]:
     raw = np.loadtxt(str(data_path), dtype=float)
     raw[..., 4:7] /= np.sqrt(2.0)
     raw[..., 10:13] *= np.sqrt(2.0)
@@ -92,15 +92,64 @@ def _load_iso_history(data_path: Path) -> tuple[jnp.ndarray, np.ndarray]:
     return inputs, targets
 
 
-def run_iso_element(element: int, output_dir: Path) -> dict:
+def _write_predictions(
+    output_dir: Path,
+    material: str,
+    element: int,
+    targets: np.ndarray,
+    y_liquid: np.ndarray,
+    y_expm: np.ndarray,
+    max_stress: float,
+) -> dict:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = output_dir / f"{material}_element_{element:04d}.csv"
+    columns = (
+        ["step"]
+        + [f"target_{i}" for i in range(6)]
+        + [f"constitutive_liquid_{i}" for i in range(6)]
+        + [f"constitutive_expm_{i}" for i in range(6)]
+    )
+    with csv_path.open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(columns)
+        for step in range(targets.shape[0]):
+            writer.writerow(
+                [step]
+                + targets[step].tolist()
+                + y_liquid[step].tolist()
+                + y_expm[step].tolist()
+            )
+
+    return {
+        "file": str(csv_path.relative_to(WORKSPACE)),
+        "material": material,
+        "element": element,
+        "stress_scale": max_stress,
+        "methods": ["constitutive_liquid", "constitutive_expm"],
+    }
+
+
+def run_element(material: str, element: int, output_dir: Path) -> dict:
     sys.path.insert(0, str(UPSTREAM_NN))
     os.chdir(UPSTREAM_NN)
-    from TRAINscripts.Train_Liquid_EM import createTrainState as create_liquid
-    from TRAINscripts.Train_expm_integrator import createTrainState as create_expm_integrator
+    if material == "iso":
+        from TRAINscripts.Train_Liquid_EM import createTrainState as create_liquid
+        from TRAINscripts.Train_expm_integrator import createTrainState as create_expm_integrator
+    elif material == "ani":
+        from TRAINscripts.Train_one_fiber_Liquid_EM import createTrainState as create_liquid
+        from TRAINscripts.Train_one_fiber_expm_integrator import createTrainState as create_expm_integrator
+    else:  # pragma: no cover - argparse restricts this
+        raise ValueError(f"Unsupported material: {material}")
 
-    data_dir = UPSTREAM_NN / "DATA" / "PWTEH" / "iso" / "plane"
-    result_dir = UPSTREAM_NN / "RESULTS" / "PWTEH" / "iso" / "plane"
-    inputs, targets = _load_iso_history(data_dir / f"element_{element}.txt")
+    data_dir = UPSTREAM_NN / "DATA" / "PWTEH" / material / "plane"
+    result_dir = UPSTREAM_NN / "RESULTS" / "PWTEH" / material / "plane"
+    inputs, targets = _load_history(data_dir / f"element_{element}.txt")
+    if material == "ani":
+        vec = jnp.array([1.0, 1.0, 0.0])
+        vec = vec / jnp.linalg.norm(vec)
+        batch, steps, _ = inputs.shape
+        vec_bt3 = jnp.broadcast_to(vec, (batch, steps, vec.shape[0]))
+        inputs = jnp.concatenate([inputs, vec_bt3], axis=-1)
     max_stress = _load_max_stress(result_dir / "normalization_value.txt")
 
     with (result_dir / "checkpoint.pkl").open("rb") as handle:
@@ -162,38 +211,14 @@ def run_iso_element(element: int, output_dir: Path) -> dict:
     )
     y_expm = np.asarray(y_expm[0]) * max_stress
 
-    output_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = output_dir / f"iso_element_{element:04d}.csv"
-    columns = (
-        ["step"]
-        + [f"target_{i}" for i in range(6)]
-        + [f"constitutive_liquid_{i}" for i in range(6)]
-        + [f"constitutive_expm_{i}" for i in range(6)]
-    )
-    with csv_path.open("w", newline="") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(columns)
-        for step in range(targets.shape[0]):
-            writer.writerow(
-                [step]
-                + targets[step].tolist()
-                + y_liquid[step].tolist()
-                + y_expm[step].tolist()
-            )
-
-    return {
-        "file": str(csv_path.relative_to(WORKSPACE)),
-        "material": "iso",
-        "element": element,
-        "stress_scale": max_stress,
-        "methods": ["constitutive_liquid", "constitutive_expm"],
-    }
+    return _write_predictions(output_dir, material, element, targets, y_liquid, y_expm, max_stress)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--release", type=Path, default=WORKSPACE / "data" / "downloads" / "NN_Ani_Inelastic")
     parser.add_argument("--output", type=Path, default=WORKSPACE / "outputs" / "method")
+    parser.add_argument("--materials", choices=("iso", "ani"), nargs="+", default=["iso"])
     parser.add_argument("--elements", type=int, nargs="+", default=[53])
     args = parser.parse_args()
 
@@ -208,15 +233,16 @@ def main() -> None:
     _prepare_upstream_links(release)
 
     predictions_dir = output / "predictions"
-    entries = [run_iso_element(element, predictions_dir) for element in args.elements]
-    manifest = {
-        "experiments": {
-            "isotropic_material_point": {
-                "description": "PWTEH isotropic plane-strain material-point stress prediction.",
-                "entries": entries,
-            }
+    experiments = {}
+    for material in args.materials:
+        entries = [run_element(material, element, predictions_dir) for element in args.elements]
+        exp_name = "isotropic_material_point" if material == "iso" else "anisotropic_material_point"
+        descriptor = "isotropic" if material == "iso" else "anisotropic"
+        experiments[exp_name] = {
+            "description": f"PWTEH {descriptor} plane-strain material-point stress prediction.",
+            "entries": entries,
         }
-    }
+    manifest = {"experiments": experiments}
     output.mkdir(parents=True, exist_ok=True)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Wrote predictions and manifest under {output}")

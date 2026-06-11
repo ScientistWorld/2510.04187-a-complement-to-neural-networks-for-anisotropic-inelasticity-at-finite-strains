@@ -28,5 +28,6 @@ spurious out-of-plane shear in the isotropic plane-strain case.
 Run `scripts/method.sh` to write prediction artifacts under `outputs/method/`.
 Then run `scripts/evaluate.sh outputs/method`. The evaluator reads only those
 artifacts and writes `scoring/scores.json`; it does not import or call
-`method/`. The first benchmark evaluates isotropic element 53, matching the
-released held-out example used by the authors' evaluation script.
+`method/`. The material-point benchmarks evaluate element 53 for the isotropic
+and anisotropic released held-out examples used by the authors' evaluation
+scripts.

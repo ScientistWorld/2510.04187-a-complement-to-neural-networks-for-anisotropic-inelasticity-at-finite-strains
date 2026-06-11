@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - CPU smoke job `f693e716-1f6` loaded the released checkpoint and reached the prediction-writing stage, then failed while creating the manifest from a relative output path.
 - Fixed the wrapper to resolve relative release and output paths against the workspace root before changing into the upstream code directory.
 
+### [2026-06-11 23:35] - core_claim
+- CPU job `0755a0d1-1c1` completed the released isotropic constitutive-network evaluation end to end.
+- Reproduced held-out element 53 with normalized MSE `3.9913e-07` for the LiNN-assisted constitutive output and `7.0573e-07` for the exponential-map integrator.
+- Verified the off-plane shear constraint: normalized RMSE `1.7413e-05` for LiNN output and exactly `0.0` for the exponential-map integrator.
+
 ## Stop Justification
-- Not stopped. A CPU test job is being submitted to verify the packaged method and evaluator inside the compute container.
+- Not stopped. The core claim is reproduced on the isotropic material-point setting; an anisotropic material-point expansion is being submitted next.
