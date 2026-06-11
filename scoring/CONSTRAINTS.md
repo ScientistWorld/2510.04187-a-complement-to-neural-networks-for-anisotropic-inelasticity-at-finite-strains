@@ -3,15 +3,16 @@
 ## Data
 
 Use the PWTEH material-point histories supplied by the Zenodo release for this
-benchmark. Do not add external finite-element simulations, extra labeled
-stress-strain histories, or alternative test elements when reporting the
-`isotropic_material_point` score.
+benchmark. Do not add external finite-element simulations or extra labeled
+stress-strain histories when reporting the material-point scores.
 
 ## Evaluation Split
 
-Element 53 is the fixed held-out isotropic plane-strain evaluation history for
-the first benchmark. Do not tune hyperparameters on this element and do not
-replace it with easier histories.
+Elements 53, 111, and 777 are the fixed material-point evaluation histories for
+the isotropic and anisotropic benchmarks. Element 53 is the paper's held-out
+example from the released evaluation scripts; elements 111 and 777 extend the
+same released benchmark family. Do not tune hyperparameters on these elements
+and do not replace them with easier histories.
 
 ## Output Contract
 
@@ -21,7 +22,7 @@ scientist's method implementation directly.
 
 ## Compliance Checklist
 
-- [ ] Uses the released PWTEH isotropic element data for this benchmark.
-- [ ] Reports scores on element 53 without substituting another test path.
+- [ ] Uses the released PWTEH element data for these benchmarks.
+- [ ] Reports scores on elements 53, 111, and 777 without substituting easier paths.
 - [ ] Writes prediction artifacts under `outputs/` and scores them with `scripts/evaluate.sh`.
 - [ ] Does not modify `eval/` to import from `method/`.

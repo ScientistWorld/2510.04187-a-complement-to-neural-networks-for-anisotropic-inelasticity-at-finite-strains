@@ -7,6 +7,7 @@
 - `method/run_constitutive_eval.py` wraps the paper's released isotropic constitutive checkpoint and writes prediction CSVs without plotting.
 - The same wrapper also evaluates the released anisotropic one-fiber checkpoint with the paper's fixed fiber direction feature.
 - `eval/evaluate_outputs.py` reads only method artifacts and writes `scoring/scores.json`.
+- Audit on 2026-06-11 confirmed that `method/` calls the released ICNN/IMNN/LiNN constitutive implementation and checkpoints, while `eval/` only reads CSV artifacts and computes independent metrics.
 
 ## Results
 
@@ -48,4 +49,4 @@ the off-plane shear constraint exact.
 ## Deviations from Paper
 
 - This first reproduction uses the authors' released trained checkpoint rather than retraining the full 10,000-epoch model. The algorithm and data are unchanged; this is a compute-saving use of released artifacts for the first verification run.
-- The reproduced benchmark uses element 53 for isotropic and anisotropic material-point evaluation. The paper also reports full finite-element structural evaluations, which remain future expansion targets.
+- The reproduced benchmark currently has completed scores for element 53 for isotropic and anisotropic material-point evaluation. The submitted sweep expands this to elements 53, 111, and 777. The paper also reports full finite-element structural evaluations, which remain future expansion targets.
