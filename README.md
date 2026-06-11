@@ -117,9 +117,10 @@ spurious out-of-plane shear in the isotropic plane-strain case.
 Run `scripts/method.sh` to write prediction artifacts under `outputs/method/`.
 Then run `scripts/evaluate.sh outputs/method`. The evaluator reads only those
 artifacts and writes `scoring/scores.json`; it does not import or call
-`method/`. The material-point benchmarks evaluate element 53 for the isotropic
-and anisotropic released held-out examples used by the authors' evaluation
-scripts.
+`method/`. The material-point benchmarks evaluate element 53, the released
+held-out example used by the authors' evaluation scripts, together with
+elements 111 and 777 as an additional material-point sweep. Metrics are
+averaged across the evaluated elements for each material setting.
 
 ---
 
@@ -155,12 +156,32 @@ scripts.
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 00:00] - core_claim
+- Existing released-checkpoint material-point runs reproduce the paper's core
+  stress-prediction claim on isotropic and anisotropic element 53.
+- Prepared an expanded element sweep for a CPU test job; milestone remains
+  `core_claim` until those fresh scores return.
+
+### [2026-06-11 23:27] - core_claim_plus
+- CPU job `8b8ab3a9-016` successfully reran the released constitutive ICNN/IMNN/LiNN networks on isotropic and anisotropic PWTEH elements 53, 111, and 777.
+- The expanded material-point suite preserves the core stress-accuracy claim and off-plane shear constraint across both material regimes.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

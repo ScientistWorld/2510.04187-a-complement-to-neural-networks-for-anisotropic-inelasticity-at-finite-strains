@@ -15,4 +15,4 @@
 - The expanded material-point suite preserves the core stress-accuracy claim and off-plane shear constraint across both material regimes.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: material-point core claim is reproduced on multiple elements and both isotropic/anisotropic settings. Structural FEM packaging remains a larger future extension.
+- Completed at milestone `core_claim_plus`.
