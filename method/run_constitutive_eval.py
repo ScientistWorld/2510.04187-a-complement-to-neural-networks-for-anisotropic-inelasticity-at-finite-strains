@@ -197,14 +197,17 @@ def main() -> None:
     parser.add_argument("--elements", type=int, nargs="+", default=[53])
     args = parser.parse_args()
 
-    release = args.release.resolve()
+    release = args.release if args.release.is_absolute() else WORKSPACE / args.release
+    release = release.resolve()
+    output = args.output if args.output.is_absolute() else WORKSPACE / args.output
+    output = output.resolve()
     if not release.exists():
         raise FileNotFoundError(
             f"Missing Zenodo release at {release}. Run scripts/download.sh before submitting jobs."
         )
     _prepare_upstream_links(release)
 
-    predictions_dir = args.output / "predictions"
+    predictions_dir = output / "predictions"
     entries = [run_iso_element(element, predictions_dir) for element in args.elements]
     manifest = {
         "experiments": {
@@ -214,9 +217,9 @@ def main() -> None:
             }
         }
     }
-    args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"Wrote predictions and manifest under {args.output}")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"Wrote predictions and manifest under {output}")
 
 
 if __name__ == "__main__":

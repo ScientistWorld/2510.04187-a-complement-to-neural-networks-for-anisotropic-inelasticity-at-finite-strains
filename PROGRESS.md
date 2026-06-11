@@ -20,7 +20,7 @@ and compare generated scores against the reference schema.
 
 ## Issues
 
-- None currently. The first run still needs to validate dependency compatibility with the released JAX/Flax checkpoint.
+- CPU smoke job `f693e716-1f6` failed after model inference because `method/run_constitutive_eval.py` tried to call `relative_to(WORKSPACE)` on a relative output path after changing into the upstream code directory. The fix normalizes `--release` and `--output` to absolute workspace paths before inference.
 
 ## Deviations from Paper
 

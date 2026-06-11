@@ -72,6 +72,9 @@ outputs/
 logs/
 tmp/*
 !tmp/.gitkeep
+jobs/
+method/upstream/01_NN/DATA
+method/upstream/01_NN/RESULTS
 .venv/
 venv/
 env/
