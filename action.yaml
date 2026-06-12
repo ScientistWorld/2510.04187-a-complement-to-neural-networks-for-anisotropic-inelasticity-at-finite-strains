@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Regenerate frozen final-method predictions, then run evaluate_train.sh and evaluate_test.sh to populate split scores."
+notes: "Even/odd timestep split over PWTEH elements 53/111/777; 16 train metrics, 16 test metrics; max nonzero train-test relative gap 4.5%, no nulls; expm off-plane shear is exactly zero but not saturated across methods."
