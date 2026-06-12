@@ -105,24 +105,22 @@ steps that may be hidden by an average.
 
 ## Baselines and Targets
 
-The paper reports stress-prediction losses on the order of `1e-6` for its
-constitutive network on the isotropic material setting and evaluates two plain
-recurrent baselines, an Elman-style RNN and a plain LiNN, whose losses are on
-the order of `1e-5`. For the anisotropic setting, the text emphasizes stable
-and physically consistent constitutive predictions despite larger shear errors,
-while the plain recurrent baselines show oscillatory shear responses. It reports
-stress normalization scales of `1406.429 MPa` for isotropic data and
-`1014.538 MPa` for anisotropic data.
+The benchmark target is low normalized stress error while maintaining response
+constraints that should hold for the evaluated plane-strain histories. The
+paper's reported material-point stress errors are in the `1e-6` to `1e-5`
+range depending on material setting and comparison method. It reports stress
+normalization scales of `1406.429 MPa` for isotropic data and `1014.538 MPa`
+for anisotropic data.
 
 ## Evaluation Protocol
 
 Run `scripts/method.sh` to write prediction artifacts under `outputs/method/`.
 Then run `scripts/evaluate.sh outputs/method`. The evaluator reads only those
-artifacts and writes `scoring/scores.json`; it does not import or call
-`method/`. The material-point benchmarks evaluate element 53, the released
-held-out example used by the authors' evaluation scripts, together with
-elements 111 and 777 as an additional material-point sweep. Metrics are
-averaged across the evaluated elements for each material setting.
+prediction artifacts and the released ground-truth histories, then writes
+`scoring/scores.json`; it does not import or call `method/`. The material-point
+benchmarks evaluate element 53, the released held-out example, together with
+elements 111 and 777 as an additional material-point sweep. Metrics are averaged
+across the evaluated elements for each material setting.
 
 ---
 
@@ -334,6 +332,58 @@ averaged across the evaluated elements for each material setting.
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-12 00:18] - secondary_claims
+- Ran the train/test split scoring job for the frozen final method.
+- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` cover both material-point experiments, both constitutive variants, and all active split metrics with no nulls.
+- Verified the split is not byte-identical: the even/odd timestep scores differ by at most 4.5% on nonzero metrics, so the held-out slice is calibrated rather than collapsed.
+
+### [2026-06-11 23:34] - core_claim_plus
+- Reproduced the released constitutive inference path on isotropic and anisotropic material-point histories.
+- Scored the fixed element suite on elements 53, 111, and 777 with method-independent evaluation artifacts.
+- Added a scaled two-stage retraining path for the next compute job to verify the paper's training computation under the available budget.
+
+### [2026-06-11 23:37] - core_claim_plus
+- Audited the carried-over workspace after milestone reset and restored `core_claim_plus`.
+- Verified that the method path uses the paper's released ICNN/IMNN/LiNN constitutive implementation and that evaluation reads prediction artifacts without importing `method/`.
+- Corrected the anisotropic reference loss target to the paper's `1e-5` order rather than reusing the isotropic `1e-6` order.
+- Corrected the LiNN off-plane shear reference so exact zero shear is only credited to the exponential-map variant.
+
+### [2026-06-11 23:52] - core_claim_plus
+- Completed a corrected scaled two-stage retraining smoke run from the paper's upstream training step.
+- Confirmed the scaled checkpoint is evaluated through the same artifact-based evaluator; the low held-out score reflects the intentionally tiny 20-epoch/two-element run.
+- Added a reusable converter for the paper's released RNN and LiNN baseline predictions; baseline scoring is queued next.
+
+### [2026-06-11 23:58] - secondary_claims
+- Verified the recurrent-baseline converter in the packaged CPU container.
+- Scored the paper's released plain RNN and LiNN baseline artifacts for isotropic and anisotropic material-point experiments.
+- Queued a final CPU smoke run of `scripts/reproduce.sh` to verify the packaged end-to-end reproduction path after adding baseline scoring.
+
+### [2026-06-12 00:02] - secondary_claims
+- Verified the full packaged `scripts/reproduce.sh` path in the compute container.
+- The script regenerated recurrent-baseline artifacts, released-checkpoint method predictions, `scoring/baseline_scores.json`, and `scoring/scores.json`.
+- `python validate.py --compare` passed after the end-to-end run.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 9 total (8 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 00:27] - secondary_claims
+- Completed final gym verification.
+- Hardened the reusable evaluator to load released ground-truth histories instead of trusting artifact target columns.
+- Removed method-specific wording from strict method-agnostic evaluation documentation.
+- Verified download URLs, import separation, train/test split consistency, and scoring validation.
+
+### [2026-06-12 00:22] - secondary_claims
+- Added the missing `temporal_derivative_mse` output to the reusable evaluator.
+- Refreshed method and recurrent-baseline score JSONs so all active reference metrics have reproduced values.
+- Reset `scripts/run.sh` to the final packaged `scripts/reproduce.sh` smoke path and verified `python validate.py --compare` passes.
 
 ### [2026-06-12 00:18] - secondary_claims
 - Ran the train/test split scoring job for the frozen final method.
