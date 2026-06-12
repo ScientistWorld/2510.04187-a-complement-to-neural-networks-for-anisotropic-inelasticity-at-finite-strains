@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "Run the full packaged scripts/reproduce.sh path after recurrent baseline scoring was verified."
+notes: "Full packaged reproduce.sh path passed; material-point core results and recurrent baseline comparison are reproduced."

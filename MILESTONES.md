@@ -25,5 +25,10 @@
 - Scored the paper's released plain RNN and LiNN baseline artifacts for isotropic and anisotropic material-point experiments.
 - Queued a final CPU smoke run of `scripts/reproduce.sh` to verify the packaged end-to-end reproduction path after adding baseline scoring.
 
+### [2026-06-12 00:02] - secondary_claims
+- Verified the full packaged `scripts/reproduce.sh` path in the compute container.
+- The script regenerated recurrent-baseline artifacts, released-checkpoint method predictions, `scoring/baseline_scores.json`, and `scoring/scores.json`.
+- `python validate.py --compare` passed after the end-to-end run.
+
 ## Stop Justification
-- Not stopping yet; next job verifies the full packaged `scripts/reproduce.sh` path now that method and baseline scoring both work independently.
+- Stopping at `secondary_claims`: material-point core results are reproduced across isotropic and anisotropic settings, recurrent baseline artifacts are scored, and the packaged end-to-end reproduction script has been verified. Full structural FEM results remain a larger future extension.
