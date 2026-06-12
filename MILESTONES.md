@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 00:18] - secondary_claims
+- Ran the train/test split scoring job for the frozen final method.
+- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` cover both material-point experiments, both constitutive variants, and all active split metrics with no nulls.
+- Verified the split is not byte-identical: the even/odd timestep scores differ by at most 4.5% on nonzero metrics, so the held-out slice is calibrated rather than collapsed.
+
 ### [2026-06-11 23:34] - core_claim_plus
 - Reproduced the released constitutive inference path on isotropic and anisotropic material-point histories.
 - Scored the fixed element suite on elements 53, 111, and 777 with method-independent evaluation artifacts.
