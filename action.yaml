@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Actual released constitutive method and recurrent baselines run and score through independent evaluators; split scores add 16 train and 16 test metrics with max nonzero train-test gap 4.5%; no nulls."
+notes: "Verified Zenodo fetches and fixed data/downloads placeholder tracking for fresh clones."
