@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 00:32] - secondary_claims
+- Re-audited the completed workspace after handoff.
+- Confirmed `python validate.py --compare` still passes and the implementation uses the paper's released ICNN/IMNN/LiNN constitutive path rather than a surrogate.
+- Clarified that proposed-method scores use elements 53, 111, and 777, while released recurrent-baseline artifacts only contain elements 53 and 111.
+
 ### [2026-06-12 00:27] - secondary_claims
 - Completed final gym verification.
 - Hardened the reusable evaluator to load released ground-truth histories instead of trusting artifact target columns.

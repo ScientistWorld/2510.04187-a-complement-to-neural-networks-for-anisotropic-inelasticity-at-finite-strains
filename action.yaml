@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed; evaluator hardened and method-agnostic docs cleaned."
+notes: "Final audit passed; method uses released ICNN/IMNN/LiNN constitutive implementation, validation passes, and baseline artifact coverage is documented."

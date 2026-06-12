@@ -13,6 +13,7 @@
 - Added `method/train_scaled_constitutive.py`, a budgeted two-stage retraining wrapper that keeps the paper's upstream ICNN/IMNN/LiNN training step intact while reducing epochs and element count for cluster smoke tests.
 - Added a recurrent-baseline artifact converter in `baseline/` for the paper's released RNN and LiNN baseline predictions.
 - `scripts/baseline.sh` now converts and scores the paper's released plain RNN and LiNN baseline artifacts through the same independent evaluator.
+- The proposed-method fixed suite scores elements 53, 111, and 777. The released recurrent-baseline artifacts only include elements 53 and 111, so baseline scoring is intentionally limited to those shipped files.
 
 ## Results
 
@@ -96,6 +97,7 @@ contract matches all active metrics in `scoring/reference.json`. A follow-up
 - CPU job `1a677470-f1a` showed that `scripts/run.sh` did not pass its scaled checkpoint to `method/run_constitutive_eval.py`; the script now uses the explicit `--checkpoint-root` option.
 - The bare login-node Python lacks NumPy, so `scripts/baseline.sh` must be verified in the packaged compute container rather than run directly on the login node.
 - The same login-node NumPy limitation prevented running `eval/evaluate_outputs.py` directly after the final metric-contract edit. The saved JSON files were refreshed from existing CSV artifacts with a standard-library pass using the same formulas; the committed evaluator remains the canonical container path.
+- The released recurrent-baseline directories contain only two material-point histories per material, so `baseline_scores.json` cannot cover element 777 without regenerating or fabricating a missing baseline artifact. This is documented as a baseline-only exception to the proposed-method fixed suite.
 
 ## Deviations from Paper
 
