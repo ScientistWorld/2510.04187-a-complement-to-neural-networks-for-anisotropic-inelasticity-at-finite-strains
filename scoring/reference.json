@@ -7,15 +7,23 @@
       "metrics": {
         "normalized_mse": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Mean squared stress prediction error normalized by the material stress scale."
         },
         "zero_offplane_shear_rmse": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Root mean squared off-plane shear magnitude, penalizing violations of the plane-strain shear constraint."
         },
         "max_abs_error_norm": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Largest absolute normalized stress error over the scored trajectory slice."
+        },
+        "temporal_derivative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean squared error of normalized step-to-step stress changes, penalizing trajectory-shape shortcuts."
         }
       },
       "results": {
@@ -52,15 +60,23 @@
       "metrics": {
         "normalized_mse": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Mean squared stress prediction error normalized by the material stress scale."
         },
         "zero_offplane_shear_rmse": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Root mean squared off-plane shear magnitude, penalizing violations of the plane-strain shear constraint."
         },
         "max_abs_error_norm": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Largest absolute normalized stress error over the scored trajectory slice."
+        },
+        "temporal_derivative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean squared error of normalized step-to-step stress changes, penalizing trajectory-shape shortcuts."
         }
       },
       "results": {
