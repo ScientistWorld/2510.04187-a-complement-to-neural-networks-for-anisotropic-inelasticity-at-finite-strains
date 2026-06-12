@@ -97,8 +97,7 @@ normalization value for the material setting. Lower is better.
 
 The constraint metric is `zero_offplane_shear_rmse`, the normalized root mean
 square of the two off-plane shear predictions. Lower is better; this checks
-whether the evaluated isotropic plane-strain response avoids spurious shear
-components.
+whether the evaluated plane-strain responses avoid spurious shear components.
 
 `max_abs_error_norm` reports the largest componentwise normalized absolute error
 over the evaluated history. Lower is better and it exposes occasional unstable
@@ -107,10 +106,13 @@ steps that may be hidden by an average.
 ## Baselines and Targets
 
 The paper reports stress-prediction losses on the order of `1e-6` for its
-constitutive network on the isotropic material setting and recurrent baselines
-on the order of `1e-5`. It also reports an isotropic stress normalization scale
-of `1406.429 MPa` and emphasizes that the physical constitutive form avoids
-spurious out-of-plane shear in the isotropic plane-strain case.
+constitutive network on the isotropic material setting and evaluates two plain
+recurrent baselines, an Elman-style RNN and a plain LiNN, whose losses are on
+the order of `1e-5`. For the anisotropic setting, the text emphasizes stable
+and physically consistent constitutive predictions despite larger shear errors,
+while the plain recurrent baselines show oscillatory shear responses. It reports
+stress normalization scales of `1406.429 MPa` for isotropic data and
+`1014.538 MPa` for anisotropic data.
 
 ## Evaluation Protocol
 
@@ -176,12 +178,48 @@ averaged across the evaluated elements for each material setting.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 18m | **GPU**: 0.0h
+- **Jobs**: 8 total (7 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 23:34] - core_claim_plus
+- Reproduced the released constitutive inference path on isotropic and anisotropic material-point histories.
+- Scored the fixed element suite on elements 53, 111, and 777 with method-independent evaluation artifacts.
+- Added a scaled two-stage retraining path for the next compute job to verify the paper's training computation under the available budget.
+
+### [2026-06-11 23:37] - core_claim_plus
+- Audited the carried-over workspace after milestone reset and restored `core_claim_plus`.
+- Verified that the method path uses the paper's released ICNN/IMNN/LiNN constitutive implementation and that evaluation reads prediction artifacts without importing `method/`.
+- Corrected the anisotropic reference loss target to the paper's `1e-5` order rather than reusing the isotropic `1e-6` order.
+- Corrected the LiNN off-plane shear reference so exact zero shear is only credited to the exponential-map variant.
+
+### [2026-06-11 23:52] - core_claim_plus
+- Completed a corrected scaled two-stage retraining smoke run from the paper's upstream training step.
+- Confirmed the scaled checkpoint is evaluated through the same artifact-based evaluator; the low held-out score reflects the intentionally tiny 20-epoch/two-element run.
+- Added a reusable converter for the paper's released RNN and LiNN baseline predictions; baseline scoring is queued next.
+
+### [2026-06-11 23:58] - secondary_claims
+- Verified the recurrent-baseline converter in the packaged CPU container.
+- Scored the paper's released plain RNN and LiNN baseline artifacts for isotropic and anisotropic material-point experiments.
+- Queued a final CPU smoke run of `scripts/reproduce.sh` to verify the packaged end-to-end reproduction path after adding baseline scoring.
+
+### [2026-06-12 00:02] - secondary_claims
+- Verified the full packaged `scripts/reproduce.sh` path in the compute container.
+- The script regenerated recurrent-baseline artifacts, released-checkpoint method predictions, `scoring/baseline_scores.json`, and `scoring/scores.json`.
+- `python validate.py --compare` passed after the end-to-end run.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `secondary_claims`.

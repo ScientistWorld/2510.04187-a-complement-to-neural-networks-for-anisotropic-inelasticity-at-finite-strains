@@ -31,4 +31,4 @@
 - `python validate.py --compare` passed after the end-to-end run.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: material-point core results are reproduced across isotropic and anisotropic settings, recurrent baseline artifacts are scored, and the packaged end-to-end reproduction script has been verified. Full structural FEM results remain a larger future extension.
+- Completed at milestone `secondary_claims`.
