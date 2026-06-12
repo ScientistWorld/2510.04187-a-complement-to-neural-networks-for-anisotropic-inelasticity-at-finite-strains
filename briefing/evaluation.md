@@ -25,10 +25,12 @@ for anisotropic data.
 
 ## Evaluation Protocol
 
-Run `scripts/method.sh` to write prediction artifacts under `outputs/method/`.
-Then run `scripts/evaluate.sh outputs/method`. The evaluator reads only those
-prediction artifacts and the released ground-truth histories, then writes
-`scoring/scores.json`; it does not import or call `method/`. The material-point
-benchmarks evaluate element 53, the released held-out example, together with
-elements 111 and 777 as an additional material-point sweep. Metrics are averaged
-across the evaluated elements for each material setting.
+An evaluated system must write prediction artifacts in the standard output
+format: a `manifest.json` file plus one CSV per material-point trajectory. Run
+`scripts/evaluate.sh <output_dir>` on that artifact directory. The evaluator
+reads only those prediction artifacts and the released ground-truth histories,
+then writes `scoring/scores.json`; it does not import or call any submitted
+solution code. The material-point benchmarks evaluate element 53, the released
+held-out example, together with elements 111 and 777 as an additional
+material-point sweep. Metrics are averaged across the evaluated elements for
+each material setting.

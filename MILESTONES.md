@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-12 00:35] - secondary_claims
+- Completed final verification pass.
+- Reworded the strict evaluation briefing to describe the generic artifact interface rather than the paper method script.
+- Confirmed the Zenodo download URLs return HTTP 200 and no fetched `data/downloads/` artifacts are tracked in Git.
+- Added notes explaining that `reference.json` material-point targets are paper-reported order-of-magnitude values.
+
 ### [2026-06-12 00:32] - secondary_claims
 - Re-audited the completed workspace after handoff.
 - Confirmed `python validate.py --compare` still passes and the implementation uses the paper's released ICNN/IMNN/LiNN constitutive path rather than a surrogate.

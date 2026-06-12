@@ -2,6 +2,7 @@
   "experiments": {
     "isotropic_material_point": {
       "description": "PWTEH isotropic plane-strain material-point stress prediction; paper reports constitutive-network losses on the order of 1e-6 and recurrent baselines on the order of 1e-5.",
+      "notes": "The paper reports these material-point losses as order-of-magnitude values rather than a complete numeric table for every metric in this gym; the reference entries encode the reported loss scale and stress normalization context.",
       "weight": 0.5,
       "primary_metric": "normalized_mse",
       "metrics": {
@@ -55,6 +56,7 @@
     },
     "anisotropic_material_point": {
       "description": "PWTEH anisotropic plane-strain material-point stress prediction with the released one-fiber setting; paper reports recurrent-baseline losses on the order of 1e-5 and describes the constitutive networks as stable and more physically consistent despite larger anisotropic shear errors.",
+      "notes": "The paper reports these material-point losses as order-of-magnitude values rather than a complete numeric table for every metric in this gym; the reference entries encode the reported loss scale and stress normalization context.",
       "weight": 0.5,
       "primary_metric": "normalized_mse",
       "metrics": {
