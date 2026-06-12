@@ -37,10 +37,13 @@ def _metrics(targets: np.ndarray, preds: np.ndarray, stress_scale: float) -> dic
     norm_error = (preds - targets) / scale
     normalized_mse = float(np.mean(norm_error**2))
     offplane = preds[:, 4:6] / scale
+    target_delta = np.diff(targets, axis=0) / scale
+    pred_delta = np.diff(preds, axis=0) / scale
     return {
         "normalized_mse": normalized_mse,
         "zero_offplane_shear_rmse": float(np.sqrt(np.mean(offplane**2))),
         "max_abs_error_norm": float(np.max(np.abs(norm_error))),
+        "temporal_derivative_mse": float(np.mean((pred_delta - target_delta) ** 2)),
     }
 
 

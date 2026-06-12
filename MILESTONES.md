@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 00:22] - secondary_claims
+- Added the missing `temporal_derivative_mse` output to the reusable evaluator.
+- Refreshed method and recurrent-baseline score JSONs so all active reference metrics have reproduced values.
+- Reset `scripts/run.sh` to the final packaged `scripts/reproduce.sh` smoke path and verified `python validate.py --compare` passes.
+
 ### [2026-06-12 00:18] - secondary_claims
 - Ran the train/test split scoring job for the frozen final method.
 - Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` cover both material-point experiments, both constitutive variants, and all active split metrics with no nulls.

@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Verified Zenodo fetches and fixed data/downloads placeholder tracking for fresh clones."
+notes: "Packaged secondary-claim reproduction is complete; refreshed all active scoring metrics and validation passes."

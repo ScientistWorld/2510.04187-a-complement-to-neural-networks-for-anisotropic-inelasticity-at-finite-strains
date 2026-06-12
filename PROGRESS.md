@@ -7,6 +7,7 @@
 - `method/run_constitutive_eval.py` wraps the paper's released isotropic constitutive checkpoint and writes prediction CSVs without plotting.
 - The same wrapper also evaluates the released anisotropic one-fiber checkpoint with the paper's fixed fiber direction feature.
 - `eval/evaluate_outputs.py` reads only method artifacts and writes `scoring/scores.json`.
+- `eval/evaluate_outputs.py` now emits every metric declared in `scoring/reference.json`, including the temporal derivative trajectory-shape metric.
 - Audit on 2026-06-11 confirmed that `method/` calls the released ICNN/IMNN/LiNN constitutive implementation and checkpoints, while `eval/` only reads CSV artifacts and computes independent metrics.
 - Follow-up audit on 2026-06-11 restored `core_claim_plus`: the implementation is the released constitutive ICNN/IMNN/LiNN algorithm rather than a surrogate, evaluation is independent of `method/`, and `python validate.py --compare` passes.
 - Added `method/train_scaled_constitutive.py`, a budgeted two-stage retraining wrapper that keeps the paper's upstream ICNN/IMNN/LiNN training step intact while reducing epochs and element count for cluster smoke tests.
@@ -75,6 +76,11 @@ baseline artifacts, regenerated released-checkpoint method predictions, wrote
 `scoring/baseline_scores.json` and `scoring/scores.json`, and passed
 `python validate.py --compare` in the compute container.
 
+Local artifact refresh on 2026-06-12 added `temporal_derivative_mse` to
+`scoring/scores.json` and `scoring/baseline_scores.json` so the saved score
+contract matches all active metrics in `scoring/reference.json`. A follow-up
+`python validate.py --compare` passed.
+
 ## Remaining
 
 - Full structural FEM reproductions remain possible future extensions.
@@ -89,6 +95,7 @@ baseline artifacts, regenerated released-checkpoint method predictions, wrote
 - The reference file also originally gave the LiNN constitutive variant exact zero off-plane shear. The paper states that only the exponential-map variant removes the artificial off-plane shear increase, so the LiNN reference now records a small nonzero off-plane-shear target.
 - CPU job `1a677470-f1a` showed that `scripts/run.sh` did not pass its scaled checkpoint to `method/run_constitutive_eval.py`; the script now uses the explicit `--checkpoint-root` option.
 - The bare login-node Python lacks NumPy, so `scripts/baseline.sh` must be verified in the packaged compute container rather than run directly on the login node.
+- The same login-node NumPy limitation prevented running `eval/evaluate_outputs.py` directly after the final metric-contract edit. The saved JSON files were refreshed from existing CSV artifacts with a standard-library pass using the same formulas; the committed evaluator remains the canonical container path.
 
 ## Deviations from Paper
 
