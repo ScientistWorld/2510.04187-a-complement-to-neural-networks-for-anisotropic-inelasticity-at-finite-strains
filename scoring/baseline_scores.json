@@ -3,32 +3,32 @@
     "isotropic_material_point": {
       "results": {
         "plain_linn": {
-          "normalized_mse": 2.7280564185522492e-06,
+          "normalized_mse": 2.728056426586015e-06,
           "zero_offplane_shear_rmse": 0.0006307217298419936,
-          "max_abs_error_norm": 0.005296433094027499,
-          "temporal_derivative_mse": 5.0769310638694595e-08
+          "max_abs_error_norm": 0.005296433271782652,
+          "temporal_derivative_mse": 5.076931050917809e-08
         },
         "plain_rnn": {
-          "normalized_mse": 3.4298916402759296e-06,
+          "normalized_mse": 3.4298916350130907e-06,
           "zero_offplane_shear_rmse": 0.00027557594353703064,
-          "max_abs_error_norm": 0.005921897209173019,
-          "temporal_derivative_mse": 5.5751280301110377e-08
+          "max_abs_error_norm": 0.0059218970293130726,
+          "temporal_derivative_mse": 5.5751279285559285e-08
         }
       }
     },
     "anisotropic_material_point": {
       "results": {
         "plain_linn": {
-          "normalized_mse": 5.373694730479384e-06,
+          "normalized_mse": 5.373694711781072e-06,
           "zero_offplane_shear_rmse": 0.0008055784522150625,
-          "max_abs_error_norm": 0.008957812048439782,
-          "temporal_derivative_mse": 3.060382615529362e-07
+          "max_abs_error_norm": 0.008957812028726376,
+          "temporal_derivative_mse": 3.060382677818668e-07
         },
         "plain_rnn": {
-          "normalized_mse": 4.743194617667367e-06,
+          "normalized_mse": 4.7431946042103726e-06,
           "zero_offplane_shear_rmse": 0.00023385749829006358,
-          "max_abs_error_norm": 0.006239312248530858,
-          "temporal_derivative_mse": 2.4955885876196723e-07
+          "max_abs_error_norm": 0.006239312080664083,
+          "temporal_derivative_mse": 2.4955886212525507e-07
         }
       }
     }

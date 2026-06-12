@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-12 00:27] - secondary_claims
+- Completed final gym verification.
+- Hardened the reusable evaluator to load released ground-truth histories instead of trusting artifact target columns.
+- Removed method-specific wording from strict method-agnostic evaluation documentation.
+- Verified download URLs, import separation, train/test split consistency, and scoring validation.
+
 ### [2026-06-12 00:22] - secondary_claims
 - Added the missing `temporal_derivative_mse` output to the reusable evaluator.
 - Refreshed method and recurrent-baseline score JSONs so all active reference metrics have reproduced values.

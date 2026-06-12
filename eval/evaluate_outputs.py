@@ -12,15 +12,36 @@ import numpy as np
 
 
 WORKSPACE = Path(__file__).resolve().parents[1]
+RELEASE_DATA = WORKSPACE / "data" / "downloads" / "NN_Ani_Inelastic" / "01_NN" / "DATA" / "PWTEH"
 
 
-def _read_prediction_csv(path: Path) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+def _resolve_entry_path(outputs: Path, entry_file: str) -> Path:
+    path = Path(entry_file)
+    if path.is_absolute():
+        return path
+    workspace_path = WORKSPACE / path
+    if workspace_path.exists():
+        return workspace_path
+    return outputs / path
+
+
+def _load_targets(material: str, element: int) -> np.ndarray:
+    data_path = RELEASE_DATA / material / "plane" / f"element_{element}.txt"
+    if not data_path.exists():
+        raise FileNotFoundError(
+            f"Missing ground-truth history {data_path}; run scripts/download.sh first"
+        )
+    raw = np.loadtxt(str(data_path), dtype=float)
+    raw[..., 10:13] *= np.sqrt(2.0)
+    return raw[:, 7:13].astype(float)
+
+
+def _read_prediction_csv(path: Path) -> dict[str, np.ndarray]:
     with path.open(newline="") as handle:
         reader = csv.DictReader(handle)
         rows = list(reader)
     if not rows:
         raise ValueError(f"No rows found in {path}")
-    targets = np.array([[float(row[f"target_{i}"]) for i in range(6)] for row in rows], dtype=float)
     fieldnames = set(rows[0].keys())
     methods: dict[str, np.ndarray] = {}
     for field in sorted(fieldnames):
@@ -29,7 +50,9 @@ def _read_prediction_csv(path: Path) -> tuple[np.ndarray, dict[str, np.ndarray]]
         name = field[:-2]
         if all(f"{name}_{i}" in fieldnames for i in range(6)):
             methods[name] = np.array([[float(row[f"{name}_{i}"]) for i in range(6)] for row in rows], dtype=float)
-    return targets, methods
+    if not methods:
+        raise ValueError(f"No method prediction columns found in {path}")
+    return methods
 
 
 def _metrics(targets: np.ndarray, preds: np.ndarray, stress_scale: float) -> dict[str, float]:
@@ -60,9 +83,15 @@ def main() -> None:
     for exp_name, exp in manifest["experiments"].items():
         by_method: dict[str, list[dict[str, float]]] = {}
         for entry in exp["entries"]:
-            csv_path = WORKSPACE / entry["file"]
-            targets, methods = _read_prediction_csv(csv_path)
+            csv_path = _resolve_entry_path(args.outputs, entry["file"])
+            methods = _read_prediction_csv(csv_path)
+            targets = _load_targets(str(entry["material"]), int(entry["element"]))
             for method_name, preds in methods.items():
+                if preds.shape != targets.shape:
+                    raise ValueError(
+                        f"{csv_path} predictions for {method_name} have shape {preds.shape}, "
+                        f"expected {targets.shape} from released ground truth"
+                    )
                 by_method.setdefault(method_name, []).append(
                     _metrics(targets, preds, float(entry["stress_scale"]))
                 )
