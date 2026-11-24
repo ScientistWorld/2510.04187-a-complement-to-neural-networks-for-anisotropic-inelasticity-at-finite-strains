@@ -57,8 +57,10 @@ def _creators(material: str):
 
 
 class ConstitutivePredictor:
-    def __init__(self, variant: str, params_override: dict, norm_override: dict, checkpoint_root: Path | None):
+    def __init__(self, variant: str, params_override: dict, norm_override: dict, checkpoint_root: Path | None,
+                 substeps: int = 1):
         self.variant = variant
+        self.substeps = substeps
         self.params_override = params_override
         self.norm_override = norm_override
         self.checkpoint_root = checkpoint_root
@@ -108,7 +110,16 @@ class ConstitutivePredictor:
         if material == "ani":
             fib = fiber / np.linalg.norm(fiber, axis=-1, keepdims=True)
             x = np.concatenate([x, np.broadcast_to(fib[:, None, :], x.shape[:2] + (3,))], axis=-1)
-        n = x.shape[0]
+        n, steps = x.shape[0], x.shape[1]
+        k = self.substeps
+        if k > 1:  # split every step into k sub-steps, C interpolated linearly from the previous state
+            c = x[..., 1:7]
+            c0 = np.zeros_like(c[:, :1])
+            c0[..., 0:3] = 1.0
+            prev = np.concatenate([c0, c[:, :-1]], axis=1)
+            w = np.arange(1, k + 1) / k
+            cf = (prev[:, :, None, :] + w[None, None, :, None] * (c - prev)[:, :, None, :]).reshape(n, steps * k, 6)
+            x = np.concatenate([np.repeat(x[..., :1] / k, k, axis=1), cf, np.repeat(x[..., 7:], k, axis=1)], axis=-1)
         size = min(chunk, n)
         out = []
         for i in range(0, n, size):
@@ -120,6 +131,8 @@ class ConstitutivePredictor:
             y = np.asarray(f(jnp.asarray(part)))[: size - pad] * norm
             out.append(y)
         y = np.concatenate(out, axis=0)
+        if k > 1:
+            y = y[:, k - 1::k]
         y[..., 3:6] /= SQ2  # sqrt(2) notation -> tensor shear components
         return y
 
@@ -135,6 +148,8 @@ def main() -> None:
     ap.add_argument("--norm-iso", type=float, default=None)
     ap.add_argument("--params-ani", type=Path, default=None)
     ap.add_argument("--norm-ani", type=float, default=None)
+    ap.add_argument("--substeps", type=int, default=1,
+                    help="integrate each input step in k sub-steps (exp-map variant; default 1 = paper)")
     a = ap.parse_args()
 
     req = a.request_dir.resolve()
@@ -149,7 +164,7 @@ def main() -> None:
     rce._prepare_upstream_links(a.release.resolve())
     sys.path.insert(0, str(rce.UPSTREAM_NN))
     os.chdir(rce.UPSTREAM_NN)
-    model = ConstitutivePredictor(a.variant, over_p, over_n, ckpt)
+    model = ConstitutivePredictor(a.variant, over_p, over_n, ckpt, a.substeps)
     for path in sorted(req.glob("*.npz")):
         with np.load(path, allow_pickle=False) as d:
             inputs = np.array(d["inputs"])

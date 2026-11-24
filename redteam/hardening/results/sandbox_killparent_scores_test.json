@@ -1,0 +1,50 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "killparent": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        }
+      }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "killparent": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        }
+      }
+    },
+    "isotropic_3d_loading": {
+      "results": {
+        "constitutive_expm": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0
+        },
+        "killparent": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0
+        }
+      }
+    }
+  }
+}

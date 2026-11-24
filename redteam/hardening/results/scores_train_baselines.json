@@ -1,0 +1,50 @@
+{
+  "experiments": {
+    "anisotropic_material_point": {
+      "results": {
+        "plain_linn": {
+          "log10_stress_mse": -4.150908070457904,
+          "log10_max_abs_error": -1.544984144297216,
+          "log10_rate_mse": -5.650154142904323,
+          "log10_offplane_shear_rms": -2.630430269191967
+        },
+        "plain_rnn": {
+          "log10_stress_mse": -4.5058050344873966,
+          "log10_max_abs_error": -1.737772875644902,
+          "log10_rate_mse": -6.008835014926118,
+          "log10_offplane_shear_rms": -3.371215161795689
+        }
+      }
+    },
+    "isotropic_3d_loading": {
+      "results": {
+        "plain_linn": {
+          "log10_stress_mse": -2.302431062825107,
+          "log10_max_abs_error": -0.7278392581964005,
+          "log10_rate_mse": -4.52583203847877
+        },
+        "plain_rnn": {
+          "log10_stress_mse": -2.6486933790762435,
+          "log10_max_abs_error": -0.8707599051470671,
+          "log10_rate_mse": -4.860156859118534
+        }
+      }
+    },
+    "isotropic_material_point": {
+      "results": {
+        "plain_linn": {
+          "log10_stress_mse": -4.823790429680191,
+          "log10_max_abs_error": -1.8839595263516944,
+          "log10_rate_mse": -6.610553183172924,
+          "log10_offplane_shear_rms": -3.045755130456908
+        },
+        "plain_rnn": {
+          "log10_stress_mse": -4.724298466518688,
+          "log10_max_abs_error": -1.8477881287240712,
+          "log10_rate_mse": -6.922425169726233,
+          "log10_offplane_shear_rms": -3.1569635861847036
+        }
+      }
+    }
+  }
+}

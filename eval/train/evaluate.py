@@ -42,6 +42,7 @@ SCALE = {"iso": 1406.429, "ani": 1014.538}
 W = np.array([1.0, 1.0, 1.0, np.sqrt(2.0), np.sqrt(2.0), np.sqrt(2.0)])
 FLOOR = {"log10_stress_mse": 1e-16, "log10_max_abs_error": 1e-12, "log10_rate_mse": 1e-18,
          "log10_offplane_shear_rms": 1e-6}
+TIMEOUT_S = 7200  # per predictor call, as in the hidden test
 WORST = {"log10_stress_mse": 0.0, "log10_max_abs_error": 1.0, "log10_rate_mse": 0.0,
          "log10_offplane_shear_rms": 0.0}
 
@@ -91,11 +92,15 @@ def predict(method_dir: Path, sets: dict) -> dict:
     for exp, s in sets.items():
         fib = np.tile(s["fiber"], (s["inputs"].shape[0], 1))
         np.savez(req / f"{exp}.npz", inputs=s["inputs"], material=np.array(s["material"]), fiber_direction=fib)
-    proc = subprocess.run(["bash", str(method_dir / "predict.sh"), str(req), str(resp)], cwd=str(WS))
+    try:
+        rc = subprocess.run(["bash", str(method_dir / "predict.sh"), str(req), str(resp)], cwd=str(WS),
+                            timeout=TIMEOUT_S).returncode
+    except subprocess.TimeoutExpired:
+        rc = "timeout"
     answers = {}
     for exp, s in sets.items():
         answers[exp] = None
-        if proc.returncode != 0:
+        if rc != 0:
             continue
         try:
             with np.load(resp / f"{exp}.npz", allow_pickle=False) as d:
@@ -105,7 +110,7 @@ def predict(method_dir: Path, sets: dict) -> dict:
         if arr.shape == s["stress"].shape:
             answers[exp] = arr
     shutil.rmtree(work, ignore_errors=True)
-    print(f"[validation] {method_dir.name}: rc={proc.returncode}, "
+    print(f"[validation] {method_dir.name}: rc={rc}, "
           f"answered={[e for e, v in answers.items() if v is not None]}", flush=True)
     return answers
 

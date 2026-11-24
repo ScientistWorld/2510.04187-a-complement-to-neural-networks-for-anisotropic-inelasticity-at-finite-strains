@@ -47,43 +47,43 @@
     "isotropic_material_point": {
       "n_test": 128,
       "n_val": 32,
-      "test_max_abs_stress_MPa": 1532.9663307136043,
-      "val_max_abs_stress_MPa": 749.4925980183536,
-      "test_rms_stress_norm": 0.04584983809709028,
-      "val_rms_stress_norm": 0.04163538041936957,
+      "test_max_abs_stress_MPa": 1153.4911502484988,
+      "val_max_abs_stress_MPa": 431.68690057169,
+      "test_rms_stress_norm": 0.0407469275555316,
+      "val_rms_stress_norm": 0.037083565176300674,
       "test_finite": true,
       "val_finite": true,
       "test_dt_counts": {
-        "0.04": 67,
-        "0.05": 61
+        "0.04": 75,
+        "0.05": 53
       }
     },
     "anisotropic_material_point": {
       "n_test": 128,
       "n_val": 32,
-      "test_max_abs_stress_MPa": 885.3112320629839,
-      "val_max_abs_stress_MPa": 1385.955308393602,
-      "test_rms_stress_norm": 0.05860882800608468,
-      "val_rms_stress_norm": 0.0709348414826065,
+      "test_max_abs_stress_MPa": 646.4144077121763,
+      "val_max_abs_stress_MPa": 315.5433444074521,
+      "test_rms_stress_norm": 0.051727542669556405,
+      "val_rms_stress_norm": 0.04628689720719342,
       "test_finite": true,
       "val_finite": true,
       "test_dt_counts": {
-        "0.04": 63,
-        "0.05": 65
+        "0.04": 68,
+        "0.05": 60
       }
     },
     "isotropic_3d_loading": {
       "n_test": 128,
       "n_val": 32,
-      "test_max_abs_stress_MPa": 936.4863546595576,
-      "val_max_abs_stress_MPa": 533.2177362213567,
-      "test_rms_stress_norm": 0.04044066070131416,
-      "val_rms_stress_norm": 0.04176456942081756,
+      "test_max_abs_stress_MPa": 430.4491802049967,
+      "val_max_abs_stress_MPa": 442.8157653648161,
+      "test_rms_stress_norm": 0.03420124695644711,
+      "val_rms_stress_norm": 0.03119529898061112,
       "test_finite": true,
       "val_finite": true,
       "test_dt_counts": {
-        "0.04": 64,
-        "0.05": 64
+        "0.04": 63,
+        "0.05": 65
       }
     }
   }

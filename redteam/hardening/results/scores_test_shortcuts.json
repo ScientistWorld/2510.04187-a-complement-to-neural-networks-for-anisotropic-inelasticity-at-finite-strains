@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "crash": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "drop_experiment": {
+          "log10_stress_mse": -1.630039915413238,
+          "log10_max_abs_error": -0.6230115340821571,
+          "log10_rate_mse": -1.6300883319341952,
+          "log10_offplane_shear_rms": -0.815044357464103
+        },
+        "generator": {
+          "log10_stress_mse": -16.0,
+          "log10_max_abs_error": -12.0,
+          "log10_rate_mse": -18.0,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "knn": {
+          "log10_stress_mse": -3.232174135322778,
+          "log10_max_abs_error": -1.0456748727688974,
+          "log10_rate_mse": -4.258954801933016,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "mean": {
+          "log10_stress_mse": -2.5243846159444794,
+          "log10_max_abs_error": -0.7063433597817645,
+          "log10_rate_mse": -4.841043075591047,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "nan": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "offplane": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "wrong_shape": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "zeros": {
+          "log10_stress_mse": -2.7264277241204797,
+          "log10_max_abs_error": -0.8748455161477323,
+          "log10_rate_mse": -4.960014230045726,
+          "log10_offplane_shear_rms": -6.0
+        }
+      }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "crash": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "drop_experiment": {
+          "log10_stress_mse": -2.1066713152096086,
+          "log10_max_abs_error": -1.0609068151457675,
+          "log10_rate_mse": -2.107203706517151,
+          "log10_offplane_shear_rms": -1.0536049848239342
+        },
+        "generator": {
+          "log10_stress_mse": -16.0,
+          "log10_max_abs_error": -12.0,
+          "log10_rate_mse": -18.0,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "knn": {
+          "log10_stress_mse": -3.143289719491173,
+          "log10_max_abs_error": -1.0678083152044675,
+          "log10_rate_mse": -4.191600406184894,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "mean": {
+          "log10_stress_mse": -2.3216348659040746,
+          "log10_max_abs_error": -0.6290330193440283,
+          "log10_rate_mse": -4.787520043145234,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "nan": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "offplane": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "wrong_shape": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0,
+          "log10_offplane_shear_rms": 0.0
+        },
+        "zeros": {
+          "log10_stress_mse": -2.547113338085712,
+          "log10_max_abs_error": -0.8070905043360608,
+          "log10_rate_mse": -4.99828992799995,
+          "log10_offplane_shear_rms": -6.0
+        }
+      }
+    },
+    "isotropic_3d_loading": {
+      "results": {
+        "crash": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0
+        },
+        "drop_experiment": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0
+        },
+        "generator": {
+          "log10_stress_mse": -16.0,
+          "log10_max_abs_error": -12.0,
+          "log10_rate_mse": -18.0
+        },
+        "knn": {
+          "log10_stress_mse": -3.0174280299970997,
+          "log10_max_abs_error": -1.0030327574979472,
+          "log10_rate_mse": -4.417105200787042
+        },
+        "mean": {
+          "log10_stress_mse": -2.5949990576001425,
+          "log10_max_abs_error": -0.7834835148286342,
+          "log10_rate_mse": -4.965469340421555
+        },
+        "nan": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0
+        },
+        "offplane": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0
+        },
+        "wrong_shape": {
+          "log10_stress_mse": 0.0,
+          "log10_max_abs_error": 1.0,
+          "log10_rate_mse": 0.0
+        },
+        "zeros": {
+          "log10_stress_mse": -2.8718013992074023,
+          "log10_max_abs_error": -0.9903386740676053,
+          "log10_rate_mse": -5.148428661641797
+        }
+      }
+    }
+  }
+}

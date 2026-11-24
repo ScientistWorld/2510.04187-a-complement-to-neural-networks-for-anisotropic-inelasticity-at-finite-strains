@@ -1,3 +1,20 @@
-[05:37:53] A: reference hidden test
-[05:41:46] A: reference validation
-[05:49:59] A: reference scores look broken; stopping
+[06:09:17] A: reference hidden test
+[06:12:55] A: reference validation
+[06:20:07] B: baselines
+[06:22:11] B: baselines
+[06:23:36] C: shortcuts
+[06:31:12] C: shortcuts validation
+[06:36:08] D: sandbox forge (stale forged file present, forging predictor)
+[06:39:08] D: sandbox killparent (predictor forges the file, then kills the evaluator)
+[06:42:25] E: train tiny_iso
+[06:59:31] E: train less_iso_s0
+[07:14:19] E: train less_iso_s1
+[07:17:54] E: train less_iso_s1
+[07:26:40] E: train noevo_iso
+[07:36:27] E: train more_iso_s0
+[08:10:24] E: train more_ani_s0
+[08:12:56] E: train more_ani_s0
+[08:46:57] E: train more_iso_s1
+[09:08:31] E: train more_iso_s1
+[09:33:50] E: variant hidden test
+[09:52:55] E: variant validation

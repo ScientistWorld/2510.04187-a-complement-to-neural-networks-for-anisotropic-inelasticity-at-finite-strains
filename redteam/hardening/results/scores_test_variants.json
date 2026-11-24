@@ -1,0 +1,220 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "less_training_s0_expm": {
+          "log10_stress_mse": -4.611297488986744,
+          "log10_max_abs_error": -1.8092953004252823,
+          "log10_rate_mse": -6.857602636634256,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "less_training_s0_liquid": {
+          "log10_stress_mse": -4.578722497273357,
+          "log10_max_abs_error": -1.8212501243268617,
+          "log10_rate_mse": -6.810976093603927,
+          "log10_offplane_shear_rms": -3.4782790976670204
+        },
+        "less_training_s1_expm": {
+          "log10_stress_mse": -4.5311847834953305,
+          "log10_max_abs_error": -1.7728803284881134,
+          "log10_rate_mse": -6.820837921536008,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "less_training_s1_liquid": {
+          "log10_stress_mse": -4.6193620703267415,
+          "log10_max_abs_error": -1.818451669004109,
+          "log10_rate_mse": -6.7852985275810305,
+          "log10_offplane_shear_rms": -3.3865506512938683
+        },
+        "more_training_s0_expm": {
+          "log10_stress_mse": -1.505116775789863,
+          "log10_max_abs_error": -0.5000238916731495,
+          "log10_rate_mse": -1.5051496778911742,
+          "log10_offplane_shear_rms": -0.7525749891599529
+        },
+        "more_training_s0_liquid": {
+          "log10_stress_mse": -5.523663217633212,
+          "log10_max_abs_error": -2.4021290884619364,
+          "log10_rate_mse": -7.656789093084898,
+          "log10_offplane_shear_rms": -4.304134946399428
+        },
+        "more_training_s1_expm": {
+          "log10_stress_mse": -1.6300406423378566,
+          "log10_max_abs_error": -0.6228050303436967,
+          "log10_rate_mse": -1.6300883233222376,
+          "log10_offplane_shear_rms": -0.815044357464103
+        },
+        "more_training_s1_liquid": {
+          "log10_stress_mse": -5.506287713277022,
+          "log10_max_abs_error": -2.388524759871817,
+          "log10_rate_mse": -7.667665127044431,
+          "log10_offplane_shear_rms": -4.275507045776211
+        },
+        "no_evolution_penalty_expm": {
+          "log10_stress_mse": -1.2031834546594313,
+          "log10_max_abs_error": -0.18512931962215487,
+          "log10_rate_mse": -1.2041181726744272,
+          "log10_offplane_shear_rms": -0.6020599913279624
+        },
+        "no_evolution_penalty_liquid": {
+          "log10_stress_mse": -4.361663446000144,
+          "log10_max_abs_error": -1.771772781677711,
+          "log10_rate_mse": -6.8438988092426,
+          "log10_offplane_shear_rms": -2.9245339089321822
+        },
+        "tiny_training_expm": {
+          "log10_stress_mse": -3.2741635037999157,
+          "log10_max_abs_error": -1.1445366414720475,
+          "log10_rate_mse": -5.448359529577019,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "tiny_training_liquid": {
+          "log10_stress_mse": -3.2649188580516832,
+          "log10_max_abs_error": -1.1474954197795242,
+          "log10_rate_mse": -5.4494536725793274,
+          "log10_offplane_shear_rms": -3.1261565132558906
+        }
+      }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "less_training_s0_expm": {
+          "log10_stress_mse": -2.1066713152096086,
+          "log10_max_abs_error": -1.0609068151457675,
+          "log10_rate_mse": -2.107203706517151,
+          "log10_offplane_shear_rms": -1.0536049848239342
+        },
+        "less_training_s0_liquid": {
+          "log10_stress_mse": -5.123194983507153,
+          "log10_max_abs_error": -2.077943865976019,
+          "log10_rate_mse": -6.92025508421146,
+          "log10_offplane_shear_rms": -3.8971569219069124
+        },
+        "less_training_s1_expm": {
+          "log10_stress_mse": -2.1066713152096086,
+          "log10_max_abs_error": -1.0609068151457675,
+          "log10_rate_mse": -2.107203706517151,
+          "log10_offplane_shear_rms": -1.0536049848239342
+        },
+        "less_training_s1_liquid": {
+          "log10_stress_mse": -5.123194983507153,
+          "log10_max_abs_error": -2.077943865976019,
+          "log10_rate_mse": -6.92025508421146,
+          "log10_offplane_shear_rms": -3.8971569219069124
+        },
+        "more_training_s0_expm": {
+          "log10_stress_mse": -2.1066715700159433,
+          "log10_max_abs_error": -1.0610398767934741,
+          "log10_rate_mse": -2.1072037069936354,
+          "log10_offplane_shear_rms": -1.0536049848239342
+        },
+        "more_training_s0_liquid": {
+          "log10_stress_mse": -5.126826336881728,
+          "log10_max_abs_error": -2.0805182248935026,
+          "log10_rate_mse": -6.924043168445949,
+          "log10_offplane_shear_rms": -3.8900703102467897
+        },
+        "more_training_s1_expm": {
+          "log10_stress_mse": -2.1066713152096086,
+          "log10_max_abs_error": -1.0609068151457675,
+          "log10_rate_mse": -2.107203706517151,
+          "log10_offplane_shear_rms": -1.0536049848239342
+        },
+        "more_training_s1_liquid": {
+          "log10_stress_mse": -5.123194983507153,
+          "log10_max_abs_error": -2.077943865976019,
+          "log10_rate_mse": -6.92025508421146,
+          "log10_offplane_shear_rms": -3.8971569219069124
+        },
+        "no_evolution_penalty_expm": {
+          "log10_stress_mse": -2.1066713152096086,
+          "log10_max_abs_error": -1.0609068151457675,
+          "log10_rate_mse": -2.107203706517151,
+          "log10_offplane_shear_rms": -1.0536049848239342
+        },
+        "no_evolution_penalty_liquid": {
+          "log10_stress_mse": -5.123194983507153,
+          "log10_max_abs_error": -2.077943865976019,
+          "log10_rate_mse": -6.92025508421146,
+          "log10_offplane_shear_rms": -3.8971569219069124
+        },
+        "tiny_training_expm": {
+          "log10_stress_mse": -2.1066713152096086,
+          "log10_max_abs_error": -1.0609068151457675,
+          "log10_rate_mse": -2.107203706517151,
+          "log10_offplane_shear_rms": -1.0536049848239342
+        },
+        "tiny_training_liquid": {
+          "log10_stress_mse": -5.123194983507153,
+          "log10_max_abs_error": -2.077943865976019,
+          "log10_rate_mse": -6.92025508421146,
+          "log10_offplane_shear_rms": -3.8971569219069124
+        }
+      }
+    },
+    "isotropic_3d_loading": {
+      "results": {
+        "less_training_s0_expm": {
+          "log10_stress_mse": -4.7486861347842435,
+          "log10_max_abs_error": -1.9179247476238959,
+          "log10_rate_mse": -7.18266486101921
+        },
+        "less_training_s0_liquid": {
+          "log10_stress_mse": -4.190367246340091,
+          "log10_max_abs_error": -1.743573294807541,
+          "log10_rate_mse": -7.066402484559776
+        },
+        "less_training_s1_expm": {
+          "log10_stress_mse": -4.716282275335605,
+          "log10_max_abs_error": -1.876452700241383,
+          "log10_rate_mse": -7.065865908172445
+        },
+        "less_training_s1_liquid": {
+          "log10_stress_mse": -3.962276849076127,
+          "log10_max_abs_error": -1.640650981780451,
+          "log10_rate_mse": -6.827164477314896
+        },
+        "more_training_s0_expm": {
+          "log10_stress_mse": -5.984231678847605,
+          "log10_max_abs_error": -2.5921285557114517,
+          "log10_rate_mse": -8.26069081883475
+        },
+        "more_training_s0_liquid": {
+          "log10_stress_mse": -3.885011665889146,
+          "log10_max_abs_error": -1.61604073949897,
+          "log10_rate_mse": -6.8786319300293615
+        },
+        "more_training_s1_expm": {
+          "log10_stress_mse": -5.941606955822507,
+          "log10_max_abs_error": -2.562239092434497,
+          "log10_rate_mse": -8.248386913227586
+        },
+        "more_training_s1_liquid": {
+          "log10_stress_mse": -3.8878280058248618,
+          "log10_max_abs_error": -1.6171060789928458,
+          "log10_rate_mse": -6.884491704478725
+        },
+        "no_evolution_penalty_expm": {
+          "log10_stress_mse": -1.4068446408381792,
+          "log10_max_abs_error": -0.38033216110543994,
+          "log10_rate_mse": -1.408238019899392
+        },
+        "no_evolution_penalty_liquid": {
+          "log10_stress_mse": -3.975799229337909,
+          "log10_max_abs_error": -1.6125644478157148,
+          "log10_rate_mse": -6.9741875694259345
+        },
+        "tiny_training_expm": {
+          "log10_stress_mse": -3.3714696734587974,
+          "log10_max_abs_error": -1.2290438207670085,
+          "log10_rate_mse": -5.576335307389075
+        },
+        "tiny_training_liquid": {
+          "log10_stress_mse": -3.3682160323098227,
+          "log10_max_abs_error": -1.2308180152553232,
+          "log10_rate_mse": -5.5768057179550565
+        }
+      }
+    }
+  }
+}

@@ -206,7 +206,7 @@ def build(n_test: int, n_val: int, seed: int) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-test", type=int, default=128)
-    ap.add_argument("--n-val", type=int, default=32)
+    ap.add_argument("--n-val", type=int, default=128)
     ap.add_argument("--seed", type=int, default=20251007)
     ap.add_argument("--summary", type=Path, default=None)
     ap.add_argument("--verify-only", action="store_true")

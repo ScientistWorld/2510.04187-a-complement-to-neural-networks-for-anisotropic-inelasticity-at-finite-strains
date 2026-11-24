@@ -126,7 +126,7 @@ def main() -> None:
         for name, x, material, _ in requests(req):
             with np.load(resp / name) as d:
                 s = np.array(d["stress"])
-            plane = np.all(np.abs(x[..., 5:7]) < 1e-14, axis=1)  # (N,) both off-plane C shears zero
+            plane = np.all(np.abs(x[..., 5:7]) < 1e-14, axis=(1, 2))  # (N,) both off-plane C shears zero
             s[plane, :, 4:6] = 0.0
             np.savez(resp / name, stress=s)
         return
