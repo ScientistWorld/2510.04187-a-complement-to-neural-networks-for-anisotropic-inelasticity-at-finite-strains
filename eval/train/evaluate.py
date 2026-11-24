@@ -18,7 +18,10 @@ Metrics per experiment (all lower is better, log10 scale):
   log10_max_abs_error       mean over histories of the largest normalized error
   log10_rate_mse            MSE of normalized step-to-step stress increments
   log10_offplane_shear_rms  RMS of the S13/S23 predictions (plane-strain only)
-Failures (crash, missing / mis-shaped / non-finite output) get the worst value.
+Failures (crash, missing / mis-shaped output) get the worst value; a history
+with non-finite predicted stresses counts as failed with the worst per-history
+error (MSE 1, max error 10, rate MSE 1, off-plane RMS 1 in stress-scale units),
+and finite per-history errors are capped at the same values.
 Do not train on these histories: they exist to check a predictor, not to fit it.
 """
 
@@ -64,15 +67,18 @@ def metric_names(plane_strain: bool) -> list[str]:
 
 
 def compute(pred: np.ndarray, ref: np.ndarray, scale: float, plane_strain: bool) -> dict:
+    bad = ~np.isfinite(pred).all(axis=(1, 2))  # diverged histories: worst per-history error
+    pred = np.where(bad[:, None, None], 0.0, pred)
     err = (pred - ref) * W / scale
-    values = {
-        "log10_stress_mse": np.mean(np.mean(err ** 2, axis=(1, 2))),
-        "log10_max_abs_error": np.mean(np.max(np.abs(err), axis=(1, 2))),
-        "log10_rate_mse": np.mean(np.mean(((np.diff(pred * W, axis=1) - np.diff(ref * W, axis=1)) / scale) ** 2,
-                                          axis=(1, 2))),
-    }
+    mse = np.minimum((err ** 2).mean(axis=(1, 2)), 1.0)
+    mx = np.minimum(np.abs(err).max(axis=(1, 2)), 10.0)
+    rate = np.minimum((((np.diff(pred * W, axis=1) - np.diff(ref * W, axis=1)) / scale) ** 2).mean(axis=(1, 2)), 1.0)
+    mse[bad], mx[bad], rate[bad] = 1.0, 10.0, 1.0
+    values = {"log10_stress_mse": mse.mean(), "log10_max_abs_error": mx.mean(), "log10_rate_mse": rate.mean()}
     if plane_strain:
-        values["log10_offplane_shear_rms"] = np.sqrt(np.mean((pred[:, :, 4:6] * np.sqrt(2.0) / scale) ** 2))
+        off = np.minimum(np.sqrt(((pred[:, :, 4:6] * np.sqrt(2.0) / scale) ** 2).mean(axis=(1, 2))), 1.0)
+        off[bad] = 1.0
+        values["log10_offplane_shear_rms"] = np.sqrt((off ** 2).mean())
     return {k: min(float(np.log10(max(float(v), FLOOR[k]))) if np.isfinite(v) else WORST[k], WORST[k])
             for k, v in values.items()}
 
@@ -96,7 +102,7 @@ def predict(method_dir: Path, sets: dict) -> dict:
                 arr = np.array(d["stress"], dtype=np.float64)
         except Exception:  # noqa: BLE001
             continue
-        if arr.shape == s["stress"].shape and np.all(np.isfinite(arr)):
+        if arr.shape == s["stress"].shape:
             answers[exp] = arr
     shutil.rmtree(work, ignore_errors=True)
     print(f"[validation] {method_dir.name}: rc={proc.returncode}, "

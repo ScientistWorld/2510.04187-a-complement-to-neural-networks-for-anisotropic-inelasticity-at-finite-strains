@@ -12,8 +12,9 @@ benchmark data were generated with).
 Loading histories: deformation modes are taken from the released plate
 histories (stretch tensor U - I at the two load peaks, t = 1 s and t = 4 s),
 optionally rotated, and driven by new piecewise-linear load programs with
-random ramps, holds, rates, unloading and time increments (0.04 s or 0.05 s,
-150 steps).  Two modes with independent programs give non-proportional paths.
+random ramps, holds, rates (up to twice the fastest training ramp), unloading
+and time increments (0.04 s or 0.05 s, 150 steps), with load levels inside the
+training program's range.  Two modes with independent programs give non-proportional paths.
 Paths are rescaled to stay inside the stretch / volume envelope of the
 released data.  Test modes come from even distinct histories, validation
 modes from odd ones.
@@ -47,6 +48,8 @@ N_DISTINCT = 710
 STEPS = 150
 LAMBDA_RANGE = (0.62, 1.85)
 J_RANGE = (0.66, 1.30)
+LEVEL_RANGE = (-0.5, 1.0)   # load-factor range of the training program
+MAX_RATE = 2.0              # 1 / s; the training program ramps at 1.0, 0.75 and 0.5 / s
 
 
 def load_history(material: str, element: int) -> np.ndarray:
@@ -100,12 +103,15 @@ def random_rotation(rng, kind: str) -> np.ndarray:
 
 
 def load_program(rng, duration: float, amp: float) -> list[list[float]]:
+    """Piecewise-linear load factor: ramps and holds between levels in the
+    training program's range [-0.5, 1], ramp rates up to MAX_RATE (twice the
+    fastest ramp of the training program, 1 / s), optional final unloading."""
     knots = [[0.0, 0.0]]
     t, level = 0.0, 0.0
     unload_at = duration - rng.uniform(0.8, 2.2) if rng.random() < 0.45 else None
     while t < duration:
         if unload_at is not None and t >= unload_at:
-            t += rng.uniform(0.3, 1.2)
+            t += max(rng.uniform(0.3, 1.2), abs(level) / MAX_RATE)
             knots.append([t, 0.0])
             break
         d = rng.uniform(0.4, 2.0)
@@ -114,7 +120,8 @@ def load_program(rng, duration: float, amp: float) -> list[list[float]]:
         else:
             new = level
             while abs(new - level) < 0.15:
-                new = rng.uniform(-0.6, 1.1)
+                new = rng.uniform(*LEVEL_RANGE)
+            d = max(d, abs(new - level) / MAX_RATE)
         t += d
         knots.append([t, new])
         level = new
@@ -144,7 +151,7 @@ def make_history(rng, pool, rotation: str) -> dict:
         for k, i in enumerate(idx):
             q = random_rotation(rng, rotation)
             modes.append(q @ pool[i] @ q.T)
-            programs.append(load_program(rng, duration, 1.0 if k == 0 else rng.uniform(0.2, 0.6)))
+            programs.append(load_program(rng, duration, 1.0 if k == 0 else rng.uniform(0.2, 0.5)))
         spec = {"dt": dt, "T": STEPS, "modes": modes, "programs": programs}
         for _ in range(60):
             lo, hi, jlo, jhi = path_envelope(spec)

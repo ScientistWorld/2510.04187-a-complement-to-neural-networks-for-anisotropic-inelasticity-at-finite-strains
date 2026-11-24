@@ -17,9 +17,11 @@ reference stresses are computed in memory with `reference_law.py` only after
 every predictor has returned.  Everything on the other side of the comparison
 (histories, materials, stress scales, metrics, worst values) is fixed here.
 
-A predictor that crashes, times out, returns a missing / mis-shaped /
-non-finite response, or an experiment that is not answered, receives the worst
-value of every metric of that experiment.  Scores are written for every method
+A predictor that crashes, times out, returns a missing or mis-shaped response,
+or leaves an experiment unanswered, receives the worst value of every metric
+of that experiment.  A history whose predicted stresses are not finite counts
+as a failed history with the worst per-history error (the full stress scale);
+finite per-history errors are capped at the same values.  Scores are written for every method
 found on disk, to `scoring/scores_test.json` by default.
 """
 
@@ -68,26 +70,36 @@ def worst(plane_strain: bool) -> dict[str, float]:
 
 
 def score(pred: np.ndarray, target: np.ndarray, scale: float, plane_strain: bool) -> tuple[dict, dict]:
-    e = (pred - target) * VOIGT_WEIGHT / scale
-    per_hist_mse = np.mean(e ** 2, axis=(1, 2))
-    per_hist_max = np.max(np.abs(e), axis=(1, 2))
-    de = np.diff(pred * VOIGT_WEIGHT, axis=1) - np.diff(target * VOIGT_WEIGHT, axis=1)
-    per_hist_rate = np.mean((de / scale) ** 2, axis=(1, 2))
+    """Experiment metrics.  A history whose prediction is not finite counts as
+    failed and receives the per-history worst error (MSE 1, max error 10, rate
+    MSE 1, off-plane RMS 1, all in units of the stress scale); finite
+    per-history errors are capped at the same values."""
+    failed = ~np.all(np.isfinite(pred), axis=(1, 2))
+    p = np.where(failed[:, None, None], 0.0, pred)
+    e = (p - target) * VOIGT_WEIGHT / scale
+    per_hist_mse = np.minimum(np.mean(e ** 2, axis=(1, 2)), 1.0)
+    per_hist_max = np.minimum(np.max(np.abs(e), axis=(1, 2)), 10.0)
+    de = np.diff(p * VOIGT_WEIGHT, axis=1) - np.diff(target * VOIGT_WEIGHT, axis=1)
+    per_hist_rate = np.minimum(np.mean((de / scale) ** 2, axis=(1, 2)), 1.0)
+    per_hist_mse[failed], per_hist_max[failed], per_hist_rate[failed] = 1.0, 10.0, 1.0
     raw = {
         "log10_stress_mse": float(np.mean(per_hist_mse)),
         "log10_max_abs_error": float(np.mean(per_hist_max)),
         "log10_rate_mse": float(np.mean(per_hist_rate)),
     }
+    details = {"per_history_mse": per_hist_mse, "per_history_max_abs_error": per_hist_max,
+               "per_history_rate_mse": per_hist_rate, "per_history_failed": failed.astype(np.int8)}
     if plane_strain:
-        off = pred[:, :, 4:6] * np.sqrt(2.0) / scale
-        raw["log10_offplane_shear_rms"] = float(np.sqrt(np.mean(off ** 2)))
+        off = p[:, :, 4:6] * np.sqrt(2.0) / scale
+        per_hist_off = np.minimum(np.sqrt(np.mean(off ** 2, axis=(1, 2))), 1.0)
+        per_hist_off[failed] = 1.0
+        raw["log10_offplane_shear_rms"] = float(np.sqrt(np.mean(per_hist_off ** 2)))
+        details["per_history_offplane_rms"] = per_hist_off
     out = {}
     for name, value in raw.items():
         floor, worst_value = METRICS[name]
         v = float(np.log10(max(value, floor))) if np.isfinite(value) else worst_value
         out[name] = min(v, worst_value)
-    details = {"per_history_mse": per_hist_mse, "per_history_max_abs_error": per_hist_max,
-               "per_history_rate_mse": per_hist_rate}
     return out, details
 
 
@@ -135,8 +147,8 @@ def run_predictor(method_dir: Path, requests: dict, log_dir: Path | None) -> dic
             try:
                 with np.load(resp_dir / f"{exp}.npz", allow_pickle=False) as d:
                     arr = np.array(d["stress"], dtype=np.float64)
-                if arr.shape == req["inputs"].shape[:2] + (6,) and np.all(np.isfinite(arr)):
-                    stress = arr
+                if arr.shape == req["inputs"].shape[:2] + (6,):
+                    stress = arr  # non-finite histories are scored as failed histories
             except Exception:  # noqa: BLE001
                 stress = None
         out[exp] = stress
