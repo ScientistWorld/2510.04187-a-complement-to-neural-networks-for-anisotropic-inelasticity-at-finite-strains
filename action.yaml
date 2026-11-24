@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Re-score (inference only) after diverged-history rule change: reference, baselines, shortcuts, candidates, variants, sandboxes, analysis"
+notes: "Hardened: predictor interface + unseen-loading hidden test (iso/ani plane strain, iso 3-D), in-memory ground truth, diverged histories scored as empty predictions; red-team shortcuts closed; generating-law copy left (HARDENING.md)"
