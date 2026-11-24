@@ -1,18 +1,13 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the reference end-to-end (runs inside the compute container).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+#   1. baselines (released plain RNN / LiNN) on validation and test histories
+#   2. the paper's method (released constitutive checkpoints) on validation
+#   3. scoring/scores_train.json and scoring/scores_test.json for every method
+#      under outputs/ (the reference predictors)
+#   4. python validate.py
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction -
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes data/downloads is populated (scripts/download.sh).
 
 set -e
 
@@ -20,4 +15,6 @@ cd /home/user
 
 bash scripts/baseline.sh
 bash scripts/method.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py

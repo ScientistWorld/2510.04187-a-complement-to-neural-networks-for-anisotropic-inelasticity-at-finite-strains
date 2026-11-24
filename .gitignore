@@ -69,7 +69,10 @@ docker_*.tar.xz
 # Swarm/worker artifacts
 trajectory/
 .empty_*/
-outputs/
+# method outputs are generated; the reference predictor wrappers are tracked
+outputs/*
+!outputs/constitutive_liquid/
+!outputs/constitutive_expm/
 logs/
 tmp/*
 !tmp/.gitkeep
@@ -240,3 +243,9 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# visible validation histories (built by eval/test/build_cases.py) are tracked
+!eval/train/validation_set.npz
+__pycache__/
+*.pyc
+tmp/

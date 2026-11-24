@@ -1,7 +1,13 @@
 #!/bin/bash
 # Run the paper's proposed method.
 #
-# This script trains/runs the paper's method using code in method/.
+# The method is delivered as two predictors (gym predictor interface, see
+# briefing/evaluation.md), both backed by the authors' released paper-scale
+# checkpoints (10,000 epochs on the PWTEH histories, method/upstream code):
+#   outputs/constitutive_liquid/predict.sh   N_Consti^LiNN (auxiliary LiNN update)
+#   outputs/constitutive_expm/predict.sh     N_Consti^Exp  (explicit exponential map)
+# This script checks the release is unpacked and scores both predictors on the
+# visible validation histories (scoring/scores.json).
 #
 # Usage:
 #   bash scripts/method.sh
@@ -19,16 +25,8 @@ if [ ! -d data/downloads/NN_Ani_Inelastic ]; then
   fi
 fi
 
-EXTRA_ARGS=()
-if [ -n "${METHOD_CHECKPOINT_ROOT:-}" ]; then
-  EXTRA_ARGS+=(--checkpoint-root "$METHOD_CHECKPOINT_ROOT")
-fi
+for v in liquid expm; do
+  test -x outputs/constitutive_$v/predict.sh || { echo "missing outputs/constitutive_$v/predict.sh" >&2; exit 1; }
+done
 
-python method/run_constitutive_eval.py \
-  --release data/downloads/NN_Ani_Inelastic \
-  --output outputs/method \
-  --materials iso ani \
-  --elements 53 111 777 \
-  "${EXTRA_ARGS[@]}"
-
-bash scripts/evaluate.sh outputs/method
+bash scripts/evaluate.sh outputs scoring/scores.json

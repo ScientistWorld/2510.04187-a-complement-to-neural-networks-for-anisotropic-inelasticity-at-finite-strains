@@ -1,111 +1,156 @@
 {
   "experiments": {
     "isotropic_material_point": {
-      "description": "PWTEH isotropic plane-strain material-point stress prediction; paper reports constitutive-network losses on the order of 1e-6 and recurrent baselines on the order of 1e-5.",
-      "notes": "The paper reports these material-point losses as order-of-magnitude values rather than a complete numeric table for every metric in this gym; the reference entries encode the reported loss scale and stress normalization context.",
-      "weight": 0.5,
-      "primary_metric": "normalized_mse",
+      "description": "Isotropic finite-strain viscoelastic material: predict the full PK2 stress history along unseen plane-strain loading histories (in-plane modes of the released plate, new load programs).",
+      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are listed under `results` as log10 values for context, not as targets: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane).",
+      "weight": 0.35,
+      "primary_metric": "log10_stress_mse",
       "metrics": {
-        "normalized_mse": {
+        "log10_stress_mse": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean squared stress prediction error normalized by the material stress scale."
+          "description": "log10 of the mean squared stress error over all histories, steps and the six components, each error divided by the material's fixed stress scale (shear components in sqrt(2) notation)."
         },
-        "zero_offplane_shear_rmse": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Root mean squared off-plane shear magnitude, penalizing violations of the plane-strain shear constraint."
-        },
-        "max_abs_error_norm": {
+        "log10_max_abs_error": {
           "higher_is_better": false,
           "coefficient": -0.2,
-          "description": "Largest absolute normalized stress error over the scored trajectory slice."
+          "description": "log10 of the mean over histories of the largest normalized componentwise stress error; exposes unstable or drifting steps that an average hides."
         },
-        "temporal_derivative_mse": {
+        "log10_rate_mse": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Mean squared error of normalized step-to-step stress changes, penalizing trajectory-shape shortcuts."
+          "description": "log10 of the mean squared error of normalized step-to-step stress increments; penalizes wrong rate response, oscillations and lag."
+        },
+        "log10_offplane_shear_rms": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Constraint: log10 of the RMS of the predicted S13/S23 (normalized, floor 1e-6). Under plane-strain loading these components vanish by material symmetry; any nonzero value is a physical violation."
         }
       },
       "results": {
-        "plain_rnn": {
-          "type": "baseline",
-          "normalized_mse": 1e-5,
-          "zero_offplane_shear_rmse": 1e-3,
-          "max_abs_error_norm": 0.02
-        },
-        "plain_linn": {
-          "type": "baseline",
-          "normalized_mse": 1e-5,
-          "zero_offplane_shear_rmse": 1e-3,
-          "max_abs_error_norm": 0.02
-        },
         "constitutive_liquid": {
           "type": "proposed",
-          "normalized_mse": 1e-6,
-          "zero_offplane_shear_rmse": 1e-4,
-          "max_abs_error_norm": 0.01
+          "log10_stress_mse": -6.0
         },
         "constitutive_expm": {
           "type": "proposed",
-          "normalized_mse": 1e-6,
-          "zero_offplane_shear_rmse": 0.0,
-          "max_abs_error_norm": 0.01
+          "log10_stress_mse": -6.0,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "plain_rnn": {
+          "type": "baseline",
+          "log10_stress_mse": -5.0
+        },
+        "plain_linn": {
+          "type": "baseline",
+          "log10_stress_mse": -5.0
         }
+      },
+      "_paper_reported": {
+        "constitutive_training_loss_order": 1e-06,
+        "recurrent_baseline_training_loss_order": 1e-05,
+        "stress_normalization_MPa": 1406.429,
+        "offplane_shear": "only N_Consti^Exp reproduces the zero off-plane shear; N_Consti^LiNN shows an artificial S23 increase; plain RNN/LiNN oscillate (Figs. 11-12)",
+        "source": "Section 6.1 (Fig. 9), Section 6.2 (Fig. 10-12)"
       }
     },
     "anisotropic_material_point": {
-      "description": "PWTEH anisotropic plane-strain material-point stress prediction with the released one-fiber setting; paper reports recurrent-baseline losses on the order of 1e-5 and describes the constitutive networks as stable and more physically consistent despite larger anisotropic shear errors.",
-      "notes": "The paper reports these material-point losses as order-of-magnitude values rather than a complete numeric table for every metric in this gym; the reference entries encode the reported loss scale and stress normalization context.",
-      "weight": 0.5,
-      "primary_metric": "normalized_mse",
+      "description": "Anisotropic (one fibre family, n = (1,1,0)/sqrt(2)) finite-strain viscoelastic material: predict the PK2 stress history along unseen plane-strain loading histories.",
+      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are listed under `results` as log10 values for context, not as targets: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane).",
+      "weight": 0.35,
+      "primary_metric": "log10_stress_mse",
       "metrics": {
-        "normalized_mse": {
+        "log10_stress_mse": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean squared stress prediction error normalized by the material stress scale."
+          "description": "log10 of the mean squared stress error over all histories, steps and the six components, each error divided by the material's fixed stress scale (shear components in sqrt(2) notation)."
         },
-        "zero_offplane_shear_rmse": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Root mean squared off-plane shear magnitude, penalizing violations of the plane-strain shear constraint."
-        },
-        "max_abs_error_norm": {
+        "log10_max_abs_error": {
           "higher_is_better": false,
           "coefficient": -0.2,
-          "description": "Largest absolute normalized stress error over the scored trajectory slice."
+          "description": "log10 of the mean over histories of the largest normalized componentwise stress error; exposes unstable or drifting steps that an average hides."
         },
-        "temporal_derivative_mse": {
+        "log10_rate_mse": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Mean squared error of normalized step-to-step stress changes, penalizing trajectory-shape shortcuts."
+          "description": "log10 of the mean squared error of normalized step-to-step stress increments; penalizes wrong rate response, oscillations and lag."
+        },
+        "log10_offplane_shear_rms": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Constraint: log10 of the RMS of the predicted S13/S23 (normalized, floor 1e-6). Under plane-strain loading these components vanish by material symmetry; any nonzero value is a physical violation."
         }
       },
       "results": {
-        "plain_rnn": {
-          "type": "baseline",
-          "normalized_mse": 1e-5,
-          "zero_offplane_shear_rmse": 1e-3,
-          "max_abs_error_norm": 0.02
-        },
-        "plain_linn": {
-          "type": "baseline",
-          "normalized_mse": 1e-5,
-          "zero_offplane_shear_rmse": 1e-3,
-          "max_abs_error_norm": 0.02
-        },
         "constitutive_liquid": {
           "type": "proposed",
-          "normalized_mse": 1e-5,
-          "zero_offplane_shear_rmse": 1e-4,
-          "max_abs_error_norm": 0.01
+          "log10_stress_mse": -5.0
         },
         "constitutive_expm": {
           "type": "proposed",
-          "normalized_mse": 1e-5,
-          "zero_offplane_shear_rmse": 0.0,
-          "max_abs_error_norm": 0.01
+          "log10_stress_mse": -5.0,
+          "log10_offplane_shear_rms": -6.0
+        },
+        "plain_rnn": {
+          "type": "baseline",
+          "log10_stress_mse": -5.0
+        },
+        "plain_linn": {
+          "type": "baseline",
+          "log10_stress_mse": -5.0
         }
+      },
+      "_paper_reported": {
+        "constitutive_training_loss_order": 1e-05,
+        "recurrent_baseline_training_loss_order": 1e-05,
+        "stress_normalization_MPa": 1014.538,
+        "source": "Section 6.1 (Fig. 9), Section 6.2.2 (Figs. 13-14)"
+      }
+    },
+    "isotropic_3d_loading": {
+      "description": "Isotropic material: predict the PK2 stress history along unseen fully three-dimensional loading histories (two independently rotated deformation modes with independent programs), while the training data are plane strain only. This is the material-point analogue of the paper's claim that the trained law transfers to unseen three-dimensional structural problems (Cook's membrane).",
+      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are listed under `results` as log10 values for context, not as targets: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane). The paper gives no material-point stress error for 3-D loading; the listed value is its isotropic material-point loss order, shown for context only.",
+      "weight": 0.3,
+      "primary_metric": "log10_stress_mse",
+      "metrics": {
+        "log10_stress_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "log10 of the mean squared stress error over all histories, steps and the six components, each error divided by the material's fixed stress scale (shear components in sqrt(2) notation)."
+        },
+        "log10_max_abs_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "log10 of the mean over histories of the largest normalized componentwise stress error; exposes unstable or drifting steps that an average hides."
+        },
+        "log10_rate_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "log10 of the mean squared error of normalized step-to-step stress increments; penalizes wrong rate response, oscillations and lag."
+        }
+      },
+      "results": {
+        "constitutive_liquid": {
+          "type": "proposed",
+          "log10_stress_mse": -6.0
+        },
+        "constitutive_expm": {
+          "type": "proposed",
+          "log10_stress_mse": -6.0
+        },
+        "plain_rnn": {
+          "type": "baseline",
+          "log10_stress_mse": -5.0
+        },
+        "plain_linn": {
+          "type": "baseline",
+          "log10_stress_mse": -5.0
+        }
+      },
+      "_paper_reported": {
+        "cook_membrane_isotropic_displacement_error_mm": "< 0.012 (N_Consti^Exp, loading rates R1/R2)",
+        "cook_membrane_anisotropic_displacement_error_mm": "up to 0.35",
+        "source": "Section 6.3 (Figs. 16-19)"
       }
     }
   }

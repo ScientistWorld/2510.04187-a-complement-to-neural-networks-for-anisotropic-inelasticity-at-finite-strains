@@ -1,8 +1,8 @@
 #!/bin/bash
-# Visible train-slice evaluation.
+# Visible validation: score every method on disk on the validation histories.
 #
-# Mirrors scripts/evaluate.sh: read method outputs and write a scores JSON.
-# Defaults intentionally differ only in the score filename and eval code path.
+# Usage: bash scripts/evaluate_train.sh            (scores every outputs/<name>/predict.sh)
+#        bash scripts/evaluate_train.sh <methods_root> <scores_path>
 
 set -e
 
@@ -10,6 +10,6 @@ cd /home/user
 
 mkdir -p scoring
 
-OUTPUT_DIR="${1:-outputs/method}"
+METHODS_ROOT="${1:-outputs}"
 SCORES_PATH="${2:-scoring/scores_train.json}"
-python eval/train/evaluate.py --outputs "$OUTPUT_DIR" --scores "$SCORES_PATH"
+python eval/train/evaluate.py --methods-root "$METHODS_ROOT" --scores "$SCORES_PATH"

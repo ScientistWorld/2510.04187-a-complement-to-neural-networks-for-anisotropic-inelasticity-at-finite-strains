@@ -2,18 +2,20 @@
 # Download all data and models needed for this environment.
 #
 # Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# or submitting compute jobs.  Idempotent: skips what is already present.
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
+# Source: Zenodo record 17199965 (Holthusen & Kuhl, "A Complement to Neural
+# Networks for Anisotropic Inelasticity at Finite Strains"), full release.
 #
-# Update the storage estimate below as you add downloads.
+# Only the parts the gym uses are unpacked:
+#   01_NN  PWTEH material-point training histories, the authors' trained
+#          constitutive-network checkpoints and their JAX/Flax code
+#   03_RNN released plain RNN / plain LiNN baseline checkpoints and code
+# The finite-element part of the release (02_FEM, data-generation scripts and
+# structural results) is not unpacked: the gym does not use it.
 #
-# Estimated total download size: 1.03 GiB
-# Estimated disk usage after extraction: about 2.6 GiB including archives
-#
-# Downloads are workspace-local so a fresh clone can reproduce the same
-# artifact layout without relying on machine-specific caches.
+# Estimated download size: ~1.0 GiB (zip, kept for idempotent re-extraction)
+# Estimated disk usage after extraction: ~0.15 GiB plus the zip
 
 set -e
 
@@ -21,17 +23,14 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads
 
-CODE_URL="https://zenodo.org/records/17199965/files/NN_Ani_Inelastic_Just_Code.zip?download=1"
 FULL_URL="https://zenodo.org/records/17199965/files/NN_Ani_Inelastic.zip?download=1"
+ZIP=data/downloads/NN_Ani_Inelastic.zip
+DEST=data/downloads/NN_Ani_Inelastic
 
-if [ ! -f data/downloads/NN_Ani_Inelastic_Just_Code.zip ]; then
-  curl -L --fail --retry 3 "$CODE_URL" -o data/downloads/NN_Ani_Inelastic_Just_Code.zip
-fi
-
-if [ ! -f data/downloads/NN_Ani_Inelastic.zip ]; then
-  curl -L --fail --retry 3 "$FULL_URL" -o data/downloads/NN_Ani_Inelastic.zip
-fi
-
-if [ ! -d data/downloads/NN_Ani_Inelastic ]; then
-  unzip -q data/downloads/NN_Ani_Inelastic.zip -d data/downloads
+if [ ! -d "$DEST/01_NN/DATA/PWTEH" ] || [ ! -d "$DEST/01_NN/RESULTS/PWTEH" ] || [ ! -d "$DEST/03_RNN/checkpoints" ]; then
+  if [ ! -f "$ZIP" ]; then
+    curl -L --fail --retry 3 "$FULL_URL" -o "$ZIP"
+  fi
+  unzip -q -o "$ZIP" 'NN_Ani_Inelastic/01_NN/*' 'NN_Ani_Inelastic/03_RNN/*' 'NN_Ani_Inelastic/requirements.txt' \
+    -d data/downloads
 fi

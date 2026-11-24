@@ -1,160 +1,207 @@
 #!/usr/bin/env python3
-"""Held-out test-slice evaluator for material-point prediction artifacts.
+"""Hidden test: run every submitted predictor on unseen loading histories.
 
-This evaluator reads method-produced CSV predictions and scores the odd-indexed
-time steps from every manifest entry. If the visible train scores already exist,
-the test pass scores exactly the same method keys for each experiment.
-Ground-truth stresses are loaded from the released data files named by the
-manifest metadata, not from target columns in the method artifact.
+A method is any directory `<methods-root>/<name>/` that contains an executable
+`predict.sh`.  For every method the evaluator
+
+  1. writes one request file per experiment into a fresh temporary directory
+     (`<experiment>.npz` with `inputs` (N, T, 7) = [dt, C11, C22, C33, 2C12,
+     2C13, 2C23], `material`, `fiber_direction` (N, 3)),
+  2. runs `bash predict.sh <request_dir> <response_dir>` from the workspace
+     root, and
+  3. reads `<response_dir>/<experiment>.npz` with `stress` (N, T, 6) =
+     [S11, S22, S33, S12, S13, S23] in MPa.
+
+The loading histories are new strain paths (`test_cases.json`); their
+reference stresses are computed in memory with `reference_law.py` only after
+every predictor has returned.  Everything on the other side of the comparison
+(histories, materials, stress scales, metrics, worst values) is fixed here.
+
+A predictor that crashes, times out, returns a missing / mis-shaped /
+non-finite response, or an experiment that is not answered, receives the worst
+value of every metric of that experiment.  Scores are written for every method
+found on disk, to `scoring/scores_test.json` by default.
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
 import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parents[1]
+sys.path.insert(0, str(HERE))
 
-WORKSPACE = Path(__file__).resolve().parents[2]
-TRAIN_SCORES = WORKSPACE / "scoring" / "scores_train.json"
-RELEASE_DATA = WORKSPACE / "data" / "downloads" / "NN_Ani_Inelastic" / "01_NN" / "DATA" / "PWTEH"
+# Import everything the scoring needs *before* any predictor runs.
+import cases  # noqa: E402
+import reference_law  # noqa: E402
 
-
-def _resolve_entry_path(outputs: Path, entry_file: str) -> Path:
-    path = Path(entry_file)
-    if path.is_absolute():
-        return path
-    workspace_path = WORKSPACE / path
-    if workspace_path.exists():
-        return workspace_path
-    return outputs / path
-
-
-def _load_targets(material: str, element: int) -> np.ndarray:
-    data_path = RELEASE_DATA / material / "plane" / f"element_{element}.txt"
-    if not data_path.exists():
-        raise FileNotFoundError(
-            f"Missing ground-truth history {data_path}; run scripts/download.sh first"
-        )
-    raw = np.loadtxt(str(data_path), dtype=float)
-    raw[..., 10:13] *= np.sqrt(2.0)
-    return raw[:, 7:13].astype(float)
+STRESS_SCALE = {"iso": 1406.429, "ani": 1014.538}
+VOIGT_WEIGHT = np.array([1.0, 1.0, 1.0, np.sqrt(2.0), np.sqrt(2.0), np.sqrt(2.0)])
+# metric -> (floor of the raw quantity, worst log10 value)
+METRICS = {
+    "log10_stress_mse": (1e-16, 0.0),
+    "log10_max_abs_error": (1e-12, 1.0),
+    "log10_rate_mse": (1e-18, 0.0),
+    "log10_offplane_shear_rms": (1e-6, 0.0),
+}
+PREDICTOR_TIMEOUT_S = 7200
 
 
-def _read_prediction_csv(path: Path) -> dict[str, np.ndarray]:
-    with path.open(newline="") as handle:
-        reader = csv.DictReader(handle)
-        rows = list(reader)
-    if not rows:
-        raise ValueError(f"No rows found in {path}")
-
-    test_rows = [row for index, row in enumerate(rows) if index % 2 == 1]
-    if not test_rows:
-        raise ValueError(f"No test-slice rows selected from {path}")
-
-    fieldnames = set(test_rows[0].keys())
-    methods: dict[str, np.ndarray] = {}
-    for field in sorted(fieldnames):
-        if field.startswith("target_") or not field.endswith("_0"):
-            continue
-        name = field[:-2]
-        if all(f"{name}_{i}" in fieldnames for i in range(6)):
-            methods[name] = np.array(
-                [[float(row[f"{name}_{i}"]) for i in range(6)] for row in test_rows],
-                dtype=float,
-            )
-    if not methods:
-        raise ValueError(f"No method prediction columns found in {path}")
-    return methods
+def experiment_metric_names(plane_strain: bool) -> list[str]:
+    names = ["log10_stress_mse", "log10_max_abs_error", "log10_rate_mse"]
+    if plane_strain:
+        names.append("log10_offplane_shear_rms")
+    return names
 
 
-def _expected_methods_from_train_scores() -> dict[str, set[str]]:
-    if not TRAIN_SCORES.exists():
-        return {}
-    train_scores = json.loads(TRAIN_SCORES.read_text())
-    expected: dict[str, set[str]] = {}
-    for exp_name, exp in train_scores.get("experiments", {}).items():
-        expected[exp_name] = set(exp.get("results", {}).keys())
-    return expected
+def worst(plane_strain: bool) -> dict[str, float]:
+    return {m: METRICS[m][1] for m in experiment_metric_names(plane_strain)}
 
 
-def _metrics(targets: np.ndarray, preds: np.ndarray, stress_scale: float) -> dict[str, float]:
-    scale = max(float(stress_scale), 1e-12)
-    norm_error = (preds - targets) / scale
-    offplane = preds[:, 4:6] / scale
-    target_delta = np.diff(targets, axis=0) / scale
-    pred_delta = np.diff(preds, axis=0) / scale
-    return {
-        "normalized_mse": float(np.mean(norm_error**2)),
-        "zero_offplane_shear_rmse": float(np.sqrt(np.mean(offplane**2))),
-        "max_abs_error_norm": float(np.max(np.abs(norm_error))),
-        "temporal_derivative_mse": float(np.mean((pred_delta - target_delta) ** 2)),
+def score(pred: np.ndarray, target: np.ndarray, scale: float, plane_strain: bool) -> tuple[dict, dict]:
+    e = (pred - target) * VOIGT_WEIGHT / scale
+    per_hist_mse = np.mean(e ** 2, axis=(1, 2))
+    per_hist_max = np.max(np.abs(e), axis=(1, 2))
+    de = np.diff(pred * VOIGT_WEIGHT, axis=1) - np.diff(target * VOIGT_WEIGHT, axis=1)
+    per_hist_rate = np.mean((de / scale) ** 2, axis=(1, 2))
+    raw = {
+        "log10_stress_mse": float(np.mean(per_hist_mse)),
+        "log10_max_abs_error": float(np.mean(per_hist_max)),
+        "log10_rate_mse": float(np.mean(per_hist_rate)),
     }
+    if plane_strain:
+        off = pred[:, :, 4:6] * np.sqrt(2.0) / scale
+        raw["log10_offplane_shear_rms"] = float(np.sqrt(np.mean(off ** 2)))
+    out = {}
+    for name, value in raw.items():
+        floor, worst_value = METRICS[name]
+        v = float(np.log10(max(value, floor))) if np.isfinite(value) else worst_value
+        out[name] = min(v, worst_value)
+    details = {"per_history_mse": per_hist_mse, "per_history_max_abs_error": per_hist_max,
+               "per_history_rate_mse": per_hist_rate}
+    return out, details
+
+
+def discover_methods(root: Path) -> list[Path]:
+    if not root.is_dir():
+        return []
+    return sorted(p for p in root.iterdir() if p.is_dir() and (p / "predict.sh").is_file())
+
+
+def write_scores(path: Path, results: dict, plane: dict) -> None:
+    scores = {"experiments": {exp: {"results": {}} for exp in plane}}
+    for method, per_exp in results.items():
+        for exp in plane:
+            scores["experiments"][exp]["results"][method] = per_exp.get(exp, worst(plane[exp]))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(scores, indent=2) + "\n")
+    os.replace(tmp, path)
+
+
+def run_predictor(method_dir: Path, requests: dict, log_dir: Path | None) -> dict:
+    """Return {experiment: stress array or None}."""
+    work = Path(tempfile.mkdtemp(prefix="gym_test_"))
+    req_dir, resp_dir = work / "request", work / "response"
+    req_dir.mkdir()
+    resp_dir.mkdir()
+    for exp, req in requests.items():
+        np.savez(req_dir / f"{exp}.npz", inputs=req["inputs"], material=np.array(req["material"]),
+                 fiber_direction=req["fiber_direction"])
+    log_path = (log_dir / f"{method_dir.name}.log") if log_dir else work / "predict.log"
+    try:
+        with open(log_path, "w") as log:
+            proc = subprocess.run(["bash", str(method_dir / "predict.sh"), str(req_dir), str(resp_dir)],
+                                  cwd=str(WORKSPACE), stdout=log, stderr=subprocess.STDOUT,
+                                  timeout=PREDICTOR_TIMEOUT_S)
+        rc = proc.returncode
+    except subprocess.TimeoutExpired:
+        rc = "timeout"
+    except Exception as exc:  # noqa: BLE001
+        rc = f"error: {exc}"
+    out = {}
+    for exp, req in requests.items():
+        stress = None
+        if rc == 0:
+            try:
+                with np.load(resp_dir / f"{exp}.npz", allow_pickle=False) as d:
+                    arr = np.array(d["stress"], dtype=np.float64)
+                if arr.shape == req["inputs"].shape[:2] + (6,) and np.all(np.isfinite(arr)):
+                    stress = arr
+            except Exception:  # noqa: BLE001
+                stress = None
+        out[exp] = stress
+    shutil.rmtree(work, ignore_errors=True)
+    print(f"[test] {method_dir.name}: rc={rc}, answered={[e for e, s in out.items() if s is not None]}",
+          flush=True)
+    return out
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--outputs", type=Path, default=WORKSPACE / "outputs" / "method")
-    parser.add_argument("--scores", type=Path, default=WORKSPACE / "scoring" / "scores_test.json")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--methods-root", type=Path, default=WORKSPACE / "outputs")
+    ap.add_argument("--scores", type=Path, default=WORKSPACE / "scoring" / "scores_test.json")
+    ap.add_argument("--details", type=Path, default=None, help="optional per-history error dump (.npz)")
+    ap.add_argument("--log-dir", type=Path, default=None)
+    ap.add_argument("--fail-all", action="store_true",
+                    help="write the worst value for every method found (used if a run dies)")
+    a = ap.parse_args()
+    root = a.methods_root if a.methods_root.is_absolute() else WORKSPACE / a.methods_root
+    scores_path = a.scores if a.scores.is_absolute() else WORKSPACE / a.scores
 
-    manifest_path = args.outputs / "manifest.json"
-    manifest = json.loads(manifest_path.read_text())
-    expected_methods = _expected_methods_from_train_scores()
-    scores = {"experiments": {}}
+    spec = cases.load_cases()
+    plane = {exp: bool(e["plane_strain"]) for exp, e in spec["experiments"].items()}
+    methods = discover_methods(root)
+    print(f"[test] methods under {root}: {[m.name for m in methods]}", flush=True)
+    if a.fail_all:
+        write_scores(scores_path, {m.name: {} for m in methods}, plane)
+        print(f"[test] wrote worst values for all methods to {scores_path}")
+        return
 
-    for exp_name, exp in manifest["experiments"].items():
-        if expected_methods and exp_name not in expected_methods:
-            continue
+    requests = {}
+    for exp, e in spec["experiments"].items():
+        x = cases.experiment_inputs(e)
+        fiber = np.tile(np.asarray(e["fiber"] or [0.0, 0.0, 0.0], dtype=float), (x.shape[0], 1))
+        requests[exp] = {"inputs": x, "material": e["material"], "fiber_direction": fiber}
 
-        by_method: dict[str, list[dict[str, float]]] = {}
-        for entry in exp["entries"]:
-            csv_path = _resolve_entry_path(args.outputs, entry["file"])
-            methods = _read_prediction_csv(csv_path)
-            targets = _load_targets(str(entry["material"]), int(entry["element"]))[1::2]
-            if exp_name in expected_methods:
-                method_names = expected_methods[exp_name]
-            else:
-                method_names = set(methods.keys())
-            missing = sorted(method_names - set(methods.keys()))
-            if missing:
-                raise ValueError(
-                    f"{csv_path} is missing predictions for train-scored methods: {missing}"
-                )
-            for method_name in sorted(method_names):
-                if methods[method_name].shape != targets.shape:
-                    raise ValueError(
-                        f"{csv_path} predictions for {method_name} have shape "
-                        f"{methods[method_name].shape}, expected {targets.shape} "
-                        "from released ground truth"
-                    )
-                by_method.setdefault(method_name, []).append(
-                    _metrics(targets, methods[method_name], float(entry["stress_scale"]))
-                )
+    # Until scoring finishes, every method stands at its worst value.
+    write_scores(scores_path, {m.name: {} for m in methods}, plane)
+    if a.log_dir:
+        a.log_dir.mkdir(parents=True, exist_ok=True)
 
-        if exp_name in expected_methods:
-            missing = sorted(expected_methods[exp_name] - set(by_method.keys()))
-            if missing:
-                raise ValueError(f"Experiment {exp_name} did not score train methods: {missing}")
+    predictions = {m.name: run_predictor(m, requests, a.log_dir) for m in methods}
 
-        scores["experiments"][exp_name] = {"results": {}}
-        for method_name, metric_list in sorted(by_method.items()):
-            averaged = {
-                key: float(np.mean([metrics[key] for metrics in metric_list]))
-                for key in metric_list[0]
-            }
-            scores["experiments"][exp_name]["results"][method_name] = averaged
+    # Reference stresses: built in memory, only now that every predictor has returned.
+    targets = {}
+    for exp, e in spec["experiments"].items():
+        targets[exp] = reference_law.simulate(e["material"], requests[exp]["inputs"], fiber=e["fiber"])
 
-    extra_train_exps = sorted(set(expected_methods) - set(scores["experiments"]))
-    if extra_train_exps:
-        raise ValueError(f"Manifest is missing train-scored experiments: {extra_train_exps}")
-
-    args.scores.parent.mkdir(parents=True, exist_ok=True)
-    args.scores.write_text(json.dumps(scores, indent=2) + "\n")
-    print(f"Wrote {args.scores}")
+    results, details = {}, {}
+    for name, per_exp in predictions.items():
+        results[name] = {}
+        for exp, e in spec["experiments"].items():
+            pred = per_exp.get(exp)
+            if pred is None:
+                results[name][exp] = worst(plane[exp])
+                continue
+            vals, det = score(pred, targets[exp], STRESS_SCALE[e["material"]], plane[exp])
+            results[name][exp] = vals
+            for k, v in det.items():
+                details[f"{name}__{exp}__{k}"] = v
+    write_scores(scores_path, results, plane)
+    if a.details:
+        a.details.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(a.details, **details)
+    print(f"[test] wrote {scores_path}", flush=True)
 
 
 if __name__ == "__main__":

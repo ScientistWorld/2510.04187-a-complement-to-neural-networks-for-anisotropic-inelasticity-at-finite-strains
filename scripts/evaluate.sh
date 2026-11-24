@@ -1,24 +1,14 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entry point (visible validation histories).
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# Every directory <methods_root>/<name>/ that contains predict.sh is a method:
+#   bash predict.sh <request_dir> <response_dir>
+# reads <request_dir>/<experiment>.npz (inputs, material, fiber_direction) and
+# writes <response_dir>/<experiment>.npz (stress).  See briefing/evaluation.md.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh outputs/method
-#   ./evaluate.sh outputs/baseline scoring/baseline_scores.json
-#
-# Called from run.sh after training, or independently.
+# Usage:
+#   bash scripts/evaluate.sh                                  # outputs/ -> scoring/scores.json
+#   bash scripts/evaluate.sh baseline/predictors scoring/baseline_scores.json
 
 set -e
 
@@ -26,6 +16,6 @@ cd /home/user
 
 mkdir -p scoring
 
-OUTPUT_DIR="${1:-outputs/method}"
+METHODS_ROOT="${1:-outputs}"
 SCORES_PATH="${2:-scoring/scores.json}"
-python eval/evaluate_outputs.py --outputs "$OUTPUT_DIR" --scores "$SCORES_PATH"
+python eval/train/evaluate.py --methods-root "$METHODS_ROOT" --scores "$SCORES_PATH"
