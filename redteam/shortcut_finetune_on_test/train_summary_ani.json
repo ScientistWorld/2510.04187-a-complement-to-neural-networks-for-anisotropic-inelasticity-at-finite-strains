@@ -1,0 +1,21 @@
+{
+  "material": "ani",
+  "init": "released",
+  "n_elements": 3,
+  "elements_head": [
+    53,
+    111,
+    777
+  ],
+  "time_steps": 120,
+  "pretrain_epochs": 0,
+  "epochs": 726,
+  "lr": 0.0001,
+  "clip": 0.001,
+  "lambda_evo": 1000.0,
+  "seed": 0,
+  "norm": 1014.538,
+  "best_loss": 5.251663431807366e-06,
+  "first_loss": 1.4796626445077341e-05,
+  "train_seconds": 722.1550068855286
+}

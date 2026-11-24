@@ -1,0 +1,12 @@
+[main] epoch 1 loss 1.3283e-06 stress 9.5925e-07 evo 3.6907e-10 step 241.88s
+[main] epoch 2 loss 1.5007e-06 stress 1.0406e-06 evo 4.6003e-10 step 10.84s
+[main] epoch 3 loss 1.3356e-06 stress 9.6004e-07 evo 3.7558e-10 step 10.58s
+[main] epoch 4 loss 1.3119e-06 stress 9.5957e-07 evo 3.5238e-10 step 10.12s
+[main] auto epochs -> 142 (10.512s/step)
+[main] epoch 5 loss 1.3796e-06 stress 9.9497e-07 evo 3.8463e-10 step 8.86s
+[main] epoch 25 loss 1.2737e-06 stress 9.5547e-07 evo 3.1822e-10 step 6.58s
+[main] epoch 50 loss 1.2616e-06 stress 9.5841e-07 evo 3.0316e-10 step 9.66s
+[main] epoch 75 loss 1.2559e-06 stress 9.5386e-07 evo 3.0202e-10 step 8.47s
+[main] epoch 100 loss 1.2483e-06 stress 9.5243e-07 evo 2.9587e-10 step 8.99s
+[main] epoch 125 loss 1.2479e-06 stress 9.5191e-07 evo 2.9594e-10 step 6.86s
+{"material": "iso", "init": "released", "n_elements": 128, "elements_head": [14, 100, 105, 108, 134, 137, 140, 144, 146, 160], "time_steps": 120, "pretrain_epochs": 0, "epochs": 142, "lr": 5e-05, "clip": 0.001, "lambda_evo": 1000.0, "seed": 0, "norm": 1406.429, "best_loss": 1.2433281378025854e-06, "first_loss": 1.3283195547955317e-06, "train_seconds": 1449.7067301273346}

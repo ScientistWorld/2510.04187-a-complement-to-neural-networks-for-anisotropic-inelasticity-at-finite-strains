@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "Red-team job 1: reference x3 seeds, artifact-only shortcuts, failed-run checks, baselines, kNN brute force, easy-element selection, tiny training, timing probes"
+notes: "Red-team job 2 (~3h CPU): reference x3 seeds rerun, fine-tune on test histories shortcut, more-training variant x3 seeds, scaled from-scratch training x3 seeds, no-evolution-penalty variant"

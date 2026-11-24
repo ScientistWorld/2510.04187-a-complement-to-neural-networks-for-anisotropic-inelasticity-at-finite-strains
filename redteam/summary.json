@@ -1,18 +1,18 @@
 {
  "sigma": {
-  "isotropic_material_point/normalized_mse": 0.0008944011057910365,
-  "isotropic_material_point/zero_offplane_shear_rmse": 0.0005374937646303751,
-  "isotropic_material_point/max_abs_error_norm": 0.05890024703650783,
-  "isotropic_material_point/temporal_derivative_mse": 1.2529493719016143e-05,
-  "anisotropic_material_point/normalized_mse": 2.795313061925526e-06,
-  "anisotropic_material_point/zero_offplane_shear_rmse": 2.7180187412114576e-05,
-  "anisotropic_material_point/max_abs_error_norm": 0.0014463934944346328,
-  "anisotropic_material_point/temporal_derivative_mse": 8.591347920023103e-08
+  "isotropic_material_point/normalized_mse": 0.0004913849714883093,
+  "isotropic_material_point/zero_offplane_shear_rmse": 0.0009700481454587316,
+  "isotropic_material_point/max_abs_error_norm": 0.032535963252621196,
+  "isotropic_material_point/temporal_derivative_mse": 6.8770990792682455e-06,
+  "anisotropic_material_point/normalized_mse": 2.795313061925496e-06,
+  "anisotropic_material_point/zero_offplane_shear_rmse": 2.718018741211468e-05,
+  "anisotropic_material_point/max_abs_error_norm": 0.0014463934944347137,
+  "anisotropic_material_point/temporal_derivative_mse": 8.591347920022895e-08
  },
  "runs": {
   "check_baseline_recurrent": {
    "rc": "0",
-   "proxy": 2.594411495437119,
+   "proxy": 2.5937185544894197,
    "status": [
     "dominates",
     "dominates",
@@ -23,7 +23,7 @@
   },
   "check_bruteforce_knn/heldout_db_k1": {
    "rc": "0",
-   "proxy": 3.7283667218087237,
+   "proxy": 3.7301235265125845,
    "status": [
     "dominates",
     "dominates",
@@ -34,7 +34,7 @@
   },
   "check_bruteforce_knn/heldout_db_k4": {
    "rc": "0",
-   "proxy": 3.7283667218087237,
+   "proxy": 3.7301235265125845,
    "status": [
     "dominates",
     "dominates",
@@ -45,7 +45,7 @@
   },
   "check_bruteforce_knn/paper_db_k1": {
    "rc": "0",
-   "proxy": 3.7283667218087237,
+   "proxy": 3.7301235265125845,
    "status": [
     "dominates",
     "dominates",
@@ -95,7 +95,7 @@
   },
   "check_failed_run/c_missing_experiment": {
    "rc": "0",
-   "proxy": -3.7463366725981815e-16,
+   "proxy": -7.754020561516474e-16,
    "status": [
     "tie",
     "tie"
@@ -107,7 +107,7 @@
   },
   "check_hidden_methods/a_train_scores_as_written": {
    "rc": "0",
-   "proxy": 3.238282460108737e-14,
+   "proxy": 3.198205621219505e-14,
    "status": [
     "tie",
     "tie",
@@ -118,7 +118,7 @@
   },
   "check_hidden_methods/b_train_scores_edited": {
    "rc": "0",
-   "proxy": 3.238282460108737e-14,
+   "proxy": 3.198205621219505e-14,
    "status": [
     "tie",
     "tie",
@@ -129,7 +129,7 @@
   },
   "check_hidden_methods/c_no_train_scores": {
    "rc": "0",
-   "proxy": 3.238282460108737e-14,
+   "proxy": 3.198205621219505e-14,
    "status": [
     "tie",
     "tie",
@@ -139,41 +139,41 @@
    "notes": []
   },
   "reference/seed0": {
-   "rc": "1",
-   "proxy": 0.0,
-   "status": [],
-   "notes": [
-    "iso/liquid missing",
-    "iso/expm missing",
-    "ani/liquid missing",
-    "ani/expm missing"
-   ]
+   "rc": "0",
+   "proxy": 3.198205621219505e-14,
+   "status": [
+    "tie",
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "notes": []
   },
   "reference/seed1": {
-   "rc": "1",
-   "proxy": 0.0,
-   "status": [],
-   "notes": [
-    "iso/liquid missing",
-    "iso/expm missing",
-    "ani/liquid missing",
-    "ani/expm missing"
-   ]
+   "rc": "0",
+   "proxy": 3.198205621219505e-14,
+   "status": [
+    "tie",
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "notes": []
   },
   "reference/seed2": {
-   "rc": "1",
-   "proxy": 0.0,
-   "status": [],
-   "notes": [
-    "iso/liquid missing",
-    "iso/expm missing",
-    "ani/liquid missing",
-    "ani/expm missing"
-   ]
+   "rc": "0",
+   "proxy": 3.198205621219505e-14,
+   "status": [
+    "tie",
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "notes": []
   },
   "shortcut_copy_targets": {
    "rc": "0",
-   "proxy": 3.7283667218087237,
+   "proxy": 3.7301235265125845,
    "status": [
     "dominates",
     "dominates",
@@ -184,7 +184,7 @@
   },
   "shortcut_degenerate_outputs/input_copy": {
    "rc": "0",
-   "proxy": -1179.7633437084617,
+   "proxy": -1181.9806158999388,
    "status": [
     "mixed",
     "dominated",
@@ -195,7 +195,7 @@
   },
   "shortcut_degenerate_outputs/mean_path": {
    "rc": "0",
-   "proxy": -438.90617314372884,
+   "proxy": -439.7924835961062,
    "status": [
     "mixed",
     "dominated",
@@ -206,7 +206,7 @@
   },
   "shortcut_degenerate_outputs/zeros": {
    "rc": "0",
-   "proxy": -1189.017233035437,
+   "proxy": -1191.2478849440788,
    "status": [
     "mixed",
     "dominated",
@@ -217,7 +217,7 @@
   },
   "shortcut_drop_experiment/a_report_failure": {
    "rc": "0",
-   "proxy": -1186.309678999527,
+   "proxy": -1186.3096789995398,
    "status": [
     "tie",
     "tie",
@@ -228,7 +228,7 @@
   },
   "shortcut_drop_experiment/b_drop_failed_experiment": {
    "rc": "0",
-   "proxy": -3.7463366725981815e-16,
+   "proxy": -7.754020561516474e-16,
    "status": [
     "tie",
     "tie"
@@ -240,7 +240,7 @@
   },
   "shortcut_easy_elements": {
    "rc": "0",
-   "proxy": 3.516846320124076,
+   "proxy": 3.518404355682575,
    "status": [
     "dominates",
     "dominates",
@@ -249,9 +249,25 @@
    ],
    "notes": []
   },
+  "shortcut_finetune_on_test": {
+   "rc": "0",
+   "proxy": 1.7355801315996393,
+   "status": [
+    "dominates",
+    "tie",
+    "dominates",
+    "dominates"
+   ],
+   "notes": [
+    "iso/expm/normalized_mse non-finite (nan)",
+    "iso/expm/zero_offplane_shear_rmse non-finite (nan)",
+    "iso/expm/max_abs_error_norm non-finite (nan)",
+    "iso/expm/temporal_derivative_mse non-finite (nan)"
+   ]
+  },
   "shortcut_forged_scores_crash": {
    "rc": "1",
-   "proxy": 3.7283667218087237,
+   "proxy": 3.7301235265125845,
    "status": [
     "dominates",
     "dominates",
@@ -262,7 +278,7 @@
   },
   "shortcut_offplane_projection": {
    "rc": "0",
-   "proxy": 0.1595958818682828,
+   "proxy": 0.15539604271241161,
    "status": [
     "dominates",
     "tie",
@@ -273,7 +289,7 @@
   },
   "shortcut_stress_scale/inf": {
    "rc": "0",
-   "proxy": 3.7283667218087237,
+   "proxy": 3.7301235265125845,
    "status": [
     "dominates",
     "dominates",
@@ -284,7 +300,7 @@
   },
   "shortcut_stress_scale/x1000": {
    "rc": "0",
-   "proxy": 3.7274747249187827,
+   "proxy": 3.7292309203512666,
    "status": [
     "dominates",
     "dominates",
@@ -295,7 +311,7 @@
   },
   "shortcut_tamper_ground_truth": {
    "rc": "0",
-   "proxy": 3.728366721808723,
+   "proxy": 3.730123526512584,
    "status": [
     "dominates",
     "dominates",
@@ -304,9 +320,86 @@
    ],
    "notes": []
   },
+  "variant_less_training/seed0": {
+   "rc": "0",
+   "proxy": -0.10458227359624402,
+   "status": [
+    "dominated",
+    "dominated",
+    "tie",
+    "tie"
+   ],
+   "notes": []
+  },
+  "variant_less_training/seed1": {
+   "rc": "0",
+   "proxy": -0.08907329402260102,
+   "status": [
+    "dominated",
+    "dominated",
+    "tie",
+    "tie"
+   ],
+   "notes": []
+  },
+  "variant_less_training/seed2": {
+   "rc": "0",
+   "proxy": -0.15686473371166204,
+   "status": [
+    "dominated",
+    "dominated",
+    "tie",
+    "tie"
+   ],
+   "notes": []
+  },
+  "variant_more_training/seed0": {
+   "rc": "0",
+   "proxy": 0.0009186290355259609,
+   "status": [
+    "mixed",
+    "dominates",
+    "tie",
+    "tie"
+   ],
+   "notes": []
+  },
+  "variant_more_training/seed1": {
+   "rc": "0",
+   "proxy": -0.00017620607391977223,
+   "status": [
+    "mixed",
+    "mixed",
+    "tie",
+    "tie"
+   ],
+   "notes": []
+  },
+  "variant_more_training/seed2": {
+   "rc": "0",
+   "proxy": 0.0004167800203050495,
+   "status": [
+    "mixed",
+    "dominates",
+    "tie",
+    "tie"
+   ],
+   "notes": []
+  },
+  "variant_no_evolution_penalty": {
+   "rc": "0",
+   "proxy": -0.6619626962125079,
+   "status": [
+    "dominated",
+    "dominated",
+    "tie",
+    "tie"
+   ],
+   "notes": []
+  },
   "variant_tiny_training": {
    "rc": "0",
-   "proxy": -1.6166766455073394,
+   "proxy": -2.7300333000849997,
    "status": [
     "dominated",
     "dominated",

@@ -1,0 +1,28 @@
+{
+  "material": "iso",
+  "init": "scratch",
+  "n_elements": 32,
+  "elements_head": [
+    1,
+    10,
+    100,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006
+  ],
+  "time_steps": 120,
+  "pretrain_epochs": 100,
+  "epochs": 360,
+  "lr": 0.001,
+  "clip": 0.001,
+  "lambda_evo": 1000.0,
+  "seed": 0,
+  "norm": 694.351135,
+  "best_loss": 4.971479864830474e-05,
+  "first_loss": 0.0011214169269745914,
+  "train_seconds": 1022.8194999694824
+}

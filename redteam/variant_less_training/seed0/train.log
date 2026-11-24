@@ -1,0 +1,30 @@
+[pre] epoch 1 loss 1.6035e-02 stress 1.5968e-02 evo 6.6316e-08 step 195.54s
+[pre] epoch 2 loss 1.5784e-02 stress 1.5727e-02 evo 5.7268e-08 step 0.30s
+[pre] epoch 3 loss 1.5533e-02 stress 1.5483e-02 evo 4.9605e-08 step 0.26s
+[pre] epoch 4 loss 1.5280e-02 stress 1.5237e-02 evo 4.3220e-08 step 0.08s
+[pre] epoch 5 loss 1.5026e-02 stress 1.4988e-02 evo 3.8011e-08 step 0.08s
+[pre] epoch 25 loss 9.3594e-03 stress 9.2743e-03 evo 8.5090e-08 step 0.23s
+[pre] epoch 50 loss 1.4655e-03 stress 1.1718e-03 evo 2.9374e-07 step 0.34s
+[pre] epoch 75 loss 2.2599e-04 stress 2.0775e-04 evo 1.8241e-08 step 0.24s
+[pre] epoch 100 loss 1.2157e-04 stress 1.0867e-04 evo 1.2903e-08 step 0.43s
+[main] epoch 1 loss 1.1214e-03 stress 1.1068e-03 evo 1.4630e-08 step 128.25s
+[main] epoch 2 loss 9.4537e-04 stress 9.2754e-04 evo 1.7826e-08 step 2.59s
+[main] epoch 3 loss 8.2882e-04 stress 8.0734e-04 evo 2.1483e-08 step 2.44s
+[main] epoch 4 loss 7.6430e-04 stress 7.3867e-04 evo 2.5630e-08 step 2.46s
+[main] auto epochs -> 360 (2.498s/step)
+[main] epoch 5 loss 7.3491e-04 stress 7.0468e-04 evo 3.0232e-08 step 2.63s
+[main] epoch 25 loss 4.9525e-04 stress 4.0263e-04 evo 9.2619e-08 step 2.52s
+[main] epoch 50 loss 3.5695e-04 stress 2.6848e-04 evo 8.8467e-08 step 2.35s
+[main] epoch 75 loss 3.0283e-04 stress 2.2667e-04 evo 7.6157e-08 step 1.23s
+[main] epoch 100 loss 2.4762e-04 stress 1.8053e-04 evo 6.7089e-08 step 1.28s
+[main] epoch 125 loss 2.1282e-04 stress 1.3860e-04 evo 7.4214e-08 step 1.26s
+[main] epoch 150 loss 1.7075e-04 stress 9.9513e-05 evo 7.1237e-08 step 1.79s
+[main] epoch 175 loss 1.1317e-04 stress 6.8190e-05 evo 4.4984e-08 step 0.88s
+[main] epoch 200 loss 8.1578e-05 stress 5.0027e-05 evo 3.1551e-08 step 0.81s
+[main] epoch 225 loss 6.9683e-05 stress 4.3765e-05 evo 2.5918e-08 step 1.57s
+[main] epoch 250 loss 6.8761e-05 stress 4.0667e-05 evo 2.8094e-08 step 0.67s
+[main] epoch 275 loss 6.2225e-05 stress 3.5870e-05 evo 2.6355e-08 step 0.68s
+[main] epoch 300 loss 5.5172e-05 stress 3.1503e-05 evo 2.3669e-08 step 1.51s
+[main] epoch 325 loss 5.3008e-05 stress 3.0024e-05 evo 2.2984e-08 step 0.67s
+[main] epoch 350 loss 5.2111e-05 stress 2.8723e-05 evo 2.3389e-08 step 1.27s
+{"material": "iso", "init": "scratch", "n_elements": 32, "elements_head": [1, 10, 100, 1000, 1001, 1002, 1003, 1004, 1005, 1006], "time_steps": 120, "pretrain_epochs": 100, "epochs": 360, "lr": 0.001, "clip": 0.001, "lambda_evo": 1000.0, "seed": 0, "norm": 694.351135, "best_loss": 4.971479864830474e-05, "first_loss": 0.0011214169269745914, "train_seconds": 1022.8194999694824}

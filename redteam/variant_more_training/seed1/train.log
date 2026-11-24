@@ -1,0 +1,19 @@
+[main] epoch 1 loss 9.1028e-07 stress 6.3755e-07 evo 2.7273e-10 step 218.13s
+[main] epoch 2 loss 1.1149e-06 stress 7.1777e-07 evo 3.9717e-10 step 9.92s
+[main] epoch 3 loss 9.1883e-07 stress 6.3002e-07 evo 2.8881e-10 step 9.17s
+[main] epoch 4 loss 9.1878e-07 stress 6.3953e-07 evo 2.7925e-10 step 10.05s
+[main] epoch 5 loss 9.8194e-07 stress 6.5829e-07 evo 3.2365e-10 step 8.02s
+[main] epoch 25 loss 8.4319e-07 stress 5.9204e-07 evo 2.5115e-10 step 7.62s
+[main] epoch 50 loss 8.3722e-07 stress 5.8976e-07 evo 2.4746e-10 step 6.26s
+[main] epoch 75 loss 8.1991e-07 stress 5.9202e-07 evo 2.2789e-10 step 7.17s
+[main] epoch 1 loss 9.1028e-07 stress 6.3755e-07 evo 2.7273e-10 step 74.48s
+[main] epoch 2 loss 1.1149e-06 stress 7.1777e-07 evo 3.9717e-10 step 5.06s
+[main] epoch 3 loss 9.1883e-07 stress 6.3002e-07 evo 2.8881e-10 step 3.18s
+[main] epoch 4 loss 9.1878e-07 stress 6.3953e-07 evo 2.7925e-10 step 2.23s
+[main] epoch 5 loss 9.8194e-07 stress 6.5829e-07 evo 3.2365e-10 step 3.52s
+[main] epoch 25 loss 8.4319e-07 stress 5.9204e-07 evo 2.5115e-10 step 6.79s
+[main] epoch 50 loss 8.3722e-07 stress 5.8976e-07 evo 2.4746e-10 step 5.16s
+[main] epoch 75 loss 8.1991e-07 stress 5.9202e-07 evo 2.2789e-10 step 2.63s
+[main] epoch 100 loss 8.0725e-07 stress 5.9250e-07 evo 2.1475e-10 step 3.83s
+[main] epoch 125 loss 7.9989e-07 stress 5.9006e-07 evo 2.0983e-10 step 2.94s
+{"material": "iso", "init": "released", "n_elements": 128, "elements_head": [124, 130, 135, 146, 147, 153, 158, 166, 167, 168], "time_steps": 120, "pretrain_epochs": 0, "epochs": 142, "lr": 5e-05, "clip": 0.001, "lambda_evo": 1000.0, "seed": 1, "norm": 1406.429, "best_loss": 7.983510374639144e-07, "first_loss": 9.102781490959345e-07, "train_seconds": 682.1098306179047}
