@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: secondary_claims
-notes: "Red-team done: honest variants rank correctly (weaker 8-1500x worse, more-training slightly better), but the hidden test is not held out (all histories are exact mesh-layer copies of paper training data; kNN lookup = 0 error) and copy-targets, stress_scale, data tampering, easy elements, test fine-tuning, NaN/dropped entries and forged-file-after-crash all reach or beat the reference. See REDTEAM.md."
+notes: ""
