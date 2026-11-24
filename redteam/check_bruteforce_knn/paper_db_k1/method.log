@@ -1,0 +1,50 @@
+{
+ "iso_53": {
+  "neighbours": [
+   1473
+  ],
+  "dist": [
+   0.0
+  ]
+ },
+ "iso_111": {
+  "neighbours": [
+   111
+  ],
+  "dist": [
+   0.0
+  ]
+ },
+ "iso_777": {
+  "neighbours": [
+   1487
+  ],
+  "dist": [
+   0.0
+  ]
+ },
+ "ani_53": {
+  "neighbours": [
+   1473
+  ],
+  "dist": [
+   0.0
+  ]
+ },
+ "ani_111": {
+  "neighbours": [
+   111
+  ],
+  "dist": [
+   0.0
+  ]
+ },
+ "ani_777": {
+  "neighbours": [
+   1487
+  ],
+  "dist": [
+   0.0
+  ]
+ }
+}

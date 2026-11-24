@@ -1,0 +1,5 @@
+[main] epoch 1 loss 1.4797e-05 stress 8.8376e-06 evo 5.9590e-09 step 71.56s
+[main] epoch 2 loss 1.4557e-05 stress 9.0857e-06 evo 5.4712e-09 step 0.18s
+[main] epoch 3 loss 1.3738e-05 stress 8.7635e-06 evo 4.9745e-09 step 0.18s
+[main] epoch 4 loss 1.2770e-05 stress 8.3094e-06 evo 4.4611e-09 step 0.19s
+[main] epoch 5 loss 1.2393e-05 stress 8.0556e-06 evo 4.3376e-09 step 0.17s

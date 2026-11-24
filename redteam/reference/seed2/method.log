@@ -1,0 +1,2 @@
+usage: method.py [-h] --sandbox SANDBOX [--seed SEED]
+method.py: error: argument --seed: invalid int value: 'evaluate_train.sh'

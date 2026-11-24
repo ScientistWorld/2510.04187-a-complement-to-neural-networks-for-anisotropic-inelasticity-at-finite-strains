@@ -1,0 +1,60 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "normalized_mse": 5.166890115639841e-07,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 0.002419908087250137,
+          "temporal_derivative_mse": 1.7267482838915996e-08
+        },
+        "constitutive_liquid": {
+          "normalized_mse": 3.254274564796726e-07,
+          "zero_offplane_shear_rmse": 1.2075919130840098e-05,
+          "max_abs_error_norm": 0.00176818146777906,
+          "temporal_derivative_mse": 1.5168600624964523e-08
+        },
+        "plain_linn": {
+          "normalized_mse": 2.706252349970463e-06,
+          "zero_offplane_shear_rmse": 0.0006245784167017885,
+          "max_abs_error_norm": 0.005296215806130279,
+          "temporal_derivative_mse": 1.422794653294184e-07
+        },
+        "plain_rnn": {
+          "normalized_mse": 3.426301715235203e-06,
+          "zero_offplane_shear_rmse": 0.0002909850149314323,
+          "max_abs_error_norm": 0.005919062773715859,
+          "temporal_derivative_mse": 9.866458231162595e-08
+        }
+      }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "normalized_mse": 2.964506600726233e-06,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 0.00547030783597507,
+          "temporal_derivative_mse": 1.5874049383004982e-07
+        },
+        "constitutive_liquid": {
+          "normalized_mse": 2.556794565056007e-06,
+          "zero_offplane_shear_rmse": 1.9298232225296597e-05,
+          "max_abs_error_norm": 0.0045875150743187425,
+          "temporal_derivative_mse": 1.4858797307181483e-07
+        },
+        "plain_linn": {
+          "normalized_mse": 5.455917944516251e-06,
+          "zero_offplane_shear_rmse": 0.0008316163004303124,
+          "max_abs_error_norm": 0.00873741742546854,
+          "temporal_derivative_mse": 7.218675713365758e-07
+        },
+        "plain_rnn": {
+          "normalized_mse": 4.721249561737116e-06,
+          "zero_offplane_shear_rmse": 0.0002420459062636064,
+          "max_abs_error_norm": 0.0062368912447762215,
+          "temporal_derivative_mse": 4.133738609672248e-07
+        }
+      }
+    }
+  }
+}

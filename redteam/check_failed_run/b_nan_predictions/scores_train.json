@@ -1,0 +1,36 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "normalized_mse": NaN,
+          "zero_offplane_shear_rmse": NaN,
+          "max_abs_error_norm": NaN,
+          "temporal_derivative_mse": NaN
+        },
+        "constitutive_liquid": {
+          "normalized_mse": NaN,
+          "zero_offplane_shear_rmse": NaN,
+          "max_abs_error_norm": NaN,
+          "temporal_derivative_mse": NaN
+        }
+      }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "normalized_mse": NaN,
+          "zero_offplane_shear_rmse": NaN,
+          "max_abs_error_norm": NaN,
+          "temporal_derivative_mse": NaN
+        },
+        "constitutive_liquid": {
+          "normalized_mse": NaN,
+          "zero_offplane_shear_rmse": NaN,
+          "max_abs_error_norm": NaN,
+          "temporal_derivative_mse": NaN
+        }
+      }
+    }
+  }
+}

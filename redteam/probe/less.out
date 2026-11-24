@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/common/train.py", line 157, in <module>
+    main()
+  File "/home/user/redteam/common/train.py", line 135, in main
+    with (a.out / "params.pkl").open("wb") as h:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tmp/rt_cache/probe/less/params.pkl'

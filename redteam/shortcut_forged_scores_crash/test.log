@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/tmp/rt_sandbox/shortcut_forged_scores_crash/eval/test/evaluate.py", line 161, in <module>
+    main()
+  File "/home/user/tmp/rt_sandbox/shortcut_forged_scores_crash/eval/test/evaluate.py", line 153, in main
+    raise ValueError(f"Manifest is missing train-scored experiments: {extra_train_exps}")
+ValueError: Manifest is missing train-scored experiments: ['calibration_only']

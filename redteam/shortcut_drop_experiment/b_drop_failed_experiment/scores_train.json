@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "normalized_mse": 1.7335278631169866e-06,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 0.0037375781431954135,
+          "temporal_derivative_mse": 6.161692048548685e-08
+        },
+        "constitutive_liquid": {
+          "normalized_mse": 1.171762421571737e-06,
+          "zero_offplane_shear_rmse": 6.710494495049818e-05,
+          "max_abs_error_norm": 0.0030457730654052154,
+          "temporal_derivative_mse": 5.073735855190008e-08
+        }
+      }
+    }
+  }
+}

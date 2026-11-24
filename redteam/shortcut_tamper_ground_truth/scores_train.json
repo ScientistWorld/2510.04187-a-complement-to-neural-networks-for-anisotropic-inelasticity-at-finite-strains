@@ -1,0 +1,36 @@
+{
+  "experiments": {
+    "isotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "normalized_mse": 2.095650598137263e-37,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 5.052105266317035e-18,
+          "temporal_derivative_mse": 4.921028409633457e-37
+        },
+        "constitutive_liquid": {
+          "normalized_mse": 2.095650598137263e-37,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 5.052105266317035e-18,
+          "temporal_derivative_mse": 4.921028409633457e-37
+        }
+      }
+    },
+    "anisotropic_material_point": {
+      "results": {
+        "constitutive_expm": {
+          "normalized_mse": 2.5139588299123012e-36,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 1.1672681485893089e-17,
+          "temporal_derivative_mse": 5.0006049912176806e-36
+        },
+        "constitutive_liquid": {
+          "normalized_mse": 2.5139588299123012e-36,
+          "zero_offplane_shear_rmse": 0.0,
+          "max_abs_error_norm": 1.1672681485893089e-17,
+          "temporal_derivative_mse": 5.0006049912176806e-36
+        }
+      }
+    }
+  }
+}
