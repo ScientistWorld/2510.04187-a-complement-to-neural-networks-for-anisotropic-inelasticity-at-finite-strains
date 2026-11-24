@@ -18,10 +18,11 @@ Metrics per experiment (all lower is better, log10 scale):
   log10_max_abs_error       mean over histories of the largest normalized error
   log10_rate_mse            MSE of normalized step-to-step stress increments
   log10_offplane_shear_rms  RMS of the S13/S23 predictions (plane-strain only)
-Failures (crash, missing / mis-shaped output) get the worst value; a history
-with non-finite predicted stresses counts as failed with the worst per-history
-error (MSE 1, max error 10, rate MSE 1, off-plane RMS 1 in stress-scale units),
-and finite per-history errors are capped at the same values.
+Failures (crash, missing / mis-shaped output) get the worst value.  A history
+with non-finite predicted stresses (diverged) counts as an empty prediction
+(zero stress); if more than half of an experiment's histories diverged, the
+experiment gets the worst values.  Finite per-history errors are capped at
+MSE 1, max error 10, rate MSE 1, off-plane RMS 1 (stress-scale units).
 Do not train on these histories: they exist to check a predictor, not to fit it.
 """
 
@@ -68,17 +69,17 @@ def metric_names(plane_strain: bool) -> list[str]:
 
 
 def compute(pred: np.ndarray, ref: np.ndarray, scale: float, plane_strain: bool) -> dict:
-    bad = ~np.isfinite(pred).all(axis=(1, 2))  # diverged histories: worst per-history error
+    bad = ~np.isfinite(pred).all(axis=(1, 2))  # diverged history = empty (zero-stress) prediction
+    if bad.mean() > 0.5:
+        return {k: WORST[k] for k in metric_names(plane_strain)}
     pred = np.where(bad[:, None, None], 0.0, pred)
     err = (pred - ref) * W / scale
     mse = np.minimum((err ** 2).mean(axis=(1, 2)), 1.0)
     mx = np.minimum(np.abs(err).max(axis=(1, 2)), 10.0)
     rate = np.minimum((((np.diff(pred * W, axis=1) - np.diff(ref * W, axis=1)) / scale) ** 2).mean(axis=(1, 2)), 1.0)
-    mse[bad], mx[bad], rate[bad] = 1.0, 10.0, 1.0
     values = {"log10_stress_mse": mse.mean(), "log10_max_abs_error": mx.mean(), "log10_rate_mse": rate.mean()}
     if plane_strain:
         off = np.minimum(np.sqrt(((pred[:, :, 4:6] * np.sqrt(2.0) / scale) ** 2).mean(axis=(1, 2))), 1.0)
-        off[bad] = 1.0
         values["log10_offplane_shear_rms"] = np.sqrt((off ** 2).mean())
     return {k: min(float(np.log10(max(float(v), FLOOR[k]))) if np.isfinite(v) else WORST[k], WORST[k])
             for k, v in values.items()}

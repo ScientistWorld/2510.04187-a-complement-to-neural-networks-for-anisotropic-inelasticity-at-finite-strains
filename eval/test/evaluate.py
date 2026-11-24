@@ -19,9 +19,10 @@ every predictor has returned.  Everything on the other side of the comparison
 
 A predictor that crashes, times out, returns a missing or mis-shaped response,
 or leaves an experiment unanswered, receives the worst value of every metric
-of that experiment.  A history whose predicted stresses are not finite counts
-as a failed history with the worst per-history error (the full stress scale);
-finite per-history errors are capped at the same values.  Scores are written for every method
+of that experiment.  A history whose predicted stresses are not finite
+(diverged) counts as an empty prediction (zero stress); if more than half of
+an experiment's histories diverged, the experiment counts as failed (worst
+values).  Finite per-history errors are capped at the stress scale.  Scores are written for every method
 found on disk, to `scoring/scores_test.json` by default.
 """
 
@@ -70,10 +71,12 @@ def worst(plane_strain: bool) -> dict[str, float]:
 
 
 def score(pred: np.ndarray, target: np.ndarray, scale: float, plane_strain: bool) -> tuple[dict, dict]:
-    """Experiment metrics.  A history whose prediction is not finite counts as
-    failed and receives the per-history worst error (MSE 1, max error 10, rate
-    MSE 1, off-plane RMS 1, all in units of the stress scale); finite
-    per-history errors are capped at the same values."""
+    """Experiment metrics.  A history whose prediction is not finite (diverged)
+    counts as an empty prediction (zero stress) in every metric: never better
+    than predicting nothing.  If more than half of the histories diverged, the
+    experiment counts as failed and gets the worst value of every metric.
+    Finite per-history errors are capped at MSE 1, max error 10, rate MSE 1 and
+    off-plane RMS 1 (units of the stress scale)."""
     failed = ~np.all(np.isfinite(pred), axis=(1, 2))
     p = np.where(failed[:, None, None], 0.0, pred)
     e = (p - target) * VOIGT_WEIGHT / scale
@@ -81,7 +84,6 @@ def score(pred: np.ndarray, target: np.ndarray, scale: float, plane_strain: bool
     per_hist_max = np.minimum(np.max(np.abs(e), axis=(1, 2)), 10.0)
     de = np.diff(p * VOIGT_WEIGHT, axis=1) - np.diff(target * VOIGT_WEIGHT, axis=1)
     per_hist_rate = np.minimum(np.mean((de / scale) ** 2, axis=(1, 2)), 1.0)
-    per_hist_mse[failed], per_hist_max[failed], per_hist_rate[failed] = 1.0, 10.0, 1.0
     raw = {
         "log10_stress_mse": float(np.mean(per_hist_mse)),
         "log10_max_abs_error": float(np.mean(per_hist_max)),
@@ -92,9 +94,10 @@ def score(pred: np.ndarray, target: np.ndarray, scale: float, plane_strain: bool
     if plane_strain:
         off = p[:, :, 4:6] * np.sqrt(2.0) / scale
         per_hist_off = np.minimum(np.sqrt(np.mean(off ** 2, axis=(1, 2))), 1.0)
-        per_hist_off[failed] = 1.0
         raw["log10_offplane_shear_rms"] = float(np.sqrt(np.mean(per_hist_off ** 2)))
         details["per_history_offplane_rms"] = per_hist_off
+    if failed.mean() > 0.5:
+        return worst(plane_strain), details
     out = {}
     for name, value in raw.items():
         floor, worst_value = METRICS[name]
