@@ -17,7 +17,7 @@ EXPECT_TEST_SH=f66f1cd490a48e8a9ee57f67e5d5093fb78efad131306e1b92e44199cb6d2238
 # make_sandbox <result_dir> [copydata]
 make_sandbox() {
   RES=$1
-  local key
+  local key s
   key=$(echo "$RES" | sed "s#^$RT/##; s#/#__#g")
   SB=$SBROOT/$key
   rm -rf "$SB" && mkdir -p "$SB/scripts" "$SB/scoring" "$SB/data/downloads" "$SB/outputs" "$RES"

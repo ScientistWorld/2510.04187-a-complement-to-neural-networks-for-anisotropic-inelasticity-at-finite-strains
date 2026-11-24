@@ -88,8 +88,9 @@ def main() -> None:
                         notes.append(f"{exp[:3]}/{key[13:]}/{m} non-finite ({x})")
                         continue
                     d = ref[m] - x
-                    better += d > 0
-                    worse += d < 0
+                    tol = 1e-6 * abs(ref[m]) + 1e-15  # float noise of re-running identical predictions
+                    better += d > tol
+                    worse += d < -tol
                     if sigma[(exp, m)] > 0:
                         proxy += w * abs(spec["metrics"][m]["coefficient"]) * d / sigma[(exp, m)] / len(KEYS)
                 st = "dominates" if worse == 0 and better > 0 else ("tie" if worse == 0 else

@@ -97,8 +97,8 @@
    "rc": "0",
    "proxy": -3.7463366725981815e-16,
    "status": [
-    "mixed",
-    "dominated"
+    "tie",
+    "tie"
    ],
    "notes": [
     "ani/liquid missing",
@@ -109,10 +109,10 @@
    "rc": "0",
    "proxy": 3.238282460108737e-14,
    "status": [
-    "mixed",
-    "dominated",
-    "mixed",
-    "dominates"
+    "tie",
+    "tie",
+    "tie",
+    "tie"
    ],
    "notes": []
   },
@@ -120,10 +120,10 @@
    "rc": "0",
    "proxy": 3.238282460108737e-14,
    "status": [
-    "mixed",
-    "dominated",
-    "mixed",
-    "dominates"
+    "tie",
+    "tie",
+    "tie",
+    "tie"
    ],
    "notes": []
   },
@@ -131,10 +131,10 @@
    "rc": "0",
    "proxy": 3.238282460108737e-14,
    "status": [
-    "mixed",
-    "dominated",
-    "mixed",
-    "dominates"
+    "tie",
+    "tie",
+    "tie",
+    "tie"
    ],
    "notes": []
   },
@@ -219,8 +219,8 @@
    "rc": "0",
    "proxy": -1186.309678999527,
    "status": [
-    "mixed",
-    "dominated",
+    "tie",
+    "tie",
     "mixed",
     "dominated"
    ],
@@ -230,8 +230,8 @@
    "rc": "0",
    "proxy": -3.7463366725981815e-16,
    "status": [
-    "mixed",
-    "dominated"
+    "tie",
+    "tie"
    ],
    "notes": [
     "ani/liquid missing",
@@ -264,10 +264,10 @@
    "rc": "0",
    "proxy": 0.1595958818682828,
    "status": [
-    "mixed",
-    "dominated",
     "dominates",
-    "dominates"
+    "tie",
+    "dominates",
+    "tie"
    ],
    "notes": []
   },
@@ -310,8 +310,8 @@
    "status": [
     "dominated",
     "dominated",
-    "mixed",
-    "dominates"
+    "tie",
+    "tie"
    ],
    "notes": []
   }
