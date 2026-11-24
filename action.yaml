@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening job: build unseen-loading test cases + validation set, verify reference law vs released histories, run reference/baselines/shortcuts/sabotage/variants through the rebuilt hidden test"
+notes: "Final hardening pass: 128-history validation set, final reference scores, baselines, off-plane shortcut, sub-step and fallback candidates, paired analysis"
