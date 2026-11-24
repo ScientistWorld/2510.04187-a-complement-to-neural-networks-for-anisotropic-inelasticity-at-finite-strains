@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Run the released constitutive-network method on material-point histories.
 
+Helper module for method/predict_constitutive.py (the gym predictor): model
+configuration, checkpoint / normalization loading and upstream path setup.
+Its own CLI writes the legacy per-element CSV artifacts of earlier
+iterations, which the current evaluators no longer read.
+
 This is a thin, non-plotting wrapper around the paper's own JAX/Flax
 implementation. It loads either the released trained checkpoint or a compatible
 checkpoint supplied with --checkpoint-root, evaluates both available inference

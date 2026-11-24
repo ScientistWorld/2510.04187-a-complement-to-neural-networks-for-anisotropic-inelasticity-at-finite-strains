@@ -1,5 +1,7 @@
 # Verification Report
 
+> **Superseded (iteration 11, hardening).** This describes the earlier element-53/111/777 even/odd-step design. The current test design, results and remaining limitations are in `HARDENING.md` and `briefing/evaluation.md`.
+
 ## Initial Assessment
 
 The workspace entered verification at `secondary_claims`. That milestone is

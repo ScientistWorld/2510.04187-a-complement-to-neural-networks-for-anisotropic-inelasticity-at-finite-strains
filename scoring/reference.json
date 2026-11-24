@@ -2,7 +2,7 @@
   "experiments": {
     "isotropic_material_point": {
       "description": "Isotropic finite-strain viscoelastic material: predict the full PK2 stress history along unseen plane-strain loading histories (in-plane modes of the released plate, new load programs).",
-      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are listed under `results` as log10 values for context, not as targets: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane).",
+      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are kept under `_paper_reported`: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane).",
       "weight": 0.35,
       "primary_metric": "log10_stress_mse",
       "metrics": {
@@ -28,22 +28,33 @@
         }
       },
       "results": {
-        "constitutive_liquid": {
-          "type": "proposed",
-          "log10_stress_mse": -6.0
-        },
         "constitutive_expm": {
           "type": "proposed",
-          "log10_stress_mse": -6.0,
-          "log10_offplane_shear_rms": -6.0
+          "log10_stress_mse": -1.63,
+          "log10_max_abs_error": -0.623,
+          "log10_rate_mse": -1.6301,
+          "log10_offplane_shear_rms": -0.815
         },
-        "plain_rnn": {
-          "type": "baseline",
-          "log10_stress_mse": -5.0
+        "constitutive_liquid": {
+          "type": "proposed",
+          "log10_stress_mse": -5.4993,
+          "log10_max_abs_error": -2.389,
+          "log10_rate_mse": -7.675,
+          "log10_offplane_shear_rms": -4.2976
         },
         "plain_linn": {
           "type": "baseline",
-          "log10_stress_mse": -5.0
+          "log10_stress_mse": -4.426,
+          "log10_max_abs_error": -1.6922,
+          "log10_rate_mse": -5.7273,
+          "log10_offplane_shear_rms": -2.8833
+        },
+        "plain_rnn": {
+          "type": "baseline",
+          "log10_stress_mse": -4.5199,
+          "log10_max_abs_error": -1.7587,
+          "log10_rate_mse": -6.4697,
+          "log10_offplane_shear_rms": -3.1493
         }
       },
       "_paper_reported": {
@@ -51,12 +62,17 @@
         "recurrent_baseline_training_loss_order": 1e-05,
         "stress_normalization_MPa": 1406.429,
         "offplane_shear": "only N_Consti^Exp reproduces the zero off-plane shear; N_Consti^LiNN shows an artificial S23 increase; plain RNN/LiNN oscillate (Figs. 11-12)",
-        "source": "Section 6.1 (Fig. 9), Section 6.2 (Fig. 10-12)"
-      }
+        "source": "Section 6.1 (Fig. 9), Section 6.2 (Fig. 10-12)",
+        "as_log10_stress_mse": {
+          "constitutive_networks": -6.0,
+          "recurrent_baselines": -5.0
+        }
+      },
+      "results_note": "Gym-measured hidden-test values of the reference runs (the authors' released paper-scale checkpoints, LiNN-assisted and exponential-map inference) and of the released recurrent baselines. The paper reports no number for this setting (unseen loading histories); its own numbers are kept unchanged under _paper_reported."
     },
     "anisotropic_material_point": {
       "description": "Anisotropic (one fibre family, n = (1,1,0)/sqrt(2)) finite-strain viscoelastic material: predict the PK2 stress history along unseen plane-strain loading histories.",
-      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are listed under `results` as log10 values for context, not as targets: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane).",
+      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are kept under `_paper_reported`: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane).",
       "weight": 0.35,
       "primary_metric": "log10_stress_mse",
       "metrics": {
@@ -82,34 +98,50 @@
         }
       },
       "results": {
-        "constitutive_liquid": {
-          "type": "proposed",
-          "log10_stress_mse": -5.0
-        },
         "constitutive_expm": {
           "type": "proposed",
-          "log10_stress_mse": -5.0,
-          "log10_offplane_shear_rms": -6.0
+          "log10_stress_mse": -2.1067,
+          "log10_max_abs_error": -1.0609,
+          "log10_rate_mse": -2.1072,
+          "log10_offplane_shear_rms": -1.0536
         },
-        "plain_rnn": {
-          "type": "baseline",
-          "log10_stress_mse": -5.0
+        "constitutive_liquid": {
+          "type": "proposed",
+          "log10_stress_mse": -5.1232,
+          "log10_max_abs_error": -2.0779,
+          "log10_rate_mse": -6.9203,
+          "log10_offplane_shear_rms": -3.8972
         },
         "plain_linn": {
           "type": "baseline",
-          "log10_stress_mse": -5.0
+          "log10_stress_mse": -3.9122,
+          "log10_max_abs_error": -1.547,
+          "log10_rate_mse": -5.3396,
+          "log10_offplane_shear_rms": -2.6487
+        },
+        "plain_rnn": {
+          "type": "baseline",
+          "log10_stress_mse": -4.3755,
+          "log10_max_abs_error": -1.7386,
+          "log10_rate_mse": -6.0833,
+          "log10_offplane_shear_rms": -3.0499
         }
       },
       "_paper_reported": {
         "constitutive_training_loss_order": 1e-05,
         "recurrent_baseline_training_loss_order": 1e-05,
         "stress_normalization_MPa": 1014.538,
-        "source": "Section 6.1 (Fig. 9), Section 6.2.2 (Figs. 13-14)"
-      }
+        "source": "Section 6.1 (Fig. 9), Section 6.2.2 (Figs. 13-14)",
+        "as_log10_stress_mse": {
+          "constitutive_networks": -5.0,
+          "recurrent_baselines": -5.0
+        }
+      },
+      "results_note": "Gym-measured hidden-test values of the reference runs (the authors' released paper-scale checkpoints, LiNN-assisted and exponential-map inference) and of the released recurrent baselines. The paper reports no number for this setting (unseen loading histories); its own numbers are kept unchanged under _paper_reported."
     },
     "isotropic_3d_loading": {
       "description": "Isotropic material: predict the PK2 stress history along unseen fully three-dimensional loading histories (two independently rotated deformation modes with independent programs), while the training data are plane strain only. This is the material-point analogue of the paper's claim that the trained law transfers to unseen three-dimensional structural problems (Cook's membrane).",
-      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are listed under `results` as log10 values for context, not as targets: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane). The paper gives no material-point stress error for 3-D loading; the listed value is its isotropic material-point loss order, shown for context only.",
+      "notes": "Hidden test: unseen strain-driven loading histories (new ramp/hold programs, rates, unloading, time increments 0.04/0.05 s, non-proportional two-mode paths, 150 steps) built from the deformation modes of the released plate; reference stresses come from the classical material law the paper's data were generated with. The paper reports material-point losses only as orders of magnitude of the training loss on the PWTEH histories; they are kept under `_paper_reported`: the gym's histories are unseen loading programs, which the paper evaluates only qualitatively (structural Cook's membrane). The paper gives no material-point stress error for 3-D loading.",
       "weight": 0.3,
       "primary_metric": "log10_stress_mse",
       "metrics": {
@@ -130,28 +162,37 @@
         }
       },
       "results": {
-        "constitutive_liquid": {
-          "type": "proposed",
-          "log10_stress_mse": -6.0
-        },
         "constitutive_expm": {
           "type": "proposed",
-          "log10_stress_mse": -6.0
+          "log10_stress_mse": -5.9512,
+          "log10_max_abs_error": -2.5799,
+          "log10_rate_mse": -8.2414
         },
-        "plain_rnn": {
-          "type": "baseline",
-          "log10_stress_mse": -5.0
+        "constitutive_liquid": {
+          "type": "proposed",
+          "log10_stress_mse": -3.8888,
+          "log10_max_abs_error": -1.6178,
+          "log10_rate_mse": -6.8854
         },
         "plain_linn": {
           "type": "baseline",
-          "log10_stress_mse": -5.0
+          "log10_stress_mse": -2.3558,
+          "log10_max_abs_error": -0.7817,
+          "log10_rate_mse": -4.3346
+        },
+        "plain_rnn": {
+          "type": "baseline",
+          "log10_stress_mse": -2.6005,
+          "log10_max_abs_error": -0.8877,
+          "log10_rate_mse": -4.8337
         }
       },
       "_paper_reported": {
         "cook_membrane_isotropic_displacement_error_mm": "< 0.012 (N_Consti^Exp, loading rates R1/R2)",
         "cook_membrane_anisotropic_displacement_error_mm": "up to 0.35",
         "source": "Section 6.3 (Figs. 16-19)"
-      }
+      },
+      "results_note": "Gym-measured hidden-test values of the reference runs (the authors' released paper-scale checkpoints, LiNN-assisted and exponential-map inference) and of the released recurrent baselines. The paper reports no number for this setting (unseen loading histories); its own numbers are kept unchanged under _paper_reported."
     }
   }
 }

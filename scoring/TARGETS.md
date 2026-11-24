@@ -1,51 +1,34 @@
 # Evaluation Targets
 
-## Primary: isotropic_material_point
+All targets are scored by `bash scripts/evaluate_test.sh` (hidden test, every
+`outputs/<name>/predict.sh`) and, on visible validation histories of the same
+kind, by `bash scripts/evaluate_train.sh`. All metrics are lower-is-better
+log10 values; a diverged history counts with the worst per-history error.
 
-Tests whether a learned constitutive response predicts isotropic plane-strain
-material-point stress histories accurately, including the paper's held-out
-element 53.
+## Primary: isotropic_material_point, anisotropic_material_point, isotropic_3d_loading
 
-- **Metric**: `normalized_mse` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/method`
+Stress accuracy on unseen loading histories.
 
-## Constraint: isotropic_material_point
+- **Metric**: `log10_stress_mse`
 
-Tests whether the same prediction avoids spurious off-plane shear stresses in a
-loading condition where those components should remain negligible.
+## Stability: all three experiments
 
-- **Metric**: `zero_offplane_shear_rmse` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/method`
+Worst error within a history (unstable, drifting or diverging histories) and
+the step-to-step response (rate dependence, oscillations).
 
-## Shape: isotropic_material_point
+- **Metrics**: `log10_max_abs_error`, `log10_rate_mse`
 
-Tests whether the predicted stress trajectory follows the step-to-step shape of
-the reference history rather than only matching absolute stress levels.
+## Constraint: isotropic_material_point, anisotropic_material_point
 
-- **Metric**: `temporal_derivative_mse` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/method`
+Out-of-plane shear stresses must vanish under plane-strain loading (material
+symmetry); improving accuracy must not come with spurious S13/S23.
 
-## Primary: anisotropic_material_point
+- **Metric**: `log10_offplane_shear_rms`
 
-Tests whether a learned constitutive response predicts anisotropic plane-strain
-material-point stress histories accurately, including the paper's held-out
-element 53.
+## Reference (hidden test, log10_stress_mse)
 
-- **Metric**: `normalized_mse` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/method`
-
-## Constraint: anisotropic_material_point
-
-Tests whether the anisotropic prediction avoids spurious off-plane shear
-stresses in the released plane-strain example.
-
-- **Metric**: `zero_offplane_shear_rmse` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/method`
-
-## Shape: anisotropic_material_point
-
-Tests whether the predicted anisotropic stress trajectory follows the
-step-to-step shape of the reference history.
-
-- **Metric**: `temporal_derivative_mse` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/method`
+| method | iso | ani | iso 3-D |
+|---|---|---|---|
+| constitutive_liquid | -5.50 | -5.12 | -3.89 |
+| constitutive_expm | -1.63 (3 diverged) | -2.11 (1 diverged) | -5.95 |
+| plain RNN baseline | -4.52 | -4.38 | -2.60 |

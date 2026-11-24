@@ -32,3 +32,22 @@ reference stress histories accurately while preserving the physically relevant
 response structure needed by finite-element simulations. Secondary claims are
 that the LiNN auxiliary dynamics make training stable and that the learned
 material model generalizes into structural simulations such as Cook's membrane.
+
+## In this gym
+
+`method/predict_constitutive.py` runs the authors' released checkpoints through
+their own JAX/Flax code (`method/upstream`) behind the gym's predictor
+interface: `outputs/constitutive_liquid` (LiNN-assisted update of the inelastic
+stretch, N_Consti^LiNN) and `outputs/constitutive_expm` (explicit
+exponential-map update with the same learned potentials, N_Consti^Exp).
+`redteam/common/train.py` continues or repeats the paper's two-stage training
+(pre-training on one history, then full-batch Adam with clipping and the
+lambda_evo = 1000 evolution penalty) at reduced scale.
+
+Observed on unseen loading histories: the LiNN-assisted inference never
+diverges but its auxiliary network is not isotropic, so its error grows by two
+orders of magnitude under 3-D loading; the exponential-map inference is
+isotropic by construction and accurate in 3-D, but the learned dissipation
+potential produces non-finite stresses on about 2% of in-plane histories (also
+on 2.5% / 10% of the released iso / ani training histories), which sub-stepping
+does not remove.

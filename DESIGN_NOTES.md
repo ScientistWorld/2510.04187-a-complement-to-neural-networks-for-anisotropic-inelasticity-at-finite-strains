@@ -1,5 +1,7 @@
 # Train/Test Evaluation Design Notes
 
+> **Superseded (iteration 11, hardening).** This describes the earlier element-53/111/777 even/odd-step design. The current test design, results and remaining limitations are in `HARDENING.md` and `briefing/evaluation.md`.
+
 ## Checked
 
 - Reviewed `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` for copy-paste mistakes. Train invokes `eval/train/evaluate.py` and writes `scoring/scores_train.json`; test invokes `eval/test/evaluate.py` and writes `scoring/scores_test.json`.

@@ -1,5 +1,13 @@
 # Progress
 
+## Current state (Iteration 11, hardening)
+
+The gym was rebuilt around a predictor interface and an unseen-loading hidden
+test; see `HARDENING.md` for the design, the reference / baseline / variant /
+shortcut scores and the remaining limitations, and `briefing/evaluation.md`
+for the interface. The sections below are the earlier history (element
+53/111/777 CSV design) and are kept for the record.
+
 ## What Works
 
 - The paper's released code has been vendored into `method/upstream`.
