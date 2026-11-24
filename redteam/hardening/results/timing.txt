@@ -1,0 +1,3 @@
+[05:37:53] A: reference hidden test
+[05:41:46] A: reference validation
+[05:49:59] A: reference scores look broken; stopping
