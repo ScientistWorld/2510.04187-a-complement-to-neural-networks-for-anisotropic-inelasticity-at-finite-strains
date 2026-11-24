@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Final hardening pass: 128-history validation set, final reference scores, baselines, off-plane shortcut, sub-step and fallback candidates, paired analysis"
+notes: "Hardened: predictor interface + unseen-loading hidden test (iso/ani plane strain, iso 3-D) with in-memory ground truth; red-team shortcuts closed; generating-law copy left (documented in HARDENING.md)"
