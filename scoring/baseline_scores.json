@@ -3,46 +3,46 @@
     "anisotropic_material_point": {
       "results": {
         "plain_linn": {
-          "log10_stress_mse": -4.150908070457904,
-          "log10_max_abs_error": -1.544984144297216,
-          "log10_rate_mse": -5.650154142904323,
-          "log10_offplane_shear_rms": -2.630430269191967
+          "log10_stress_mse": -4.183497637645916,
+          "log10_max_abs_error": -1.5275791146710622,
+          "log10_rate_mse": -5.666574934048787,
+          "log10_offplane_shear_rms": -2.570858430555535
         },
         "plain_rnn": {
-          "log10_stress_mse": -4.5058050344873966,
-          "log10_max_abs_error": -1.737772875644902,
-          "log10_rate_mse": -6.008835014926118,
-          "log10_offplane_shear_rms": -3.371215161795689
+          "log10_stress_mse": -4.630214955322702,
+          "log10_max_abs_error": -1.7477361549608026,
+          "log10_rate_mse": -6.006935855554177,
+          "log10_offplane_shear_rms": -3.245322454768873
         }
       }
     },
     "isotropic_3d_loading": {
       "results": {
         "plain_linn": {
-          "log10_stress_mse": -2.302431062825107,
-          "log10_max_abs_error": -0.7278392581964005,
-          "log10_rate_mse": -4.52583203847877
+          "log10_stress_mse": -1.909102647490282,
+          "log10_max_abs_error": -0.6146482078696146,
+          "log10_rate_mse": -2.050536401712245
         },
         "plain_rnn": {
-          "log10_stress_mse": -2.6486933790762435,
-          "log10_max_abs_error": -0.8707599051470671,
-          "log10_rate_mse": -4.860156859118534
+          "log10_stress_mse": -2.303287874698252,
+          "log10_max_abs_error": -0.8629267423981537,
+          "log10_rate_mse": -3.1713133937962414
         }
       }
     },
     "isotropic_material_point": {
       "results": {
         "plain_linn": {
-          "log10_stress_mse": -4.823790429680191,
-          "log10_max_abs_error": -1.8839595263516944,
-          "log10_rate_mse": -6.610553183172924,
-          "log10_offplane_shear_rms": -3.045755130456908
+          "log10_stress_mse": -2.103216175457531,
+          "log10_max_abs_error": -1.0233750813654925,
+          "log10_rate_mse": -3.6544490010299904,
+          "log10_offplane_shear_rms": -1.4884835054385137
         },
         "plain_rnn": {
-          "log10_stress_mse": -4.724298466518688,
-          "log10_max_abs_error": -1.8477881287240712,
-          "log10_rate_mse": -6.922425169726233,
-          "log10_offplane_shear_rms": -3.1569635861847036
+          "log10_stress_mse": -4.419161740562527,
+          "log10_max_abs_error": -1.7463247013974266,
+          "log10_rate_mse": -6.5817365047200544,
+          "log10_offplane_shear_rms": -3.112152228480579
         }
       }
     }

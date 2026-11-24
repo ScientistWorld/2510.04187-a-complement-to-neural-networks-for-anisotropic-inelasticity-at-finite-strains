@@ -1,0 +1,90 @@
+{
+  "reference_law_check": {
+    "iso": {
+      "elements": [
+        0,
+        53,
+        111,
+        300,
+        650,
+        777
+      ],
+      "max_abs_diff_MPa": 0.0014219221461644338,
+      "max_abs_diff_per_component_MPa": [
+        0.001225,
+        0.001422,
+        0.000628,
+        0.000496,
+        0.0,
+        0.0
+      ],
+      "normalized_mse": 2.8326499530663004e-14,
+      "max_abs_stress_MPa": 323.061584
+    },
+    "ani": {
+      "elements": [
+        0,
+        53,
+        111,
+        300,
+        650,
+        777
+      ],
+      "max_abs_diff_MPa": 0.0013549439972933008,
+      "max_abs_diff_per_component_MPa": [
+        0.001355,
+        0.001118,
+        0.000697,
+        0.000547,
+        0.0,
+        0.0
+      ],
+      "normalized_mse": 6.787419166060655e-14,
+      "max_abs_stress_MPa": 316.893463
+    }
+  },
+  "experiments": {
+    "isotropic_material_point": {
+      "n_test": 128,
+      "n_val": 128,
+      "test_max_abs_stress_MPa": 1153.4911502484988,
+      "val_max_abs_stress_MPa": 1219.995788735874,
+      "test_rms_stress_norm": 0.0407469275555316,
+      "val_rms_stress_norm": 0.04445182378818828,
+      "test_finite": true,
+      "val_finite": true,
+      "test_dt_counts": {
+        "0.04": 75,
+        "0.05": 53
+      }
+    },
+    "anisotropic_material_point": {
+      "n_test": 128,
+      "n_val": 128,
+      "test_max_abs_stress_MPa": 646.4144077121763,
+      "val_max_abs_stress_MPa": 549.1589076981029,
+      "test_rms_stress_norm": 0.051727542669556405,
+      "val_rms_stress_norm": 0.048534671871364746,
+      "test_finite": true,
+      "val_finite": true,
+      "test_dt_counts": {
+        "0.04": 68,
+        "0.05": 60
+      }
+    },
+    "isotropic_3d_loading": {
+      "n_test": 128,
+      "n_val": 128,
+      "test_max_abs_stress_MPa": 430.4491802049967,
+      "val_max_abs_stress_MPa": 872.1071895615714,
+      "test_rms_stress_norm": 0.03420124695644711,
+      "val_rms_stress_norm": 0.037189430234576985,
+      "test_finite": true,
+      "val_finite": true,
+      "test_dt_counts": {
+        "0.04": 63,
+        "0.05": 65
+      }
+    }
+  }
+}

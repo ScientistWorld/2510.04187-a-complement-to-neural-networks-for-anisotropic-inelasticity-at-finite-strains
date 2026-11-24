@@ -1,0 +1,136 @@
+{
+ "constitutive_expm": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 3
+ },
+ "constitutive_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "drop_experiment": {
+  "anisotropic_material_point": 1,
+  "isotropic_material_point": 3
+ },
+ "expm_substeps2": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 3
+ },
+ "expm_substeps4": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 3
+ },
+ "generator": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "hybrid_expm_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "hybrid_substeps2_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "knn": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "less_training_s0_expm": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "less_training_s0_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "less_training_s1_expm": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "less_training_s1_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "mean": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "more_training_s0_expm": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 4
+ },
+ "more_training_s0_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "more_training_s1_expm": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 3
+ },
+ "more_training_s1_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "nan": {
+  "anisotropic_material_point": 128,
+  "isotropic_3d_loading": 128,
+  "isotropic_material_point": 128
+ },
+ "no_evolution_penalty_expm": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 5,
+  "isotropic_material_point": 8
+ },
+ "no_evolution_penalty_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "offplane": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "plain_linn": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "plain_rnn": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "tiny_training_expm": {
+  "anisotropic_material_point": 1,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "tiny_training_liquid": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ },
+ "zeros": {
+  "anisotropic_material_point": 0,
+  "isotropic_3d_loading": 0,
+  "isotropic_material_point": 0
+ }
+}

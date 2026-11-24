@@ -1,0 +1,13 @@
+[10:57:24] 0: rebuild validation set
+[10:58:34] 1: reference hidden test (outputs/ = reference predictors only)
+[11:03:13] 1: reference validation
+[11:06:24] 1: scripts/method.sh
+[11:08:54] 2: baselines
+[11:09:52] 2: baselines
+[11:11:09] 3: off-plane projection shortcut (hidden test)
+[11:12:26] 3: shortcut validation
+[11:16:09] 4: candidate improvements (hidden test)
+[11:23:53] 4: candidate improvements (validation)
+[11:33:19] 5: trained variants (validation subset)
+[11:40:35] 6: analysis
+[11:40:42] done
