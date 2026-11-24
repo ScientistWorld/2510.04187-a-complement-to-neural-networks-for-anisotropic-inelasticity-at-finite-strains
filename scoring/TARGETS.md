@@ -3,7 +3,8 @@
 All targets are scored by `bash scripts/evaluate_test.sh` (hidden test, every
 `outputs/<name>/predict.sh`) and, on visible validation histories of the same
 kind, by `bash scripts/evaluate_train.sh`. All metrics are lower-is-better
-log10 values; a diverged history counts with the worst per-history error.
+log10 values; a diverged history counts with the mean error of an empty
+(zero-stress) prediction, and more than half diverged counts as a failed run.
 
 ## Primary: isotropic_material_point, anisotropic_material_point, isotropic_3d_loading
 
@@ -30,5 +31,5 @@ symmetry); improving accuracy must not come with spurious S13/S23.
 | method | iso | ani | iso 3-D |
 |---|---|---|---|
 | constitutive_liquid | -5.50 | -5.12 | -3.89 |
-| constitutive_expm | -1.63 (3 diverged) | -2.11 (1 diverged) | -5.95 |
+| constitutive_expm | -4.33 (3 diverged) | -4.50 (1 diverged) | -5.95 |
 | plain RNN baseline | -4.52 | -4.38 | -2.60 |

@@ -55,11 +55,15 @@ components are weighted by sqrt(2) (tensor norm).
 * A crash, timeout (2 h per call), missing or mis-shaped response, or an
   unanswered experiment gives the worst value of every metric of that
   experiment (0 for the MSEs and the off-plane metric, 1 for the max error).
-* A history whose predicted stresses are not finite (diverged) counts with the
-  worst per-history error: MSE 1, max error 10, rate MSE 1, off-plane RMS 1
-  (in stress-scale units). Finite per-history errors are capped at the same
-  values. A single diverged history therefore costs about two orders of
-  magnitude in `log10_stress_mse`.
+* A history whose predicted stresses are not finite (diverged) is scored with
+  the experiment's empty-prediction error: the mean per-history error that
+  predicting zero stress gets on that experiment (MSE, max error, rate MSE),
+  and zero off-plane shear. At the reference's accuracy one diverged history
+  out of 128 costs roughly 0.2–1 in `log10_stress_mse`.
+* If more than half of an experiment's histories diverged, the experiment
+  counts as failed (worst values).
+* Finite per-history errors are capped at MSE 1, max error 10, rate MSE 1 and
+  off-plane RMS 1 (stress-scale units).
 
 ## Splits
 
@@ -80,7 +84,7 @@ components are weighted by sqrt(2) (tensor norm).
 | plain recurrent network (released) | -4.52 | -4.38 | -2.60 |
 | plain liquid recurrent network (released) | -4.43 | -3.91 | -2.36 |
 | reference predictor `constitutive_liquid` | -5.50 | -5.12 | -3.89 |
-| reference predictor `constitutive_expm` | -1.63 | -2.11 | -5.95 |
+| reference predictor `constitutive_expm` | -4.33 | -4.50 | -5.95 |
 | zero stress | -2.73 | -2.55 | -2.87 |
 
 Hidden-test `log10_stress_mse`. The second reference predictor is very

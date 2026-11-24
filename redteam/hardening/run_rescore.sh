@@ -1,13 +1,14 @@
 #!/bin/bash
-# Re-score after the evaluator change "a diverged history counts as an empty
-# (zero-stress) prediction; > half diverged = failed experiment".  Predictors
+# Re-score after the evaluator change "a diverged history is scored with the
+# experiment's mean empty-prediction error; > half diverged = failed".  Predictors
 # are re-run (inference only, no retraining) because their outputs were not
-# kept.  Resumable; results in redteam/hardening/results/rescore.
+# kept.  Resumable; results in redteam/hardening/results/rescore_rerun (the
+# committed results/rescore were recomputed exactly by lib/rescore_pure.py).
 set -u
 WS=/home/user
 H=$WS/redteam/hardening
 T=$WS/tmp/hardening
-F=$H/results/rescore
+F=$H/results/rescore_rerun
 PY="python -u"
 mkdir -p "$F"
 cd "$WS"

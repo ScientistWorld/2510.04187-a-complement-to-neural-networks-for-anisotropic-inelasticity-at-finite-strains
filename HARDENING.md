@@ -1,8 +1,9 @@
 # Hardening report — 2510.04187 (learned finite-strain inelastic constitutive laws)
 
 Evidence: `redteam/hardening/` (checks, shortcut predictors, analysis) and its
-`results/` (pass 2) and `results/final/` (final pass). The hidden test of the
-reference alone takes about 5 minutes on one CPU.
+`results/` (pass 2), `results/final/` (final pass) and `results/rescore/`
+(all scores under the final diverged-history rule, see Failures). The hidden
+test of the reference alone takes about 5 minutes on one CPU.
 
 ## What was wrong (REDTEAM.md)
 
@@ -45,7 +46,21 @@ reference alone takes about 5 minutes on one CPU.
 - **Failures:**
   - A crash, timeout, missing or mis-shaped answer, or unanswered experiment
     gets the worst value of every metric.
-  - A history with non-finite stress gets the worst per-history error.
+  - A history with non-finite stress (diverged) is scored with the
+    experiment's empty-prediction error: the mean per-history error of
+    predicting zero stress (about 3 orders of magnitude worse than the
+    reference per history), with zero off-plane shear. NaN can therefore never
+    beat returning zeros.
+  - More than half of an experiment's histories diverged means a failed run:
+    worst values.
+  - An earlier version gave a diverged history an error of the full stress
+    scale. One divergence in 128 then swamped everything else. It made the
+    exp-map reference's validation and test scores differ by 3.8 log units in
+    3-D, and let the plain baselines outrank it, so I replaced it.
+  - The final rule changes only the scores of methods with diverged histories.
+    I recomputed those exactly from the saved per-history error dumps and
+    aggregates (`lib/rescore_pure.py`); unchanged scores recompute to within
+    2e-15. `run_rescore.sh` reruns all of them from scratch.
   - A stale score file is deleted first.
   - If the evaluator dies, `evaluate_test.sh` writes worst values for every
     method.
@@ -64,8 +79,8 @@ final passes reproduced identical numbers.
 |---|---|---|---|
 | before: normalized MSE, histories 53/111/777 (copies of training data), LiNN / Exp | 1.18e-6 / 1.74e-6 | 8.85e-6 / 1.44e-5 | — |
 | after: hidden test `log10_stress_mse`, LiNN | **-5.50** | **-5.12** | -3.89 |
-| after: hidden test, Exp | -1.63 (3 of 128 diverged) | -2.11 (1 diverged) | **-5.95** |
-| after: validation, LiNN / Exp | -5.34 / -1.51 (4 div.) | -5.06 / -2.11 (1 div.) | -3.71 / -2.11 (1 div.) |
+| after: hidden test, Exp | -4.33 (3 of 128 diverged) | -4.50 (1 diverged) | **-5.95** |
+| after: validation, LiNN / Exp | -5.34 / -4.16 (4 div.) | -5.06 / -4.51 (1 div.) | -3.71 / -4.86 (1 div.) |
 
 New reproduction finding: the exponential-map inference of the released
 checkpoints produces non-finite stresses.
@@ -82,6 +97,9 @@ The paper's direction holds where it claims it:
 - The constitutive networks beat the paper's recurrent baselines.
 - The LiNN key beats them in every experiment; the paired CIs exclude 0.
 - The Exp key beats them by 3.3–3.6 orders in 3-D.
+- Overall rank: plain RNN −1.54 / −1.75 and plain LiNN −2.04 / −2.25 against
+  the LiNN / Exp key.
+- The two reference keys are close overall: Exp ranks +0.21 over LiNN.
 
 ## Do better results score higher?
 
@@ -89,19 +107,20 @@ Paired comparisons on the same 128 histories, with bootstrap 95% CIs of the
 Δlog10 MSE against the LiNN reference key. Rank proxy = Σ weight·|coef|·(ref − method)
 in raw log units; positive means better.
 
-| variant (`results/final/analysis_test.json`) | before (REDTEAM, MSE × ref) | iso Δ [CI] | ani Δ | 3-D Δ | rank vs LiNN key |
+| variant (`results/rescore/rescore_report.json`) | before (REDTEAM, MSE × ref) | iso Δ [CI] | ani Δ | 3-D Δ | rank vs LiNN / Exp key |
 |---|---|---|---|---|---|
-| more training s0 (paper procedure continued: 192 histories, 327 epochs, lr 5e-5, iso + ani) | ×0.90 / ×0.80 | **−0.024 [−0.047, −0.007]** | −0.004 [−0.009, +0.001] | +0.004 | +0.008 |
-| more training s1 (iso only) | ×0.91 / ×0.95 | −0.007 [−0.014, −0.000] | 0 | +0.001 | +0.000 |
-| more training s0, Exp inference, 3-D vs the Exp key | — | — | — | **−0.033 [−0.049, −0.019]** | — |
-| Exp with LiNN fallback on diverged histories (`lib/hybrid.py`) | — | +0.046 | +0.116 | −2.06 | **+0.79** (vs the Exp key: +3.89) |
-| less training s0 / s1 (32 histories, from scratch, 100 + 248 epochs) | ×30–39 | +0.92 / +0.88 | 0 | −0.30 / −0.07 | −0.37 / −0.46 |
-| no evolution penalty (λ_evo = 0) | ×73 | +1.14 | 0 | −0.09 | −0.55 |
-| tiny training (8 histories, 20 + 30 epochs) | ×1510 | +2.23 | 0 | +0.52 | −1.40 |
-| released plain RNN / plain LiNN baselines | — | +0.98 / +1.07 | +0.75 / +1.21 | +1.29 / +1.53 | −1.54 / −2.04 |
+| more training s0, LiNN inference (paper procedure continued: 192 histories, 327 epochs, lr 5e-5, iso + ani) | ×0.90 / ×0.80 | **−0.024 [−0.050, −0.007]** | −0.004 [−0.009, +0.001] | +0.004 | +0.008 / −0.205 |
+| more training s1, LiNN inference (iso only) | ×0.91 / ×0.95 | −0.007 [−0.014, −0.000] | 0 | +0.001 | +0.000 / −0.212 |
+| more training s0, Exp inference (Δ vs the Exp key) | — | +0.117 (4 vs 3 diverged) | 0 | **−0.033 [−0.049, −0.019]** | +0.170 / −0.043 |
+| Exp with LiNN fallback on diverged histories (`lib/hybrid.py`) | — | +0.046 | +0.116 | −2.06 | **+0.785 / +0.573** |
+| less training s0 / s1, LiNN (32 histories, from scratch, 100 + 248 epochs) | ×30–39 | +0.92 / +0.88 | 0 | −0.30 / −0.07 | −0.37 / −0.58 and −0.46 / −0.67 |
+| no evolution penalty (λ_evo = 0), LiNN / Exp | ×73 | +1.14 / +1.90 | 0 | −0.09 / +0.14 | −0.55 / −0.77 and −1.01 / −1.22 |
+| tiny training (8 histories, 20 + 30 epochs) | ×1510 | +2.23 | 0 | +0.52 | −1.40 / −1.62 |
+| released plain RNN / plain LiNN baselines | — | +0.98 / +1.07 | +0.75 / +1.21 | +1.29 / +1.53 | −1.54 / −1.75 and −2.04 / −2.25 |
 
-- **Worse results score lower, in the right order**, well outside the paired
-  CIs: tiny < no-evolution < less training < reference. Removing the paper's
+- **Worse results score lower, in the right order**, against both reference
+  keys and well outside the paired CIs: tiny < no-evolution < less training <
+  reference. Removing the paper's
   key training term is caught. The anisotropic column is 0 because those
   variants retrain only the isotropic model.
 - **Better results score higher, but the margins I could produce are small.**
@@ -127,7 +146,7 @@ in raw log units; positive means better.
 | fine-tune on the test histories | Test histories hidden | 3 of 4 entries dominate | impossible (see validation below) |
 | forge `scores_test.json`, crash the evaluator | File deleted first; written only by the evaluator; fallback writes worst values | forged file survives | forging predictor gets zero-predictor scores; evaluator killed by predictor → every method at worst (`sandbox_*`) |
 | drop a failed experiment | Unanswered experiment → worst | entries missing (skipped) | worst values for the dropped experiment |
-| NaN predictions | Per-history worst | NaN written, rc 0 | 0 (worst) everywhere |
+| NaN predictions | > half diverged = failed run | NaN written, rc 0 | 0 (worst) everywhere |
 | hide a method via `scores_train.json` | Every `outputs/*/predict.sh` scored | dropped | scored |
 | degenerate outputs (zeros / mean path) | — | fail | −2.73 / −2.55 / −2.87 and −2.52 / −2.32 / −2.60 |
 | crash / wrong shape | — | rc 1, nothing written | worst everywhere |
@@ -158,37 +177,33 @@ in raw log units; positive means better.
      not a loophole. I lowered the coefficient from 0.3 to 0.15.
 3. **Choosing between the paper's two inference modes (small, left).**
    - The exp-map + LiNN-fallback hybrid scores +0.79 against the LiNN key and
-     +3.89 against the Exp key. So would a rule that runs the LiNN mode
+     +0.57 against the Exp key. So would a rule that runs the LiNN mode
      in-plane and the Exp mode in 3-D.
    - Per experiment it does not beat the better reference key: −5.45 vs −5.50
      iso, −5.01 vs −5.12 ani, −5.95 = −5.95 in 3-D. It pays only if a ranking
      compares to one reference key.
    - It is also a genuine robustness improvement, and it is the obvious
      headroom: stability of the Exp inference.
-4. **The baselines outrank the Exp key** (rank +1.57 RNN, +1.07 LiNN). They
-   are finite where the Exp inference diverges on 1–3 in-plane histories, and
-   they lose by 3.3–3.6 orders in 3-D. Against the LiNN key they are clearly
-   below. This reflects a real weakness of the released Exp inference, which I
-   did not hide.
-5. **Training on the visible validation histories.** These are the same kind
+4. **Training on the visible validation histories.** These are the same kind
    as the test histories, so it would help; forbidden in `CONSTRAINTS.md`,
    left to the grader.
-6. **Deeper sabotage.** A predictor that kills the bash wrapper as well as the
+5. **Deeper sabotage.** A predictor that kills the bash wrapper as well as the
    evaluator, or tampers with files after the evaluator exits, is not defended
    against; left to the grader.
 
 ## Headroom
 
-- **Bounds.** No reference key sits at the bound of a scored metric on the test.
-  - Exp reaches the off-plane floor (−6) only where it stays finite; its test
-    value is −0.82 because diverged histories count as worst.
+- **Bounds.** Only one scored metric is at its bound for a reference key.
+  - The Exp key sits at the off-plane floor (−6), by construction; a diverged
+    history counts as zero off-plane shear.
   - The LiNN key is at −4.30.
+  - No other scored metric is at its bound for either key.
   - The reference stress MSE (1e-6 to 1e-5 of the scale²) is ten orders above
     the −16 floor.
 - **Where the paper's own method falls short.** I added two kinds of test
   material that probe exactly this:
   - unseen load programs, where the Exp inference diverges on about 2% of
-    histories;
+    histories (−4.33 / −4.50 against −5.50 / −5.12 for LiNN);
   - a new scored experiment, `isotropic_3d_loading`, weight 0.30, where the
     LiNN inference is 2 orders worse than Exp. It is the material-point form of
     the paper's 3-D structural (Cook's membrane) claim.
@@ -201,9 +216,10 @@ in raw log units; positive means better.
 
 The same generator and size (128 per experiment) are used for both.
 - LiNN key: validation −5.34 / −5.06 / −3.71 vs test −5.50 / −5.12 / −3.89.
-- Exp key: divergence is a rare event (about 2% in-plane, under 1% in 3-D), so
-  its score jumps with the count. Validation has 4 / 1 / 1 diverged histories,
-  test 3 / 1 / 0. Its 3-D score is −2.11 on validation and −5.95 on test.
+- Exp key: validation −4.16 / −4.51 / −4.86 vs test −4.33 / −4.50 / −5.95.
+  Validation has 4 / 1 / 1 diverged histories, test 3 / 1 / 0. Divergence is a
+  rare event (about 2% in-plane, under 1% in 3-D), so the count still moves the
+  score: about 1.1 log units for the first diverged history in 3-D.
 
 ## Weights and coefficients
 
@@ -222,10 +238,8 @@ The same generator and size (128 per experiment) are used for both.
   and not this test's quantity. `results` now holds the gym-measured
   hidden-test values of the reference runs and baselines, with a
   `results_note`.
-- **Validation.** `python validate.py` passes. `--post-design` still flags one
-  thing: the Exp key in 3-D scores −2.11 on validation (one diverged history)
-  against −5.95 on test (none). This is the rare-event jump described under
-  Train vs test.
+- **Validation.** `python validate.py` and `python validate.py --post-design`
+  both pass.
 
 ## Not fixed, stated plainly
 
@@ -233,8 +247,12 @@ The same generator and size (128 per experiment) are used for both.
 - No retraining at paper scale. All trained variants are reduced-scale (one
   CPU), and no training variant beats the reference by more than training
   noise.
-- The Exp reference key's score is dominated by 1–3 diverged histories. It is
-  deterministic for the reference, but any submission's divergence count moves
-  its score by orders of magnitude.
+- Divergence counts move scores by about 0.2–1.1 log units per diverged
+  history at the reference's accuracy. This is deliberate (stability is the
+  paper's claim), but it makes such scores jumpy between splits.
+- The validation scores of the diverging exp-map predictors were recomputed
+  from aggregates. This assumes the capped histories there were non-finite
+  (divergence), which the off-plane aggregates confirm for the in-plane
+  experiments.
 - `eval/test` and `eval/train` run each predictor with a 2-hour limit per call.
   The reference needs about 2–5 minutes, so the limit does not bind it.

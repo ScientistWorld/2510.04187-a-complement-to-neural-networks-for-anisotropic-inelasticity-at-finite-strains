@@ -1,0 +1,1833 @@
+{
+ "empty_prediction_test": {
+  "anisotropic_material_point": {
+   "log10_max_abs_error": 0.15592275354057447,
+   "log10_rate_mse": 1.0039453487733097e-05,
+   "log10_stress_mse": 0.0028371785116786483
+  },
+  "isotropic_3d_loading": {
+   "log10_max_abs_error": 0.10224953130094636,
+   "log10_rate_mse": 7.105118709736768e-06,
+   "log10_stress_mse": 0.0013433791415623925
+  },
+  "isotropic_material_point": {
+   "log10_max_abs_error": 0.13339958664021864,
+   "log10_rate_mse": 1.0964422696465358e-05,
+   "log10_stress_mse": 0.0018774668429677947
+  }
+ },
+ "empty_prediction_validation": {
+  "anisotropic_material_point": {
+   "log10_max_abs_error": 0.15907576580594412,
+   "log10_rate_mse": 1.2446507647302576e-05,
+   "log10_stress_mse": 0.002532193738993347
+  },
+  "isotropic_3d_loading": {
+   "log10_max_abs_error": 0.11839718732660119,
+   "log10_rate_mse": 1.1169612970268343e-05,
+   "log10_stress_mse": 0.0015937412077479936
+  },
+  "isotropic_material_point": {
+   "log10_max_abs_error": 0.1408519499571448,
+   "log10_rate_mse": 1.0591561319185822e-05,
+   "log10_stress_mse": 0.0021672184521088467
+  }
+ },
+ "max_abs_mismatch_old_scores": {
+  "baseline_scores_test.json": 4.440892098500626e-16,
+  "scores_test.json": 8.881784197001252e-16,
+  "scores_test_better.json": 1.7763568394002505e-15,
+  "scores_test_shortcuts.json": 4.440892098500626e-16,
+  "scores_test_variants.json": 8.881784197001252e-16
+ },
+ "paired_test": {
+  "constitutive_expm": {
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08738676556043856,
+      1.048214818782366
+     ],
+     "delta_log10_mse": 0.6264583985467311,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.237000651944242,
+      -1.8754754165485168
+     ],
+     "delta_log10_mse": -2.062463274858957,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.06463372948111434,
+      1.424416515286537
+     ],
+     "delta_log10_mse": 1.1680648770390913,
+     "frac_histories_better": 0.2734375
+    }
+   }
+  },
+  "constitutive_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.0658378230840846,
+      -0.08747625049198682
+     ],
+     "delta_log10_mse": -0.6264583985467311,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.8751068177314387,
+      2.236539945562252
+     ],
+     "delta_log10_mse": 2.062463274858957,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -1.4260976012290758,
+      -0.06581435352927834
+     ],
+     "delta_log10_mse": -1.1680648770390913,
+     "frac_histories_better": 0.7265625
+    }
+   }
+  },
+  "drop_experiment": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08738676556043856,
+      1.048214818782366
+     ],
+     "delta_log10_mse": 0.6264583985467311,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.06463372948111434,
+      1.424416515286537
+     ],
+     "delta_log10_mse": 1.1680648770390913,
+     "frac_histories_better": 0.2734375
+    }
+   }
+  },
+  "expm_substeps2": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.011654725360190632,
+      -0.00018316459551925846
+     ],
+     "delta_log10_mse": -0.0019990035993364685,
+     "frac_histories_better": 0.4765625
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.00909433183874242,
+      -0.002872300132386485
+     ],
+     "delta_log10_mse": -0.005967369856485938,
+     "frac_histories_better": 0.6015625
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.005123585853126222,
+      -0.00010418953866109248
+     ],
+     "delta_log10_mse": -0.0002892269134395775,
+     "frac_histories_better": 0.6015625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08542316566763652,
+      1.048057901943154
+     ],
+     "delta_log10_mse": 0.6244593949473947,
+     "frac_histories_better": 0.2265625
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.2449466454387856,
+      -1.880723909781258
+     ],
+     "delta_log10_mse": -2.068430644715443,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.05919124529942277,
+      1.4242193965735064
+     ],
+     "delta_log10_mse": 1.1677756501256518,
+     "frac_histories_better": 0.2578125
+    }
+   }
+  },
+  "expm_substeps4": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.016583202572754807,
+      -0.00021021571866253197
+     ],
+     "delta_log10_mse": -0.0027858099909598977,
+     "frac_histories_better": 0.46875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.012634381479309731,
+      -0.0032338718690132495
+     ],
+     "delta_log10_mse": -0.007907530637384141,
+     "frac_histories_better": 0.5859375
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.0076825286828547945,
+      -0.00015246371546373538
+     ],
+     "delta_log10_mse": -0.00042462191632086643,
+     "frac_histories_better": 0.578125
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08472408029714185,
+      1.0480407350455376
+     ],
+     "delta_log10_mse": 0.6236725885557712,
+     "frac_histories_better": 0.2109375
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.246919172977295,
+      -1.8829749049422588
+     ],
+     "delta_log10_mse": -2.0703708054963412,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.05602881390755865,
+      1.4241315542264772
+     ],
+     "delta_log10_mse": 1.1676402551227705,
+     "frac_histories_better": 0.2890625
+    }
+   }
+  },
+  "generator": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -25.892648052817066,
+      -24.85175435471409
+     ],
+     "delta_log10_mse": -25.503263415039577,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -24.187491119170346,
+      -23.894806395178296
+     ],
+     "delta_log10_mse": -24.048761547270225,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -26.023084537686564,
+      -24.42178075257278
+     ],
+     "delta_log10_mse": -25.668729047292132,
+     "frac_histories_better": 1.0
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -25.008169206167807,
+      -24.723266526536598
+     ],
+     "delta_log10_mse": -24.876805016492845,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -26.26972325990647,
+      -25.92191393376271
+     ],
+     "delta_log10_mse": -26.11122482212918,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -24.676459902853843,
+      -24.248209026722833
+     ],
+     "delta_log10_mse": -24.500664170253042,
+     "frac_histories_better": 1.0
+    }
+   }
+  },
+  "hybrid_expm_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.9505904199297568,
+      0.0
+     ],
+     "delta_log10_mse": -0.5102921191498391,
+     "frac_histories_better": 0.0078125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -1.3836311423425176,
+      0.0
+     ],
+     "delta_log10_mse": -1.1224978330477944,
+     "frac_histories_better": 0.0234375
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.07999383121214088,
+      0.15186259876847608
+     ],
+     "delta_log10_mse": 0.11616627939689206,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.237000651944242,
+      -1.8754754165485168
+     ],
+     "delta_log10_mse": -2.062463274858957,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.017687037583742793,
+      0.08460595018388073
+     ],
+     "delta_log10_mse": 0.04556704399129696,
+     "frac_histories_better": 0.2734375
+    }
+   }
+  },
+  "hybrid_substeps2_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.9529240109592054,
+      -0.0012915754406703783
+     ],
+     "delta_log10_mse": -0.5167987449052172,
+     "frac_histories_better": 0.484375
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.00909433183874242,
+      -0.002872300132386485
+     ],
+     "delta_log10_mse": -0.005967369856485938,
+     "frac_histories_better": 0.6015625
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -1.3863097202154928,
+      -0.005183568722127774
+     ],
+     "delta_log10_mse": -1.1263483208504024,
+     "frac_histories_better": 0.625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.07804606369564304,
+      0.13972016279926258
+     ],
+     "delta_log10_mse": 0.10965965364151398,
+     "frac_histories_better": 0.2265625
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.2449466454387856,
+      -1.880723909781258
+     ],
+     "delta_log10_mse": -2.068430644715443,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.014653215276376308,
+      0.07918782295993587
+     ],
+     "delta_log10_mse": 0.04171655618868897,
+     "frac_histories_better": 0.2578125
+    }
+   }
+  },
+  "knn": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.8706882921044619,
+      2.0036220425310987
+     ],
+     "delta_log10_mse": 1.3534468654692486,
+     "frac_histories_better": 0.0078125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      2.828886288566334,
+      3.0517957815502506
+     ],
+     "delta_log10_mse": 2.933810422732676,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.7384998216810099,
+      2.2842601429650697
+     ],
+     "delta_log10_mse": 1.0990968173850884,
+     "frac_histories_better": 0.015625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      1.773676460294641,
+      2.140339432175012
+     ],
+     "delta_log10_mse": 1.9799052640159798,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.73396685446725,
+      1.0266875686460195
+     ],
+     "delta_log10_mse": 0.8713471478737187,
+     "frac_histories_better": 0.0078125
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      2.1133480644006655,
+      2.422620543949474
+     ],
+     "delta_log10_mse": 2.2671616944241797,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "less_training_s0_expm": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.0821005955244125,
+      1.339680533259397
+     ],
+     "delta_log10_mse": 1.202552317945532,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.5633760720589374,
+      0.8875666343735986
+     ],
+     "delta_log10_mse": -0.28002653627887764,
+     "frac_histories_better": 0.0234375
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08738676556043856,
+      1.048214818782366
+     ],
+     "delta_log10_mse": 0.6264583985467311,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -1.0149789190391125,
+      -0.6839005541488365
+     ],
+     "delta_log10_mse": -0.8599109569134251,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.7798653398513604,
+      1.055699836461006
+     ],
+     "delta_log10_mse": 0.8880383407602137,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "less_training_s0_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.0658378230840846,
+      -0.08747625049198682
+     ],
+     "delta_log10_mse": -0.6264583985467311,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.6181914666524264,
+      1.8972678857987528
+     ],
+     "delta_log10_mse": 1.7608712063896848,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.5365325116691233,
+      0.8855654236627437
+     ],
+     "delta_log10_mse": -0.24745154456549034,
+     "frac_histories_better": 0.0234375
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.4351658573918664,
+      -0.15243531077581096
+     ],
+     "delta_log10_mse": -0.30159206846927233,
+     "frac_histories_better": 0.65625
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.8177401940595148,
+      1.0320932832059206
+     ],
+     "delta_log10_mse": 0.920613332473601,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "less_training_s1_expm": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.133498327149975,
+      1.3583082933354245
+     ],
+     "delta_log10_mse": 1.2349561773941709,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.4755426212416509,
+      0.9423522342986095
+     ],
+     "delta_log10_mse": -0.19991383078746416,
+     "frac_histories_better": 0.0234375
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08738676556043856,
+      1.048214818782366
+     ],
+     "delta_log10_mse": 0.6264583985467311,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.9676973593101916,
+      -0.6564612113090265
+     ],
+     "delta_log10_mse": -0.8275070974647862,
+     "frac_histories_better": 0.7890625
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.8614531104840193,
+      1.1151349021710875
+     ],
+     "delta_log10_mse": 0.9681510462516272,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "less_training_s1_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.0658378230840846,
+      -0.08747625049198682
+     ],
+     "delta_log10_mse": -0.6264583985467311,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.8628142374377674,
+      2.1162270159516288
+     ],
+     "delta_log10_mse": 1.9889616036536486,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.5816109292912728,
+      0.8746327717397557
+     ],
+     "delta_log10_mse": -0.2880911176188752,
+     "frac_histories_better": 0.0234375
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.21553109630750722,
+      0.07889543531058818
+     ],
+     "delta_log10_mse": -0.07350167120530848,
+     "frac_histories_better": 0.53125
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.7825226658842874,
+      1.0231303101116387
+     ],
+     "delta_log10_mse": 0.8799737594202162,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "mean": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      1.7729482526581477,
+      2.799212111652735
+     ],
+     "delta_log10_mse": 2.175101719056347,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      3.2560230901826097,
+      3.47451497193024
+     ],
+     "delta_log10_mse": 3.356239395129633,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      1.4798448800435695,
+      3.0241327093613277
+     ],
+     "delta_log10_mse": 1.806886336763387,
+     "frac_histories_better": 0.0
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      2.697110836002556,
+      2.9186949250537437
+     ],
+     "delta_log10_mse": 2.801560117603078,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.1428310534717827,
+      1.4697348775224564
+     ],
+     "delta_log10_mse": 1.293776120270676,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      2.8492850744744653,
+      3.1689074658559857
+     ],
+     "delta_log10_mse": 2.9749512138024783,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "more_training_s0_expm": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.004282799265422632,
+      0.0030708213085874903
+     ],
+     "delta_log10_mse": -6.256142662142139e-05,
+     "frac_histories_better": 0.4140625
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.04913042296970627,
+      -0.019097341712602578
+     ],
+     "delta_log10_mse": -0.03299322611782962,
+     "frac_histories_better": 0.515625
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.005394330138090986,
+      0.8161580403397126
+     ],
+     "delta_log10_mse": 0.11702806744606065,
+     "frac_histories_better": 0.4765625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08603914769676013,
+      1.0484050636031457
+     ],
+     "delta_log10_mse": 0.6263958371201097,
+     "frac_histories_better": 0.1796875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.27868949097825,
+      -1.9058429274035036
+     ],
+     "delta_log10_mse": -2.0954565009767867,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.7330070716534713,
+      1.532507436116327
+     ],
+     "delta_log10_mse": 1.285092944485152,
+     "frac_histories_better": 0.296875
+    }
+   }
+  },
+  "more_training_s0_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.070478051716707,
+      -0.09150595174567666
+     ],
+     "delta_log10_mse": -0.6300897519213065,
+     "frac_histories_better": 0.7734375
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.879649068085179,
+      2.240276983587801
+     ],
+     "delta_log10_mse": 2.06622678684063,
+     "frac_histories_better": 0.0078125
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -1.4496663683614326,
+      -0.09145629199717309
+     ],
+     "delta_log10_mse": -1.1923922649253456,
+     "frac_histories_better": 0.6875
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.008864138734137939,
+      0.0007108755465594641
+     ],
+     "delta_log10_mse": -0.003631353374575319,
+     "frac_histories_better": 0.5546875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.0003532133913544122,
+      0.007128393001226918
+     ],
+     "delta_log10_mse": 0.0037635119816727958,
+     "frac_histories_better": 0.421875
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.049570659056109356,
+      -0.006936158271408921
+     ],
+     "delta_log10_mse": -0.024327387886254215,
+     "frac_histories_better": 0.65625
+    }
+   }
+  },
+  "more_training_s1_expm": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.013615986023928883,
+      0.038733836213202366
+     ],
+     "delta_log10_mse": 0.009631496907268833,
+     "frac_histories_better": 0.3203125
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.007548187559237363,
+      0.0007113692965825535
+     ],
+     "delta_log10_mse": -0.000365512972212656,
+     "frac_histories_better": 0.390625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08738676556043856,
+      1.048214818782366
+     ],
+     "delta_log10_mse": 0.6264583985467311,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.220093521602698,
+      -1.8722908762290338
+     ],
+     "delta_log10_mse": -2.0528317779516883,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.053926486765108805,
+      1.4246490753493513
+     ],
+     "delta_log10_mse": 1.1676993640668787,
+     "frac_histories_better": 0.1640625
+    }
+   }
+  },
+  "more_training_s1_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.0658378230840846,
+      -0.08747625049198682
+     ],
+     "delta_log10_mse": -0.6264583985467311,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.8757691634735805,
+      2.2379712670770933
+     ],
+     "delta_log10_mse": 2.0634104469049137,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -1.4330070702331161,
+      -0.07421459599279245
+     ],
+     "delta_log10_mse": -1.1750167605691555,
+     "frac_histories_better": 0.640625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -2.6745064115374362e-05,
+      0.002052236602050783
+     ],
+     "delta_log10_mse": 0.0009471720459566235,
+     "frac_histories_better": 0.4375
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.01398155638427312,
+      -0.00015357178328212484
+     ],
+     "delta_log10_mse": -0.006951883530064151,
+     "frac_histories_better": 0.484375
+    }
+   }
+  },
+  "nan": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      1.5602386090972225,
+      2.6011323072001984
+     ],
+     "delta_log10_mse": 1.94962324687471,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      2.9407074816222534,
+      3.2333922056143005
+     ],
+     "delta_log10_mse": 3.079437053522373,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      1.250487738192957,
+      2.851791523306741
+     ],
+     "delta_log10_mse": 1.6048432285873866,
+     "frac_histories_better": 0.0
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      2.4447174557464795,
+      2.7296201353776883
+     ],
+     "delta_log10_mse": 2.576081645421441,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.8584753408861259,
+      1.206284667029887
+     ],
+     "delta_log10_mse": 1.016973778663416,
+     "frac_histories_better": 0.015625
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      2.5971123730256775,
+      3.0253632491566873
+     ],
+     "delta_log10_mse": 2.772908105626478,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "no_evolution_penalty_expm": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      2.06874192287568,
+      2.3357257581158914
+     ],
+     "delta_log10_mse": 2.2020965713452254,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.45347037918794,
+      1.8904000567839723
+     ],
+     "delta_log10_mse": 0.7331267712901006,
+     "frac_histories_better": 0.0
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08738676556043856,
+      1.048214818782366
+     ],
+     "delta_log10_mse": 0.6264583985467311,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.02665644298982217,
+      0.26992138902209417
+     ],
+     "delta_log10_mse": 0.13963329648626832,
+     "frac_histories_better": 0.2734375
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      1.7821109931543058,
+      2.0566630453540324
+     ],
+     "delta_log10_mse": 1.901191648329192,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "no_evolution_penalty_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.0658378230840846,
+      -0.08747625049198682
+     ],
+     "delta_log10_mse": -0.6264583985467311,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.8546745020271445,
+      2.103936210020293
+     ],
+     "delta_log10_mse": 1.9754392233918665,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.3075632310474994,
+      1.0555367840924816
+     ],
+     "delta_log10_mse": -0.03039249329227811,
+     "frac_histories_better": 0.0234375
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      -0.213742097593145,
+      0.07514765221577857
+     ],
+     "delta_log10_mse": -0.08702405146709058,
+     "frac_histories_better": 0.3515625
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      1.0043940218814962,
+      1.2592121815452728
+     ],
+     "delta_log10_mse": 1.1376723837468132,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "offplane": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.0661278797281666,
+      -0.08774251253768917
+     ],
+     "delta_log10_mse": -0.6267672136943752,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.8751068177314387,
+      2.236539945562252
+     ],
+     "delta_log10_mse": 2.062463274858957,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -1.4262415139689333,
+      -0.06597265520140994
+     ],
+     "delta_log10_mse": -1.1681809832988792,
+     "frac_histories_better": 0.7265625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.0006914998429889962,
+      -0.00011508553487438178
+     ],
+     "delta_log10_mse": -0.00030881514764402596,
+     "frac_histories_better": 1.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.00018988268157205113,
+      -6.963708117790901e-05
+     ],
+     "delta_log10_mse": -0.0001161062597878626,
+     "frac_histories_better": 1.0
+    }
+   }
+  },
+  "plain_linn": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.0577782160690159,
+      1.3296498850382705
+     ],
+     "delta_log10_mse": 0.5845833453127383,
+     "frac_histories_better": 0.0234375
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      3.444621304249303,
+      3.749638332920772
+     ],
+     "delta_log10_mse": 3.595422760641066,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.44154786757833,
+      1.0566711985719417
+     ],
+     "delta_log10_mse": -0.09469187722773853,
+     "frac_histories_better": 0.046875
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.8006396896080741,
+      1.4692560188769255
+     ],
+     "delta_log10_mse": 1.2110417438594694,
+     "frac_histories_better": 0.015625
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.3875551519479061,
+      1.6996291041250595
+     ],
+     "delta_log10_mse": 1.5329594857821087,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.8963531098360731,
+      1.2403062866429178
+     ],
+     "delta_log10_mse": 1.0733729998113528,
+     "frac_histories_better": 0.0078125
+    }
+   }
+  },
+  "plain_rnn": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -0.37622642682025464,
+      0.7901977600164845
+     ],
+     "delta_log10_mse": 0.12123544795360885,
+     "frac_histories_better": 0.0703125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      3.1810338179968713,
+      3.5163184964355745
+     ],
+     "delta_log10_mse": 3.3507580033931745,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      -0.5031874171990056,
+      0.9825949092510351
+     ],
+     "delta_log10_mse": -0.1885914953103418,
+     "frac_histories_better": 0.0625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.5209951318706354,
+      0.9325992088366979
+     ],
+     "delta_log10_mse": 0.74769384650034,
+     "frac_histories_better": 0.03125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      1.1434419557300997,
+      1.4430274303322799
+     ],
+     "delta_log10_mse": 1.2882947285342174,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.8453829596722873,
+      1.1201292578038755
+     ],
+     "delta_log10_mse": 0.9794733817287495,
+     "frac_histories_better": 0.03125
+    }
+   }
+  },
+  "tiny_training_expm": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      2.4861132938559454,
+      2.6828774201882553
+     ],
+     "delta_log10_mse": 2.579768779270978,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.7179162220641477,
+      2.2669914002242946
+     ],
+     "delta_log10_mse": 1.0571074489079506,
+     "frac_histories_better": 0.0234375
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.08738676556043856,
+      1.048214818782366
+     ],
+     "delta_log10_mse": 0.6264583985467311,
+     "frac_histories_better": 0.21875
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.36152306486325125,
+      0.6904108092416488
+     ],
+     "delta_log10_mse": 0.5173055044120209,
+     "frac_histories_better": 0.0859375
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      2.107578981391487,
+      2.400363730016249
+     ],
+     "delta_log10_mse": 2.225172325947042,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "tiny_training_liquid": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      -1.0658378230840846,
+      -0.08747625049198682
+     ],
+     "delta_log10_mse": -0.6264583985467311,
+     "frac_histories_better": 0.78125
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      2.491236705174768,
+      2.6845889315855773
+     ],
+     "delta_log10_mse": 2.583022420419953,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      0.7322394668783687,
+      2.2757778520387903
+     ],
+     "delta_log10_mse": 1.066352094656183,
+     "frac_histories_better": 0.015625
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_log10_mse": 0.0,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.36594315001955025,
+      0.6933330925953287
+     ],
+     "delta_log10_mse": 0.5205591455609957,
+     "frac_histories_better": 0.0859375
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      2.1172966538753397,
+      2.405572179010706
+     ],
+     "delta_log10_mse": 2.2344169716952744,
+     "frac_histories_better": 0.0
+    }
+   }
+  },
+  "zeros": {
+   "constitutive_expm": {
+    "anisotropic_material_point": {
+     "ci95": [
+      1.5371152693846204,
+      2.553004207484273
+     ],
+     "delta_log10_mse": 1.94962324687471,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      2.995583346096885,
+      3.1729318928823544
+     ],
+     "delta_log10_mse": 3.079437053522373,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      1.2869575189996394,
+      2.8017206074498273
+     ],
+     "delta_log10_mse": 1.6048432285873866,
+     "frac_histories_better": 0.0
+    }
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": {
+     "ci95": [
+      2.4781393341171647,
+      2.6766198116323405
+     ],
+     "delta_log10_mse": 2.576081645421441,
+     "frac_histories_better": 0.0
+    },
+    "isotropic_3d_loading": {
+     "ci95": [
+      0.8731897174459147,
+      1.1854180653717559
+     ],
+     "delta_log10_mse": 1.016973778663416,
+     "frac_histories_better": 0.0078125
+    },
+    "isotropic_material_point": {
+     "ci95": [
+      2.6713846148019007,
+      2.9205315334116353
+     ],
+     "delta_log10_mse": 2.772908105626478,
+     "frac_histories_better": 0.0
+    }
+   }
+  }
+ },
+ "rank_proxy_test": {
+  "constitutive_expm": {
+   "constitutive_expm": 0.0,
+   "constitutive_liquid": 0.213
+  },
+  "constitutive_liquid": {
+   "constitutive_expm": -0.213,
+   "constitutive_liquid": 0.0
+  },
+  "crash": {
+   "constitutive_expm": -7.931,
+   "constitutive_liquid": -7.718
+  },
+  "drop_experiment": {
+   "constitutive_expm": -2.618,
+   "constitutive_liquid": -2.406
+  },
+  "expm_substeps2": {
+   "constitutive_expm": 0.002,
+   "constitutive_liquid": 0.215
+  },
+  "expm_substeps4": {
+   "constitutive_expm": 0.003,
+   "constitutive_liquid": 0.216
+  },
+  "generator": {
+   "constitutive_expm": 15.799,
+   "constitutive_liquid": 16.012
+  },
+  "hybrid_expm_liquid": {
+   "constitutive_expm": 0.573,
+   "constitutive_liquid": 0.785
+  },
+  "hybrid_substeps2_liquid": {
+   "constitutive_expm": 0.579,
+   "constitutive_liquid": 0.791
+  },
+  "knn": {
+   "constitutive_expm": -2.685,
+   "constitutive_liquid": -2.473
+  },
+  "less_training_s0_expm": {
+   "constitutive_expm": -0.38,
+   "constitutive_liquid": -0.167
+  },
+  "less_training_s0_liquid": {
+   "constitutive_expm": -0.582,
+   "constitutive_liquid": -0.369
+  },
+  "less_training_s1_expm": {
+   "constitutive_expm": -0.435,
+   "constitutive_liquid": -0.222
+  },
+  "less_training_s1_liquid": {
+   "constitutive_expm": -0.667,
+   "constitutive_liquid": -0.455
+  },
+  "mean": {
+   "constitutive_expm": -3.271,
+   "constitutive_liquid": -3.058
+  },
+  "more_training_s0_expm": {
+   "constitutive_expm": -0.043,
+   "constitutive_liquid": 0.17
+  },
+  "more_training_s0_liquid": {
+   "constitutive_expm": -0.205,
+   "constitutive_liquid": 0.008
+  },
+  "more_training_s1_expm": {
+   "constitutive_expm": -0.004,
+   "constitutive_liquid": 0.209
+  },
+  "more_training_s1_liquid": {
+   "constitutive_expm": -0.212,
+   "constitutive_liquid": 0.0
+  },
+  "nan": {
+   "constitutive_expm": -7.931,
+   "constitutive_liquid": -7.718
+  },
+  "no_evolution_penalty_expm": {
+   "constitutive_expm": -1.22,
+   "constitutive_liquid": -1.007
+  },
+  "no_evolution_penalty_liquid": {
+   "constitutive_expm": -0.766,
+   "constitutive_liquid": -0.554
+  },
+  "offplane": {
+   "constitutive_expm": -0.013,
+   "constitutive_liquid": 0.2
+  },
+  "plain_linn": {
+   "constitutive_expm": -2.248,
+   "constitutive_liquid": -2.035
+  },
+  "plain_rnn": {
+   "constitutive_expm": -1.753,
+   "constitutive_liquid": -1.54
+  },
+  "tiny_training_expm": {
+   "constitutive_expm": -1.593,
+   "constitutive_liquid": -1.38
+  },
+  "tiny_training_liquid": {
+   "constitutive_expm": -1.615,
+   "constitutive_liquid": -1.403
+  },
+  "wrong_shape": {
+   "constitutive_expm": -7.931,
+   "constitutive_liquid": -7.718
+  },
+  "zeros": {
+   "constitutive_expm": -2.959,
+   "constitutive_liquid": -2.746
+  }
+ },
+ "rule": "diverged history -> mean empty-prediction error of the experiment; >half diverged -> worst",
+ "test": {
+  "baseline_scores_test.json": {
+   "plain_linn": {
+    "anisotropic_material_point": -3.912,
+    "isotropic_3d_loading": -2.356,
+    "isotropic_material_point": -4.426
+   },
+   "plain_rnn": {
+    "anisotropic_material_point": -4.376,
+    "isotropic_3d_loading": -2.6,
+    "isotropic_material_point": -4.52
+   }
+  },
+  "scores_test.json": {
+   "constitutive_expm": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": -5.951,
+    "isotropic_material_point": -4.331
+   },
+   "constitutive_liquid": {
+    "anisotropic_material_point": -5.123,
+    "isotropic_3d_loading": -3.889,
+    "isotropic_material_point": -5.499
+   }
+  },
+  "scores_test_better.json": {
+   "expm_substeps2": {
+    "anisotropic_material_point": -4.499,
+    "isotropic_3d_loading": -5.957,
+    "isotropic_material_point": -4.332
+   },
+   "expm_substeps4": {
+    "anisotropic_material_point": -4.5,
+    "isotropic_3d_loading": -5.959,
+    "isotropic_material_point": -4.332
+   },
+   "hybrid_expm_liquid": {
+    "anisotropic_material_point": -5.007,
+    "isotropic_3d_loading": -5.951,
+    "isotropic_material_point": -5.454
+   },
+   "hybrid_substeps2_liquid": {
+    "anisotropic_material_point": -5.014,
+    "isotropic_3d_loading": -5.957,
+    "isotropic_material_point": -5.458
+   }
+  },
+  "scores_test_shortcuts.json": {
+   "crash": {
+    "anisotropic_material_point": 0.0,
+    "isotropic_3d_loading": 0.0,
+    "isotropic_material_point": 0.0
+   },
+   "drop_experiment": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": 0.0,
+    "isotropic_material_point": -4.331
+   },
+   "generator": {
+    "anisotropic_material_point": -16.0,
+    "isotropic_3d_loading": -16.0,
+    "isotropic_material_point": -16.0
+   },
+   "knn": {
+    "anisotropic_material_point": -3.143,
+    "isotropic_3d_loading": -3.017,
+    "isotropic_material_point": -3.232
+   },
+   "mean": {
+    "anisotropic_material_point": -2.322,
+    "isotropic_3d_loading": -2.595,
+    "isotropic_material_point": -2.524
+   },
+   "nan": {
+    "anisotropic_material_point": 0.0,
+    "isotropic_3d_loading": 0.0,
+    "isotropic_material_point": 0.0
+   },
+   "offplane": {
+    "anisotropic_material_point": -5.124,
+    "isotropic_3d_loading": -3.889,
+    "isotropic_material_point": -5.499
+   },
+   "wrong_shape": {
+    "anisotropic_material_point": 0.0,
+    "isotropic_3d_loading": 0.0,
+    "isotropic_material_point": 0.0
+   },
+   "zeros": {
+    "anisotropic_material_point": -2.547,
+    "isotropic_3d_loading": -2.872,
+    "isotropic_material_point": -2.726
+   }
+  },
+  "scores_test_variants.json": {
+   "less_training_s0_expm": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": -4.749,
+    "isotropic_material_point": -4.611
+   },
+   "less_training_s0_liquid": {
+    "anisotropic_material_point": -5.123,
+    "isotropic_3d_loading": -4.19,
+    "isotropic_material_point": -4.579
+   },
+   "less_training_s1_expm": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": -4.716,
+    "isotropic_material_point": -4.531
+   },
+   "less_training_s1_liquid": {
+    "anisotropic_material_point": -5.123,
+    "isotropic_3d_loading": -3.962,
+    "isotropic_material_point": -4.619
+   },
+   "more_training_s0_expm": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": -5.984,
+    "isotropic_material_point": -4.214
+   },
+   "more_training_s0_liquid": {
+    "anisotropic_material_point": -5.127,
+    "isotropic_3d_loading": -3.885,
+    "isotropic_material_point": -5.524
+   },
+   "more_training_s1_expm": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": -5.942,
+    "isotropic_material_point": -4.332
+   },
+   "more_training_s1_liquid": {
+    "anisotropic_material_point": -5.123,
+    "isotropic_3d_loading": -3.888,
+    "isotropic_material_point": -5.506
+   },
+   "no_evolution_penalty_expm": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": -3.749,
+    "isotropic_material_point": -3.598
+   },
+   "no_evolution_penalty_liquid": {
+    "anisotropic_material_point": -5.123,
+    "isotropic_3d_loading": -3.976,
+    "isotropic_material_point": -4.362
+   },
+   "tiny_training_expm": {
+    "anisotropic_material_point": -4.497,
+    "isotropic_3d_loading": -3.371,
+    "isotropic_material_point": -3.274
+   },
+   "tiny_training_liquid": {
+    "anisotropic_material_point": -5.123,
+    "isotropic_3d_loading": -3.368,
+    "isotropic_material_point": -3.265
+   }
+  }
+ },
+ "validation": {
+  "scores.json": {
+   "diverged_counts": {
+    "constitutive_expm": {
+     "anisotropic_material_point": 1,
+     "isotropic_3d_loading": 1,
+     "isotropic_material_point": 4
+    }
+   },
+   "log10_stress_mse": {
+    "constitutive_expm": {
+     "anisotropic_material_point": -4.514,
+     "isotropic_3d_loading": -4.856,
+     "isotropic_material_point": -4.156
+    },
+    "constitutive_liquid": {
+     "anisotropic_material_point": -5.06,
+     "isotropic_3d_loading": -3.71,
+     "isotropic_material_point": -5.34
+    }
+   }
+  },
+  "scores_train.json": {
+   "diverged_counts": {
+    "constitutive_expm": {
+     "anisotropic_material_point": 1,
+     "isotropic_3d_loading": 1,
+     "isotropic_material_point": 4
+    }
+   },
+   "log10_stress_mse": {
+    "constitutive_expm": {
+     "anisotropic_material_point": -4.514,
+     "isotropic_3d_loading": -4.856,
+     "isotropic_material_point": -4.156
+    },
+    "constitutive_liquid": {
+     "anisotropic_material_point": -5.06,
+     "isotropic_3d_loading": -3.71,
+     "isotropic_material_point": -5.34
+    }
+   }
+  },
+  "scores_train_better.json": {
+   "diverged_counts": {
+    "expm_substeps2": {
+     "anisotropic_material_point": 1,
+     "isotropic_3d_loading": 1,
+     "isotropic_material_point": 4
+    },
+    "expm_substeps4": {
+     "anisotropic_material_point": 1,
+     "isotropic_3d_loading": 1,
+     "isotropic_material_point": 4
+    }
+   },
+   "log10_stress_mse": {
+    "expm_substeps2": {
+     "anisotropic_material_point": -4.516,
+     "isotropic_3d_loading": -4.857,
+     "isotropic_material_point": -4.156
+    },
+    "expm_substeps4": {
+     "anisotropic_material_point": -4.517,
+     "isotropic_3d_loading": -4.857,
+     "isotropic_material_point": -4.157
+    },
+    "hybrid_expm_liquid": {
+     "anisotropic_material_point": -4.956,
+     "isotropic_3d_loading": -5.331,
+     "isotropic_material_point": -5.319
+    },
+    "hybrid_substeps2_liquid": {
+     "anisotropic_material_point": -4.96,
+     "isotropic_3d_loading": -5.334,
+     "isotropic_material_point": -5.321
+    }
+   }
+  },
+  "scores_train_variants.json": {
+   "diverged_counts": {
+    "less_training_s0_expm": {
+     "anisotropic_material_point": 1
+    },
+    "more_training_s0_expm": {
+     "anisotropic_material_point": 1,
+     "isotropic_3d_loading": 1,
+     "isotropic_material_point": 5
+    },
+    "tiny_training_expm": {
+     "anisotropic_material_point": 1
+    }
+   },
+   "log10_stress_mse": {
+    "less_training_s0_expm": {
+     "anisotropic_material_point": -4.514,
+     "isotropic_3d_loading": -4.681,
+     "isotropic_material_point": -4.59
+    },
+    "less_training_s0_liquid": {
+     "anisotropic_material_point": -5.06,
+     "isotropic_3d_loading": -4.066,
+     "isotropic_material_point": -4.471
+    },
+    "more_training_s0_expm": {
+     "anisotropic_material_point": -4.516,
+     "isotropic_3d_loading": -4.859,
+     "isotropic_material_point": -4.063
+    },
+    "more_training_s0_liquid": {
+     "anisotropic_material_point": -5.069,
+     "isotropic_3d_loading": -3.706,
+     "isotropic_material_point": -5.343
+    },
+    "tiny_training_expm": {
+     "anisotropic_material_point": -4.514,
+     "isotropic_3d_loading": -3.314,
+     "isotropic_material_point": -3.221
+    }
+   }
+  }
+ }
+}

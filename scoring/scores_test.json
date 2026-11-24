@@ -3,10 +3,10 @@
     "isotropic_material_point": {
       "results": {
         "constitutive_expm": {
-          "log10_stress_mse": -1.630039915413238,
-          "log10_max_abs_error": -0.6230115340821571,
-          "log10_rate_mse": -1.6300883319341952,
-          "log10_offplane_shear_rms": -0.815044357464103
+          "log10_stress_mse": -4.331270952707866,
+          "log10_max_abs_error": -2.156320519776897,
+          "log10_rate_mse": -6.5565060107923125,
+          "log10_offplane_shear_rms": -6.0
         },
         "constitutive_liquid": {
           "log10_stress_mse": -5.499335829746958,
@@ -19,15 +19,15 @@
     "anisotropic_material_point": {
       "results": {
         "constitutive_expm": {
-          "log10_stress_mse": -2.1066713152096086,
-          "log10_max_abs_error": -1.0609068151457675,
-          "log10_rate_mse": -2.107203706517151,
-          "log10_offplane_shear_rms": -1.0536049848239342
+          "log10_stress_mse": -4.496736584960422,
+          "log10_max_abs_error": -1.9996598035177024,
+          "log10_rate_mse": -6.718736669252843,
+          "log10_offplane_shear_rms": -6.0
         },
         "constitutive_liquid": {
           "log10_stress_mse": -5.123194983507153,
           "log10_max_abs_error": -2.077943865976019,
-          "log10_rate_mse": -6.92025508421146,
+          "log10_rate_mse": -6.920255084211459,
           "log10_offplane_shear_rms": -3.8971569219069124
         }
       }

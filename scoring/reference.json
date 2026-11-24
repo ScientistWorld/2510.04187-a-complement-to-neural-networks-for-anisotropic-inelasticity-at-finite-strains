@@ -30,10 +30,10 @@
       "results": {
         "constitutive_expm": {
           "type": "proposed",
-          "log10_stress_mse": -1.63,
-          "log10_max_abs_error": -0.623,
-          "log10_rate_mse": -1.6301,
-          "log10_offplane_shear_rms": -0.815
+          "log10_stress_mse": -4.3313,
+          "log10_max_abs_error": -2.1563,
+          "log10_rate_mse": -6.5565,
+          "log10_offplane_shear_rms": -6.0
         },
         "constitutive_liquid": {
           "type": "proposed",
@@ -100,10 +100,10 @@
       "results": {
         "constitutive_expm": {
           "type": "proposed",
-          "log10_stress_mse": -2.1067,
-          "log10_max_abs_error": -1.0609,
-          "log10_rate_mse": -2.1072,
-          "log10_offplane_shear_rms": -1.0536
+          "log10_stress_mse": -4.4967,
+          "log10_max_abs_error": -1.9997,
+          "log10_rate_mse": -6.7187,
+          "log10_offplane_shear_rms": -6.0
         },
         "constitutive_liquid": {
           "type": "proposed",

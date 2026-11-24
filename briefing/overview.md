@@ -29,11 +29,11 @@ and three-dimensional loading of the isotropic material.
 | predictor | iso | ani | iso 3-D |
 |---|---|---|---|
 | paper, LiNN-assisted inference | -5.50 | -5.12 | -3.89 |
-| paper, exponential-map inference | -1.63 | -2.11 | -5.95 |
+| paper, exponential-map inference | -4.33 | -4.50 | -5.95 |
 | released plain RNN | -4.52 | -4.38 | -2.60 |
 | released plain LiNN | -4.43 | -3.91 | -2.36 |
 
 The exponential-map inference of the released checkpoints diverges (non-finite
 stresses) on 3 / 1 / 0 of 128 test histories, and on 18 / 74 of the 710
 distinct released training histories (iso / ani); a diverged history is scored
-with the worst error.
+with the mean error of an empty (zero-stress) prediction.

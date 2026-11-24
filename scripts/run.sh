@@ -1,10 +1,12 @@
 #!/bin/bash
-# Re-score job after the evaluator's diverged-history rule changed
-# (redteam/hardening/run_rescore.sh, inference only, resumable).
-set -u
+# Reproduce the reference end to end (baselines, the paper's method as
+# predictors, validation and hidden-test scores, validate.py).
+# The hardening checks of iteration 11 are in redteam/hardening/run_checks.sh,
+# run_final.sh and run_rescore.sh (see HARDENING.md).
+set -e
 cd /home/user
 if [ ! -d data/downloads/NN_Ani_Inelastic/01_NN ]; then
   unzip -q -o data/downloads/NN_Ani_Inelastic.zip 'NN_Ani_Inelastic/01_NN/*' 'NN_Ani_Inelastic/03_RNN/*' \
-    -d data/downloads || exit 1
+    -d data/downloads
 fi
-bash redteam/hardening/run_rescore.sh
+bash scripts/reproduce.sh

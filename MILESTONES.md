@@ -6,7 +6,7 @@
 
 ### [2026-11-24] - secondary_claims (hardening, iteration 11)
 - Rebuilt the hidden test: methods are predictors (`outputs/<name>/predict.sh`) run on unseen loading histories (iso / ani plane strain, iso 3-D; 128 each); reference stresses from the data-generating law, computed after predictors return; scales, histories and worst values fixed in `eval/test`.
-- Reference = authors' released paper-scale checkpoints. LiNN inference -5.50 / -5.12 / -3.89, Exp inference -1.63 / -2.11 / -5.95 (log10 stress MSE); recurrent baselines below the LiNN key everywhere. Found that the released Exp inference diverges on ~2% of unseen in-plane histories (and on 18 / 74 of 710 training histories).
+- Reference = authors' released paper-scale checkpoints. LiNN inference -5.50 / -5.12 / -3.89, Exp inference -4.33 / -4.50 / -5.95 (log10 stress MSE); recurrent baselines rank below both reference keys. Found that the released Exp inference diverges on ~2% of unseen in-plane histories (and on 18 / 74 of 710 training histories).
 - Shortcuts from REDTEAM.md closed; generating-law copy left (needs a hidden material + paper-scale retraining). Details in `HARDENING.md`.
 
 ### [2026-06-12 00:35] - secondary_claims
